@@ -9262,7 +9262,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Nincada"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(31, 45, 90, 40, 30, 30),
+         STATS(31, 45, 110, 40, 30, 30),
         MON_TYPES(TYPE_BUG, TYPE_GROUND),
         .catchRate = 255,
         .expYield = 53,
@@ -9287,6 +9287,16 @@ const struct SpeciesInfo gSpeciesInfo[] =
                                        {EVO_LEVEL_SHEDINJA, RELATIVE_EVO(20, AVERAGE_EFFORT), 0, SPECIES_SHEDINJA}), //Should hopefully blank these for now without issue
     },//NOTE for shedinja eovlution to work EVO_LEVEL_NINJASK MUST, be the first evo method
     //the function that creats shedinja only checks for evo method 0, being that method
+    //dex entry very much a leech attempt to 
+    //make useful without evo
+    //has dig toxic substitute leech life as well as protect
+    //and false swipe bide etc.
+    //doesn't have health so I think giving strength sap
+    //would be better potentially combine w big root
+    //potentially can do some stuff w eviolite and trick room
+    //with a proper moveset
+    //potentially give infestation in learnset
+    //vsonic
 
     [SPECIES_NINJASK] =
     {
