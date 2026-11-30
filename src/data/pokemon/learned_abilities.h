@@ -2353,29 +2353,38 @@ static const struct AbilityLearnset sLiepardAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sPansageAbilityLearnset[] = {
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sSimisageAbilityLearnset[] = {
     ABILITY_GRASSY_SURGE,
+    ABILITY_VITAL_SPIRIT,
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sPansearAbilityLearnset[] = {
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sSimisearAbilityLearnset[] = {
     ABILITY_SUN_DISK,
+    ABILITY_VITAL_SPIRIT,
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sPanpourAbilityLearnset[] = {
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sSimipourAbilityLearnset[] = {
     ABILITY_SQUALL,
+    ABILITY_VITAL_SPIRIT,
+    ABILITY_LIMBER,
     ABILITY_SET_END
 };
 
