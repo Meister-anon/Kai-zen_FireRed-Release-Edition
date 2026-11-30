@@ -6566,6 +6566,18 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Uproar,
     },
+    //change to fixation effect -vsonic important
+    //potentially change power to 80? can prob keep 90 since non stab
+    //idea instead of 3 turn that prevents slop for duration
+    //single use effect that sets uproar status that would get removed at end turn
+    //with each use up to 3 increse the timer so effect persists longer
+    //ex turn 1 set 1, turn 2 set 2 turn 3 set 3
+    //still decrements each turn
+    //set so end turn timer decrements if effect is not 0
+    //but doesn't remove the effect unless at end turn timer is 0
+    //that way you get a full turn of effect on first use
+    //sounds good but would need way ot tell many turns in row used move
+    //check see if fixation effects need be better defined
 
     [MOVE_STOCKPILE] =
     {
