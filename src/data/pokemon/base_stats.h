@@ -6661,7 +6661,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(60, 80, 50, 30, 40, 50),
-        MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        MON_TYPES(TYPE_DARK, TYPE_FAIRY),
         .catchRate = 190,
         .expYield = 60,
         //.evYield_Attack = 1,
@@ -6689,7 +6689,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(86, 120, 75, 45, 60, 80),
-        MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),//may turn into dark fairy?
+        MON_TYPES(TYPE_DARK, TYPE_FAIRY),//may turn into dark fairy?
         .catchRate = 75,
         .expYield = 158,
         //.evYield_Attack = 2,
@@ -6711,6 +6711,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },//ok reading dex entry it absolutely is NOT a dark type normal fairy is best
     //hmm if  defiant intimidate and holding adrenaline orb do I get both boosts?
+    //make dark fairy, mostly from reading poke manga contest of champions
+    //its dark because people find it scary, but its nice i.e fairy half
+    //Plus given my game the type works really well,
+    //should finally give granbull its own niche
 
     [SPECIES_QWILFISH] =
     {
@@ -16320,7 +16324,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_OVERGROW, ABILITY_VITAL_SPIRIT},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
@@ -16356,7 +16360,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_OVERGROW, ABILITY_SAP_SIPPER},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
@@ -16370,6 +16374,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //take buffs from x_bell give each monkey fake out and version of u turn
     //along with a terrain affecting ability i.e rain set sun set grass terrain 
     //think will put on learned ability don't think want change set abilities
+    //Decided add frisk, monkey play works well with learnset lick contact effect moves etc.
 
     [SPECIES_PANSEAR] =
     {
@@ -16394,7 +16399,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_BLAZE, ABILITY_VITAL_SPIRIT},
         //.bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
@@ -16430,7 +16435,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_BLAZE, ABILITY_FLASH_FIRE},
         //.bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
@@ -16467,7 +16472,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_TORRENT, ABILITY_VITAL_SPIRIT},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
@@ -16503,7 +16508,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_NONE},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_FRISK},
         .abilityHidden = {ABILITY_TORRENT, ABILITY_WATER_COMPACTION},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
@@ -23555,6 +23560,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sPhantumpTMHMLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, RELATIVE_EVO(28, AVERAGE_EFFORT), 0, SPECIES_TREVENANT}), //Should hopefully blank these for now without issue
     },
+    //potentially change evo to forest curse
 
     [SPECIES_TREVENANT] =
     {
@@ -23579,7 +23585,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
-        .abilities = {ABILITY_NATURAL_CURE, ABILITY_FRISK},
+        .abilities = {ABILITY_NATURAL_CURE, ABILITY_ARENA_TRAP},
         .abilityHidden = {ABILITY_HARVEST, ABILITY_PIERCING_HORN},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
@@ -23590,6 +23596,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sTrevenantTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //dex entry uses trees to trap people in forest
 
     [SPECIES_PUMPKABOO_AVERAGE_SIZE] =
     {
@@ -23614,7 +23621,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_AMORPHOUS,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
-        .abilities = {ABILITY_PICKUP, ABILITY_FRISK},
+        .abilities = {ABILITY_PICKUP, ABILITY_HEATPROOF},
         .abilityHidden = {ABILITY_INSOMNIA, ABILITY_PICKPOCKET},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
@@ -23649,7 +23656,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_AMORPHOUS,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
-        .abilities = {ABILITY_PICKUP, ABILITY_FRISK},
+        .abilities = {ABILITY_PICKUP, ABILITY_HEATPROOF},
         .abilityHidden = {ABILITY_INSOMNIA, ABILITY_PICKPOCKET},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
@@ -23660,6 +23667,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sGourgeistTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //take idea from smith plays give heatproof its a lantern
+    //help it stand out from trevenant
+    //DONE removed frisk, doesn't make sense and doesn't
+    //have learnset to take advantage of reworked effect
 
     [SPECIES_BERGMITE] =
     {

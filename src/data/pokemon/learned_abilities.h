@@ -3226,9 +3226,9 @@ static const struct AbilityLearnset sPhantumpAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sTrevenantAbilityLearnset[] = {
-    ABILITY_ARENA_TRAP,
+    ABILITY_FRISK,
     ABILITY_SET_END
-};//dex entry uses trees to trap people in forest
+};
 
 static const struct AbilityLearnset sPumpkabooAbilityLearnset[] = {
     ABILITY_SET_END
