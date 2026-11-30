@@ -1645,7 +1645,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
 
     [MOVE_BUBBLE_BEAM] =
     {
-        .name = COMPOUND_STRING("BubbleBeam"), //my choice for format
+        .name = COMPOUND_STRING("BubbleBeam"), //my choice for format / mmm idk see if can do better
         .description = COMPOUND_MOVE_STRING("A spray of bubbles\nstrikes the foe.\nIt may lower the\nfoe's SPEED stat."),
         .effect = EFFECT_HIT,
         .power = 65,
@@ -3799,6 +3799,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
             .battleAnimScript = gBattleAnimMove_Bubble,
     },
     //bubbles are slow, changed acc to give water gun back a niche
+    //while at first power seems low is nuzzle but repeatable
 
     [MOVE_DIZZY_PUNCH] =
     {
@@ -8986,21 +8987,24 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_SHOCK_WAVE] =
     {
         .name = COMPOUND_STRING("Shock Wave"),
-        .description = COMPOUND_MOVE_STRING("A rapid jolt of\nelectricity strikes\nthe foe. It can't\nbe evaded."),
+        .description = COMPOUND_MOVE_STRING("A rapid jolt of\nelectricity strikes\nfoe. It can't\nbe evaded."),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_ELECTRIC,
         .accuracy = 0,
         .pp = 20,
-        .target = TARGET_SELECTED,
+        .target = TARGET_BOTH,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
+        .pulseMove = TRUE,
         //.contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
         //.contestCategory = CONTEST_CATEGORY_COOL,
         //.contestComboStarterId = 0,
         //.contestComboMoves = {COMBO_STARTER_CHARGE},
         .battleAnimScript = gBattleAnimMove_ShockWave,
     },
+    //now bulldoze equivalent i.e weaker discharge
+    //same as that is weaker earthquake
 
     [MOVE_WATER_PULSE] =
     {
@@ -14301,7 +14305,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //and is on thought to be "weakest" type
     //long as keep to only bugs and relatively bad mon should be fine
     //think fine to give this only priority
-    //keep an eye on this
+    //keep an eye on this - unsure of trapping effect need feedback/more thought
     //think buffed more check if still good
     //vsonic
 
