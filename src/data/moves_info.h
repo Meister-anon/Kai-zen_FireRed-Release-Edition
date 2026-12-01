@@ -17437,7 +17437,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //rock fire types should get
     //give hisuian archanine niche over incineroar
     //camerupt hisuian arc  macargo lines
-    //vsonic important
+    //vsonic important - done
 
     [MOVE_MAGIC_POWDER] =
     {

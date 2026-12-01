@@ -1387,7 +1387,7 @@ enum SportsUsedStringID
     F(STRINGID_MISTSWIRLSAROUND,                                         ("Mist swirls around the battlefield!"))\
     F(STRINGID_ELECTRICCURRENTISRUNNING,                                         ("An electric current is running across the battlefield!"))\
     F(STRINGID_SEEMSWEIRD,                                         ("The battlefield seems weird!"))\
-    F(STRINGID_WAGGLINGAFINGER,                                         ("Waggling a finger let it use {B_CURRENT_MOVE}!"))\
+    F(STRINGID_WAGGLINGAFINGER,                                         ("Waggling a finger\nlet it use {B_CURRENT_MOVE}!"))\
     F(STRINGID_BLOCKEDBYSLEEPCLAUSE,                                         ("Sleep Clause kept {B_DEF_NAME_WITH_PREFIX} awake!"))\
     F(STRINGID_SUPEREFFECTIVETWOFOES,                                         ("It's super effective on {B_DEF_NAME_WITH_PREFIX} and {B_DEF_PARTNER_NAME}!"))\
     F(STRINGID_NOTVERYEFFECTIVETWOFOES,                                         ("It's not very effective on {B_DEF_NAME_WITH_PREFIX} and {B_DEF_PARTNER_NAME}!"))\
