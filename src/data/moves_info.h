@@ -2327,16 +2327,21 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_ROCK_THROW] =
     {
         .name = COMPOUND_STRING("Rock Throw"),
-        .description = COMPOUND_MOVE_STRING("The foe is attacked\nwith a shower of\nsmall, easily\nthrown rocks."),
+        .description = COMPOUND_MOVE_STRING("The foe is attacked\nwith a shower of\nsmall, thrown rocks\nto its blind spot.\nEnhanced Crit\nMay flinch foe."),
         .effect = EFFECT_HIT,
-        .power = 55,
+        .power = 45,
         .type = TYPE_ROCK,
         .accuracy = 95,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .airborneDmgState = DOUBLE_DAMAGE_AIRBORNE,
+        .airborneDmgState = DOUBLE_DAMAGE_AIRBORNE, //since lowered dmg think ok to keep this, potential very high dmg but situational
+        .enhancedCritrate = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 15,
+        }),
         //.contestEffect = CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
         //.contestCategory = CONTEST_CATEGORY_TOUGH,
         //.contestComboStarterId = COMBO_STARTER_ROCK_THROW,
@@ -2348,6 +2353,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //may have over corrected rock types with acc boost think make this 95 acc
     //tossing rocks isn't that precise I guess so what I think will do is just boost acc
     //but not give many or any perfectly accurate moves least for physical?
+    //slightly retool effect, give flinch and high crit
+    //idea rocks thrown to enemies blind spot/weak spot
+    //make eiter 45 power so 90 at crit or drop to 50
+    //part of me wants to drop acc to 90,
+    //other part also wants to raise to 100 guess will live as is
+    
 
     [MOVE_EARTHQUAKE] =
     {
