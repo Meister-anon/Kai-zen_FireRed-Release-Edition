@@ -22095,7 +22095,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NONE},
+        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NATURAL_CURE},
         .abilityHidden = {ABILITY_SYMBIOSIS, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
@@ -22131,7 +22131,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NONE},
+        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NATURAL_CURE},
         .abilityHidden = {ABILITY_SYMBIOSIS, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
@@ -22142,7 +22142,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sFloetteTMHMLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_SHINY_STONE, 0, SPECIES_FLORGES}), //Should hopefully blank these for now without issue
         .hasCosmeticForms = TRUE,
-    },
+    },//need to go over more mon abilities
+    //realize flower veil does nothing for mon outside doubles
 
     [SPECIES_FLORGES] =
     {
@@ -22167,7 +22168,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NONE},
+        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NATURAL_CURE},
         .abilityHidden = {ABILITY_SYMBIOSIS, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
@@ -22186,11 +22187,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        66,
-        65,
-        48,
+        76,
+        70,
+        63,
         52,
-        62,
+        37,
         57
         ),
         MON_TYPES(TYPE_GRASS, TYPE_NORMAL),
@@ -22228,10 +22229,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
          STATS(
         123,
         100,
-        62,
-        68,
         97,
-        81
+        68,
+        62,
+        86
         ),
         MON_TYPES(TYPE_GRASS, TYPE_NORMAL),//thought I made this grass normal?
         .catchRate = 45,
@@ -22290,7 +22291,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .levelUpLearnset = sPanchamLevelUpLearnset,
         .tmhmLearnset = sPanchamTMHMLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL_DARK_TYPE_MON_IN_PARTY, RELATIVE_EVO(32, AVERAGE_EFFORT), 0, SPECIES_PANGORO}), //Should hopefully blank these for now without issue
-    },
+    },//may increase this to require 20 levels to evolve
+    //it is harder to use in lvl 30 though
 
     [SPECIES_PANGORO] =
     {
@@ -48673,7 +48675,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_UNDISCOVERED,
         .eggGroup2 = EGG_GROUP_UNDISCOVERED,
-        .abilities = {ABILITY_FLOWER_VEIL, ABILITY_NONE},
+        .abilities = {ABILITY_EVERGREEN, ABILITY_NONE},
         .abilityHidden = {ABILITY_SYMBIOSIS, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
@@ -48684,6 +48686,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sFloetteTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },//special az version
+    //gave evergreen eternal life overflowing w life energy
+    //makes sense for this, sucks to just have same ability as base floette
 
     [SPECIES_FLORGES_YELLOW_FLOWER] =
     {
