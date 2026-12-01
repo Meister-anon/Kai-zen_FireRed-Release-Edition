@@ -2243,7 +2243,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboStarterId = 0,
         //.contestComboMoves = {COMBO_STARTER_CHARGE},
         .battleAnimScript = gBattleAnimMove_ThunderShock,
-    },
+    },//animation seems to be playing on wrong mon
+    //...thought fixed that..
 
     [MOVE_THUNDERBOLT] =
     {
@@ -2883,6 +2884,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .battleAnimScript = gBattleAnimMove_Withdraw,
     },//reduced pp to 25 for new effects w pp max
     //can get original pp
+    //consider if I should make this identical to defense curl
+    //mostly for shell based mon only diff is rollout buff effect
 
     [MOVE_DEFENSE_CURL] =
     {
@@ -3075,6 +3078,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Metronome,
     },
+    //move text is too long need to wrap to next line
 
     [MOVE_MIRROR_MOVE] =
     {
@@ -5917,14 +5921,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_PURSUIT] =
     {
         .name = COMPOUND_STRING("Pursuit"),
-        .description = COMPOUND_MOVE_STRING("An attack move that\nworks unerringly\nagaint a foe that\nis switching out."),
+        .description = COMPOUND_MOVE_STRING("An attack move that\nworks unerringly\nagaint a foe that\nis switching out.\nStrikes first."),
         .effect = EFFECT_PURSUIT,
         .power = 60,
         .type = TYPE_DARK,
         .accuracy = 95, 
         .pp = 20,
         .target = TARGET_SELECTED,
-        .priority = 0,
+        .priority = 1,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
         //.contestEffect = CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS,
@@ -5941,6 +5945,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //realized thief also counts as dark move with broken effect
     //that is 60 bp
     //need double check script so accuracy change would work correctly here
+    //decided make into dark quick attack, makes sense, may drop power prob not
 
     [MOVE_RAPID_SPIN] =
     {
@@ -6589,6 +6594,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //that way you get a full turn of effect on first use
     //sounds good but would need way ot tell many turns in row used move
     //check see if fixation effects need be better defined
+    //is uproar field status or battler status btw?
 
     [MOVE_STOCKPILE] =
     {
@@ -14514,6 +14520,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_ForestsCurse,
     },
+    //w fairy immunity this is actually useful, for more than just 
+    //giving a mon spore immunity
 
     [MOVE_PETAL_BLIZZARD] =
     {
@@ -17425,6 +17433,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .battleAnimScript = gBattleAnimMove_TarShot,
     },
     //lower speed increase fire dmg dealt to target
+    //give to more mon, still keep niche,
+    //rock fire types should get
+    //give hisuian archanine niche over incineroar
+    //camerupt hisuian arc  macargo lines
+    //vsonic important
 
     [MOVE_MAGIC_POWDER] =
     {
