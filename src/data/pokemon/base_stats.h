@@ -18900,7 +18900,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_FLYING,
         .abilities = {ABILITY_HYDRATION, ABILITY_BIG_PECKS},
-        .abilityHidden = {ABILITY_GALE_WINGS, ABILITY_CLOUD_NINE},
+        .abilityHidden = {ABILITY_GALE_WINGS, ABILITY_SERENE_GRACE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -18911,6 +18911,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
     //change shiny form pal base off black swan
+    //keep gale wings turns this into special talonflame
+    //priority hurricane but can replace cloud nine for serene grace xy legacy change
+    //makes so much sense
 
     [SPECIES_VANILLITE] =
     {
