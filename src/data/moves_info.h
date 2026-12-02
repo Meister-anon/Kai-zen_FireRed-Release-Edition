@@ -8196,13 +8196,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_SILVER_WIND] =
     {
         .name = COMPOUND_STRING("Silver Wind"),
-        .description = COMPOUND_MOVE_STRING("The foe is attacked\nwith powdery scales\nblown by the wind.\nIt may raise all\nthe user's stats."),
+        .description = COMPOUND_MOVE_STRING("A shining attack\nof powdery scales\nblown by the wind.\nIt may raise all\nthe user's stats."),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_BUG,
         .accuracy = 100,
         .pp = 15,
-        .target = TARGET_SELECTED,
+        .target = TARGET_BOTH,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .windMove = TRUE,
@@ -11859,7 +11859,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_OMINOUS_WIND] =
     {
         .name = COMPOUND_STRING("Ominous Wind"),
-        .description = COMPOUND_MOVE_STRING("A repulsive attack\nthat may raise\nall stats."),
+        .description = COMPOUND_MOVE_STRING("A repulsive,\nspine-chilling wind\nthat may raise\nall stats."),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GHOST,
@@ -11873,6 +11873,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_ALL_STATS_UP,
             .self = TRUE,
+            .chance = 10,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_FROSTBITE,
             .chance = 10,
         }),
         //.contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
