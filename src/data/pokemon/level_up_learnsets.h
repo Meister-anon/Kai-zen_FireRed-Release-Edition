@@ -3836,6 +3836,9 @@ static const struct LevelUpMove sMurkrowLevelUpLearnset[] = {
 };
 //MOVE_COMEUPPANCE
 //MOVE_OBSTRUCT  //this should help it out a lot
+//Dropped obstruct custom move makes more sense for mon
+//actually obstruct makes sense for murkrow as that's
+//how honchkrow use them
 
 static const struct LevelUpMove sSlowkingLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_CURSE)
@@ -6933,34 +6936,58 @@ static const struct LevelUpMove sBanetteLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sSeviperLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_PARTING_SHOT)
+    LEVEL_UP_MOVE(1, MOVE_NO_RETREAT)
+    LEVEL_UP_MOVE(1, MOVE_ASSURANCE)  
     LEVEL_UP_MOVE(1, MOVE_WRAP)
     LEVEL_UP_MOVE(7, MOVE_LICK)
     LEVEL_UP_MOVE(10, MOVE_BITE)
+    LEVEL_UP_MOVE(15, MOVE_COIL)
     LEVEL_UP_MOVE(16, MOVE_POISON_TAIL)
     LEVEL_UP_MOVE(19, MOVE_SCREECH)
     LEVEL_UP_MOVE(25, MOVE_GLARE)
     LEVEL_UP_MOVE(28, MOVE_CRUNCH)
     LEVEL_UP_MOVE(34, MOVE_POISON_FANG)
     LEVEL_UP_MOVE(37, MOVE_SWAGGER)
+    LEVEL_UP_MOVE(40, MOVE_NIGHT_SLASH)
+    LEVEL_UP_MOVE(41, MOVE_JAW_LOCK)    
     LEVEL_UP_MOVE(43, MOVE_HAZE)
+    LEVEL_UP_MOVE(46, MOVE_OBSTRUCT)
+    LEVEL_UP_MOVE(51, MOVE_PAYBACK)
     LEVEL_UP_END
 };
+//As mortal enemies
+//want to have some mirroring in learnset
+//give both close combat tm
 
 static const struct LevelUpMove sZangooseLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_PARTING_SHOT)
+    LEVEL_UP_MOVE(1, MOVE_NO_RETREAT)
+    LEVEL_UP_MOVE(1, MOVE_ASSURANCE)    
     LEVEL_UP_MOVE(1, MOVE_SCRATCH)
     LEVEL_UP_MOVE(4, MOVE_LEER)
+    LEVEL_UP_MOVE(5, MOVE_SWITCHEROO)
+    LEVEL_UP_MOVE(5, MOVE_SNATCH)
     LEVEL_UP_MOVE(7, MOVE_QUICK_ATTACK)
     LEVEL_UP_MOVE(10, MOVE_SWORDS_DANCE)
     LEVEL_UP_MOVE(13, MOVE_FURY_CUTTER)
-    LEVEL_UP_MOVE(19, MOVE_NIGHT_SLASH)
+    LEVEL_UP_MOVE(15, MOVE_GLARE)
+    LEVEL_UP_MOVE(19, MOVE_FALSE_SWIPE)
     LEVEL_UP_MOVE(25, MOVE_PURSUIT)
+    LEVEL_UP_MOVE(28, MOVE_LOW_SWEEP)
     LEVEL_UP_MOVE(31, MOVE_CRUSH_CLAW)
     LEVEL_UP_MOVE(34, MOVE_SLASH)
     LEVEL_UP_MOVE(37, MOVE_TAUNT)
+    LEVEL_UP_MOVE(40, MOVE_NIGHT_SLASH)
+    LEVEL_UP_MOVE(41, MOVE_PUNISHMENT)    
     LEVEL_UP_MOVE(46, MOVE_DETECT)
-    LEVEL_UP_MOVE(55, MOVE_FALSE_SWIPE)
+    LEVEL_UP_MOVE(55, MOVE_SMELLING_SALTS)
     LEVEL_UP_END
 };
+//potentially give smelling salts,
+//would require heavy setup
+//but would otherwise be a one shot machine
+//yeah can do believe balanced but setup requirement
 
 static const struct LevelUpMove sRelicanthLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE)
@@ -8383,7 +8410,7 @@ static const struct LevelUpMove sHonchkrowLevelUpLearnset[] = {
     LEVEL_UP_MOVE(25, MOVE_SWAGGER)
     LEVEL_UP_MOVE(28, MOVE_ASSURANCE)
     LEVEL_UP_MOVE(30, MOVE_DEFEND_ORDER)
-    LEVEL_UP_MOVE(32, MOVE_OBSTRUCT)
+    LEVEL_UP_MOVE(32, MOVE_FENCE)
     LEVEL_UP_MOVE(35, MOVE_NASTY_PLOT)
     LEVEL_UP_MOVE(41, MOVE_MEAN_LOOK)
     LEVEL_UP_MOVE(45, MOVE_FOUL_PLAY)
