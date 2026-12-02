@@ -987,7 +987,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Pikachu"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(35, 75, 40, 95, 85, 50),
+         STATS(35, 55, 40, 95, 85, 50),
         MON_TYPES(TYPE_ELECTRIC, TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 112,
@@ -1012,6 +1012,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
                                 {EVO_ITEM_FORM, ITEM_THUNDER_STONE, F_ALOLAN_FORM, SPECIES_RAICHU_ALOLAN}), //Should hopefully blank these for now without issue
         .hasCosmeticForms = TRUE,// exclude as not planning to use/add pika caps, but if you did would use this flag, and exclude cosplay forms
     }, //figure hwo to do evo/ evo method use 2nd param check flag, 
+    //readjust atk lower keep old base for cap pikachus
+    //make them special
 
     [SPECIES_RAICHU] =
     {

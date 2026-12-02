@@ -6479,7 +6479,7 @@ static const struct TrainerMon sTrainerMons_LeaderLtSurge[] = {
     {
         .iv = 21,
         .lvl = 20,
-        .species = SPECIES_PAWMO,
+        .species = SPECIES_DEDENNE,
         //.moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE, MOVE_DOUBLE_TEAM, MOVE_SHOCK_WAVE},
     },
     {
@@ -6489,6 +6489,10 @@ static const struct TrainerMon sTrainerMons_LeaderLtSurge[] = {
         .moves = {MOVE_SLAM, MOVE_THUNDER_WAVE, MOVE_DOUBLE_TEAM, MOVE_SHOCK_WAVE},
     },
 };
+//cosider turn into double battle
+//replace pawmo w dedenne w parabolic charge
+//both pika and raichu have electric absorb abilities
+//would be good for fighter to use tactics etc.
 
 //why is erika so low?
 static const struct TrainerMon sTrainerMons_LeaderErika[] = {
