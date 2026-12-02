@@ -85,6 +85,14 @@ enum TerrainGroundCheck
 
 //consolidation for floating dmg effects
 //save space so can do explosion change
+//can't remember if removed
+//but don't want to do airborne effect priority boost
+//that's just too strong a counter
+//just let that be a speed contest I already have it
+//canceling the effect...hmm
+//consider if that's too much as well
+//found logic I had reworked effect to only be wind moves
+//ok that's acceptable
 enum AirborneDmgCheck
 {
     NEUTRAL_DAMAGE,

@@ -5045,16 +5045,17 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
-            .ballisticMove = TRUE,
-            .additionalEffects = ADDITIONAL_EFFECTS({
-                .moveEffect = MOVE_EFFECT_PARALYSIS,
-                .chance = 50,
-            }),
-            //.contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
-            //.contestCategory = CONTEST_CATEGORY_COOL,
-            //.contestComboStarterId = 0,
-            //.contestComboMoves = {COMBO_STARTER_CHARGE, COMBO_STARTER_LOCK_ON},
-            .battleAnimScript = gBattleAnimMove_ZapCannon,
+        .airborneDmgState = DAMAGES_AIRBORNE,
+        .ballisticMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 50,
+        }),
+        //.contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        //.contestCategory = CONTEST_CATEGORY_COOL,
+        //.contestComboStarterId = 0,
+        //.contestComboMoves = {COMBO_STARTER_CHARGE, COMBO_STARTER_LOCK_ON},
+        .battleAnimScript = gBattleAnimMove_ZapCannon,
     },
 
     [MOVE_FORESIGHT] =
