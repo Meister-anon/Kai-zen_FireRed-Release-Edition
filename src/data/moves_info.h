@@ -360,7 +360,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_RAZOR_WIND] =
     {
         .name = COMPOUND_STRING("Razor Wind"),
-        .description = COMPOUND_MOVE_STRING("Blades of wind hit\nthe foe.\nIt has a high\ncritical-hit ratio.\nAlso deals flying\ndamage."),
+        .description = COMPOUND_MOVE_STRING("Blades of wind hit\nthe foe.\nIt has a high\ncritical-hit ratio.\nAlso deals wind\ndamage."),
         .effect = EFFECT_TWO_TYPED_MOVE,
         .power = 80,
         .type = TYPE_NORMAL, //since joat change, this doesn't do much other than just giving stab since move is mostly for normal types
@@ -6909,6 +6909,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //so think just keep normal but remove effect of curing paralysis
     //changed boosted base power since normal, lowered boosted power
     //and removed status removal
+    //actually w dmg increase is worth using without status
+    //and is actually strong enough to be worth being the only
+    //effect to remove the status on the foe and the hard setup
 
 
     [MOVE_FOLLOW_ME] =
