@@ -602,8 +602,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Butterfree"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(60, 45, 50, 90, 95, 80),     
-        MON_TYPES(TYPE_BUG, TYPE_NORMAL),
+         STATS(60, 45, 50, 90, 113, 80),     
+        MON_TYPES(TYPE_BUG, TYPE_FLYING),
         .catchRate = 45,
         .expYield = 178,
         //.evYield_SpAttack = 2,
@@ -626,6 +626,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sButterfreeTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     }, //need test plague wings
+    //annoyingly makes more sense for this to be part flying
+    //dex entry scales enable it to fly about even in rain
+    //gains flying affinity to help it stay alive I guess
+    //boost sp atk to compensate, leave vivillon normal
+    //helps with its friend guard survival
 
     [SPECIES_WEEDLE] =
     {
