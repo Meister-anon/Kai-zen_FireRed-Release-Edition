@@ -9536,7 +9536,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Nosepass"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(30, 45, 135, 30, 45, 90),
+         STATS(30, 45, 135, 30, 65, 90),
         MON_TYPES(TYPE_ROCK, TYPE_ROCK),
         .catchRate = 255,
         .expYield = 75,
