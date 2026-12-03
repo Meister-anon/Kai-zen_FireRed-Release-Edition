@@ -773,10 +773,12 @@ static const struct AbilityLearnset sNoctowlAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sLedybaAbilityLearnset[] = {
+    ABILITY_SIMPLE,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sLedianAbilityLearnset[] = {
+    ABILITY_SIMPLE,
     ABILITY_SET_END
 };
 
