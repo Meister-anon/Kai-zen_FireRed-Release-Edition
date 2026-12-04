@@ -935,6 +935,7 @@ enum Move {
  MOVE_STEADY_HAND = 893,  //NEW custom fighting move
  MOVE_DRAGON_FIRE = 894, //NEW dragon type will-o-wisp mostly for archeop but figure more mon but make late learn move
  MOVE_UNOWN = 895, //don't really want to use this way is a placeholder for custom logic essentially treated same as struggle
+ MOVES_MAGIC_MISSLE = 896, //Idea from xy legacy fairy double slap needs more physical moves
  MOVES_COUNT_CUSTOM,
 
  MOVES_COUNT = MOVES_COUNT_CUSTOM,

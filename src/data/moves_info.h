@@ -3695,7 +3695,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
 
     [MOVE_LOVELY_KISS] =
     {
-        .name = COMPOUND_STRING("Lovely Kiss"),
+        .name = COMPOUND_STRING("Majin Kiss"),
         .description = COMPOUND_MOVE_STRING("The user forces a\nkiss on the foe\nwith a scary face\nthat induces sleep."),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
@@ -22230,5 +22230,29 @@ use wonder gaurd logic to determine its super effective
         .battleAnimScript = gBattleAnimMove_Struggle,
     },//should never be used or called or set, just necessary to 
     //call move I actually want for unown
+
+    [MOVES_MAGIC_MISSLE] =
+    {
+        .name = COMPOUND_STRING("Magic Missle"),
+        .description = COMPOUND_MOVE_STRING("The foe is slapped\nrepeatedly, with a\nstick cloaked in\na magical aura\ntwo to five times."),
+        .effect = EFFECT_HIT,
+        .power = 25,
+        .type = TYPE_FAIRY,
+        .accuracy = 95,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .multiTaskBanned = TRUE,
+        .variableMultihit = TRUE,
+        //.contestEffect = CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
+        //.contestCategory = CONTEST_CATEGORY_TOUGH,
+        //.contestComboStarterId = 0,
+        //.contestComboMoves = {COMBO_STARTER_POUND},
+        .battleAnimScript = gBattleAnimMove_DoubleSlap,
+    },//new anim need make -vsonic
+    //take double slap but guess
+    //try to replace hands w wood stick object
+    //from branch poke or something I guess?
 
 };

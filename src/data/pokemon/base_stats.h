@@ -6302,7 +6302,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_SYNCHRONIZE, ABILITY_LUNAR_POWER},
+        .abilities = {ABILITY_GRUNGE, ABILITY_LUNAR_POWER},
         .abilityHidden = {ABILITY_INNER_FOCUS, ABILITY_DARK_DEAL},
         //.bodyColor = BODY_COLOR_BLACK,
         .noFlip = FALSE,
@@ -6317,6 +6317,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //poison beedrill would just destroy them
     //give move gunk shot apparenlty dex entry it has
     //poisonous sweat give toxic if it doesn't have it
+    //hmm ok think I'll toss off synchronize annoying but not very useful
+    //never used in vgc either replace w grunge to be in line  w dex entry 
+    //as most often people try to poison this mon so immunity is more useful
 
     [SPECIES_MURKROW] =
     {
@@ -19765,7 +19768,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_HUMAN_LIKE,
         .eggGroup2 = EGG_GROUP_HUMAN_LIKE,
-        .abilities = {ABILITY_TELEPATHY, ABILITY_EMPATH},
+        .abilities = {ABILITY_TELEPATHY, ABILITY_SYNCHRONIZE},
         .abilityHidden = {ABILITY_ANALYTIC, ABILITY_LIQUID_VOICE},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
@@ -19800,7 +19803,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_HUMAN_LIKE,
         .eggGroup2 = EGG_GROUP_HUMAN_LIKE,
-        .abilities = {ABILITY_TELEPATHY, ABILITY_EMPATH},
+        .abilities = {ABILITY_TELEPATHY, ABILITY_SYNCHRONIZE},
         .abilityHidden = {ABILITY_ANALYTIC, ABILITY_LIQUID_VOICE},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
@@ -19811,6 +19814,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sBeheeyemTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //think over destribute empath, replace this synchronize
+    //is alien wouldnt empathize w humans
 
     [SPECIES_LITWICK] =
     {
@@ -51601,7 +51606,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_OWN_TEMPO, ABILITY_EMPATH},
+        .abilities = {ABILITY_OWN_TEMPO, ABILITY_SYNCHRONIZE},
         .abilityHidden = {ABILITY_PSYCHIC_SURGE, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_PURPLE,
         .noFlip = FALSE,

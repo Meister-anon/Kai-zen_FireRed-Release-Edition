@@ -926,7 +926,7 @@ static const struct AbilityLearnset sEspeonAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sUmbreonAbilityLearnset[] = {
-    ABILITY_GRUNGE,
+    ABILITY_SYNCHRONIZE,
     ABILITY_SET_END
 };
 
