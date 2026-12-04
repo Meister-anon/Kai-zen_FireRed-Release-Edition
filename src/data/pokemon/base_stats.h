@@ -4152,6 +4152,18 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //perfectly positioning the resurgance of bug as the type best positioned to take advantage
     //of normal type addition
     //only thing needed to give up is a stronger resistance
+    //previously had bug resist fairy had to remove because
+    //weakned fairy too much
+    //can/should I add that back now that I gave fairy
+    //two more super offense options in normal and ghost?
+    //check calculator but 
+    //offense - dark, dragon, ghost, normal
+    //defense - poison, steel, psychic, fire, grass immune (bug resist)
+    //hmm doesn't look too too bad
+    //I feel like bug neutrality makes more sense though? on both sides
+    //yeah keep where it is
+    //and it should still play different from other bug normal
+    //as most of those float
 
     [SPECIES_TAUROS] =
     {
@@ -6682,7 +6694,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FAIRY,
         .abilities = {ABILITY_INTIMIDATE, ABILITY_RUN_AWAY},
-        .abilityHidden = {ABILITY_RATTLED, ABILITY_DEFIANT},
+        .abilityHidden = {ABILITY_RATTLED, ABILITY_MOODY},
         //.bodyColor = BODY_COLOR_PINK,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -6698,7 +6710,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Granbull"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(86, 120, 75, 45, 60, 80),
+         STATS(100, 125, 80, 45, 50, 70),
         MON_TYPES(TYPE_DARK, TYPE_FAIRY),//may turn into dark fairy?
         .catchRate = 75,
         .expYield = 158,
@@ -6709,8 +6721,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_INTIMIDATE, ABILITY_QUICK_FEET},
-        .abilityHidden = {ABILITY_RATTLED, ABILITY_DEFIANT},//only reason to be dark is couter intimidate but best is give an intimidate counter ability instead
+        .abilities = {ABILITY_INTIMIDATE, ABILITY_STRONG_JAW},
+        .abilityHidden = {ABILITY_RATTLED, ABILITY_MOODY},//only reason to be dark is couter intimidate but best is give an intimidate counter ability instead
         //.bodyColor = BODY_COLOR_PURPLE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -6725,6 +6737,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //its dark because people find it scary, but its nice i.e fairy half
     //Plus given my game the type works really well,
     //should finally give granbull its own niche
+    //think I can git rid of quick feet
+    //w rattled and the new type change
+    //I quad resist dark so I can just use beatup strats to make
+    //this thing insane o.0
+    //Don't think defiant works/need defiant now?
 
     [SPECIES_QWILFISH] =
     {
