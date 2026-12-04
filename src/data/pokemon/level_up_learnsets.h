@@ -2389,6 +2389,8 @@ static const struct LevelUpMove sPinsirLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sTaurosLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_PURSUIT)
+    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE)
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER)
     LEVEL_UP_MOVE( 1, MOVE_BODY_SLAM)
     LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN)
@@ -2397,11 +2399,11 @@ static const struct LevelUpMove sTaurosLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 4, MOVE_RAGE)
     LEVEL_UP_MOVE( 5, MOVE_WORK_UP)
     LEVEL_UP_MOVE( 7, MOVE_BULK_UP)
-    LEVEL_UP_MOVE(10, MOVE_ASSURANCE)
+    LEVEL_UP_MOVE(10, MOVE_HORN_ATTACK)
     LEVEL_UP_MOVE(13, MOVE_SCARY_FACE)
-    LEVEL_UP_MOVE(15, MOVE_PURSUIT) //Changed mind makes sense to keep
+    LEVEL_UP_MOVE(15, MOVE_POUNCE)
     LEVEL_UP_MOVE(19, MOVE_SWAGGER)
-    LEVEL_UP_MOVE(20, MOVE_HORN_ATTACK)
+    LEVEL_UP_MOVE(20, MOVE_TAIL_SLAP)
     LEVEL_UP_MOVE(26, MOVE_BULLDOZE)
     LEVEL_UP_MOVE(30, MOVE_ZEN_HEADBUTT)
     LEVEL_UP_MOVE(35, MOVE_RAGING_BULL)
@@ -22296,12 +22298,14 @@ static const struct LevelUpMove sMiraidonLevelUpLearnset[] = {
 //#endif //P_FAMILY_MIRAIDON
 
 static const struct LevelUpMove sTaurosPaldeanCombatBreedLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TAIL_SLAP)
+    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE)
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE)
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP)
     LEVEL_UP_MOVE( 5, MOVE_WORK_UP)
     LEVEL_UP_MOVE(10, MOVE_DOUBLE_KICK)
-    LEVEL_UP_MOVE(15, MOVE_ASSURANCE)
+    LEVEL_UP_MOVE(15, MOVE_PURSUIT)
     LEVEL_UP_MOVE(20, MOVE_HEADBUTT)
     LEVEL_UP_MOVE(25, MOVE_SCARY_FACE)
     LEVEL_UP_MOVE(30, MOVE_ZEN_HEADBUTT)
@@ -22313,8 +22317,12 @@ static const struct LevelUpMove sTaurosPaldeanCombatBreedLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_CLOSE_COMBAT)
     LEVEL_UP_END
 };
+//LVL 15 moves are all speed/movement moves
+//think changee to pursuit
 
 static const struct LevelUpMove sTaurosPaldeanBlazeBreedLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TAIL_SLAP)
+    LEVEL_UP_MOVE( 1, MOVE_PURSUIT)
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE)
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP)
@@ -22334,6 +22342,8 @@ static const struct LevelUpMove sTaurosPaldeanBlazeBreedLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sTaurosPaldeanAquaBreedLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TAIL_SLAP)
+    LEVEL_UP_MOVE( 1, MOVE_PURSUIT)
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE)
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP)

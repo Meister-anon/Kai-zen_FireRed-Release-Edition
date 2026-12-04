@@ -7942,6 +7942,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
+        .pulseMove = TRUE, //legacy change
         .airborneDmgState = DAMAGES_AIRBORNE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RECHARGE,
@@ -13694,6 +13695,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TailSlap,
     },
+    //look into increasing distribution but not 
+    //invalidate double hit
+    //maybe give double hit to some technician mon
+    //so that can stand out?
+    //oh nvm double hit has 60 instances
+    //tail slap has 13 should be able to safely increase the latter
+    //without issue -vsonic -done
 
     [MOVE_HURRICANE] =
     {

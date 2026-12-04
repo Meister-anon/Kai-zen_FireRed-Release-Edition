@@ -38462,6 +38462,12 @@ const struct SpeciesInfo gSpeciesInfo[] =
 //plus combat breed already made more sense as a dark type
 //than pure fighting based on moveset patterns
 //w loss of stab w most of its moveset boosted attack
+//fuck it other than intimidate block which is very good
+//idk if making dark makes better sense?
+//well they are intense like dark types
+//yeah fuck it I'll set them back to fighting
+//keep this part dark
+//
 [SPECIES_TAUROS_PALDEAN_COMBAT_BREED] =
     {
         .speciesName = _("Tauros"),
@@ -38475,7 +38481,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
               30,
               70
         ),
-        MON_TYPES(TYPE_DARK, TYPE_FIGHTING), //need decide if make raging bull type dark or fighting
+        MON_TYPES(TYPE_FIGHTING, TYPE_DARK), //need decide if make raging bull type dark or fighting
         .catchRate = 45,
         .expYield = 211,
       //  .evYield_Attack = 2,
@@ -38538,7 +38544,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
               30,
               70
         ),
-        MON_TYPES(TYPE_DARK, TYPE_FIRE),
+        MON_TYPES(TYPE_FIGHTING, TYPE_FIRE),
         .catchRate = 45,
         .expYield = 211,
       //  .evYield_Attack = 2,
@@ -38603,7 +38609,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
               30,
               70
         ),
-        MON_TYPES(TYPE_DARK, TYPE_WATER),
+        MON_TYPES(TYPE_FIGHTING, TYPE_WATER),
         .catchRate = 45,
         .expYield = 211,
       //  .evYield_Attack = 2,
