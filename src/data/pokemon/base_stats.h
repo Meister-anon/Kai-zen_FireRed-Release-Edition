@@ -9636,7 +9636,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Sableye"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(68, 75, 75, 47, 65, 65),
+         STATS(68, 75, 82, 30, 65, 75),
         MON_TYPES(TYPE_DARK, TYPE_GHOST),
         .catchRate = 45,
         .expYield = 133,
@@ -9666,7 +9666,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //only reason its attack is mentioned is more because of its bad moves (lost payback in late gen) and relative frailty with low speed
     //gabite has similar similar def/spdef but 20 more hp, 20 more atk and double speed...
     //think will boost hp, keep atk where it is, there's no reason for to be so low hp, its not a pre evo
-    
+    //rearranged stats looking at legacy realized boosting speed was unnecessary
+
     [SPECIES_MAWILE] =
     {
         .speciesName = _("Mawile"),
