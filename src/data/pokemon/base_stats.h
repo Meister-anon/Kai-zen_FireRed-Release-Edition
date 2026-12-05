@@ -30827,8 +30827,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_WATER_2,
         .eggGroup2 = EGG_GROUP_WATER_2,
-        .abilities = {ABILITY_RATTLED, ABILITY_ADAPTABILITY},
-        .abilityHidden = {ABILITY_MOLD_BREAKER, ABILITY_NONE},
+        .abilities = {ABILITY_SWIFT_SWIM, ABILITY_ADAPTABILITY},
+        .abilityHidden = {ABILITY_MOLD_BREAKER, ABILITY_NO_GUARD},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -51945,10 +51945,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
             120,
-            112,
+            72,
             65,
-            78,
-            80,
+            98,
+            100,
             75
             ),
             MON_TYPES(TYPE_WATER, TYPE_GHOST),
@@ -51961,8 +51961,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
             .growthRate = GROWTH_MEDIUM_FAST,
             .eggGroup1 = EGG_GROUP_WATER_2,
             .eggGroup2 = EGG_GROUP_WATER_2,
-            .abilities = {ABILITY_RATTLED, ABILITY_ADAPTABILITY},
-        .abilityHidden = {ABILITY_MOLD_BREAKER, ABILITY_NONE},
+            .abilities = {ABILITY_SWIFT_SWIM, ABILITY_ADAPTABILITY},
+            .abilityHidden = {ABILITY_MOLD_BREAKER, ABILITY_MARVEL_SCALE},
             //.bodyColor = BODY_COLOR_GREEN,
             .noFlip = FALSE,
             .floating = FALSE,
@@ -51971,8 +51971,19 @@ const struct SpeciesInfo gSpeciesInfo[] =
             .levelUpLearnset = sBasculegionLevelUpLearnset,
             .tmhmLearnset = sBasculegionTMHMLearnset,
             .evolutions = NULL, //Should hopefully blank these for now without issue
-            
-        },
+    },
+    //stats are wrong meant to be gender difference stats
+    //female more special rn is useless in comp
+    //need setup new dist
+    //Looked over dex entry this seems to make sense
+    //male form references strength,
+    //female form talks of swiftness
+    //makes illussions think give each unique hidden ability
+    //ABILITY_WONDER_SKIN to mess w accuracy on attempt to set w a status
+    //or can give ABILITY_MARVEL_SCALE  which boosts def 1.5
+    //if set w a status would be used w flame orb
+    //to proc effect accomplishes same benifit of blocking status
+    //would prevent all status by setting a status
 
     [SPECIES_FRILLISH_FEMALE] =
     {
