@@ -8829,7 +8829,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
             .pp = 40,
             #endif
         .effect = EFFECT_STEAL_ITEM,
-        .type = TYPE_NORMAL,
+        .type = TYPE_FAIRY,
         .accuracy = 100,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -8845,6 +8845,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Covet,
     },
+    //good to make fairy move
+    //Increase distribution -alkready had good distro
 
     [MOVE_VOLT_TACKLE] =
     {
