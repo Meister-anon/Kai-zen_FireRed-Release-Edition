@@ -2244,7 +2244,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //.contestComboMoves = {COMBO_STARTER_CHARGE},
         .battleAnimScript = gBattleAnimMove_ThunderShock,
     },//animation seems to be playing on wrong mon
-    //...thought fixed that..
+    //...thought fixed that.
+    //fixed now, initial issue was fixed
+    //this was a separate one from a change in 
+    //battle anim scripts was handled took update from em to add ANIM_TARGET to end
+    //unfortunate unsure if any other are missing that and no real way to check
+    //vsonic important
 
     [MOVE_THUNDERBOLT] =
     {
