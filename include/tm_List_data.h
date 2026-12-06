@@ -291,6 +291,7 @@ MOVE_BREAKING_SWIPE
 leech seed - think want this to -  mostly just for phione
 steel surge
 close combat late stage tm
+MOVE_RECHARGE
 */
 
 //should add stomping tantrum? see its a tm in gen 9

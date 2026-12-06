@@ -6991,6 +6991,17 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //idk what was going on with this, but don't need argument
     //better to just do stat change in script itself
     //argument command breaks otherswise
+    //idk if worked on master broken in this branch
+    //acts weird idk why I didn't just make a status
+    //that goes away that boosts sp atk of next attack?
+    //oh wait it does work, boosts sp def 2 stages on first use
+    //at end of next turn sp atk is boosted indefinitely
+    //but can attack normally following first use
+    //sp def doesnt go up again after repeated use
+    //but can be used to further increase sp atk
+    //it works properly its slightly awkard but that's for balance
+    //its very good/solid, also the delayed effects
+    //prevent it from being completely snatched...I think?
 
     [MOVE_TAUNT] =
     {
