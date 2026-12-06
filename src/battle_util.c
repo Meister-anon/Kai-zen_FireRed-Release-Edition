@@ -869,7 +869,7 @@ bool32 TryRunFromBattle(enum BattlerId battler)
     //I know wrap does ok only wrap counts for trap speed drop
 
 
-    else if (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_GHOST, TRUE) && gBattleMons[battler].species != SPECIES_SPIRITOMB)
+    else if (IsBattlerofTypeAffinity(battler, ability, TYPE_GHOST, TRUE) && gBattleMons[battler].species != SPECIES_SPIRITOMB)
     {
         ++effect;
     }//vsonic if add ability that gives ghost type affinity keep isbattlertype and add below same as aviator
@@ -5747,6 +5747,7 @@ bool32 IsMoldBreakerTypeAbility(enum BattlerId battler, enum Ability ability)
     return FALSE;
 }
 
+//Hmm just realized can potentially use this for breaking through affinity
 static inline bool32 CanBreakThroughAbility(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 hasAbilityShield, u32 ignoreMoldBreaker)
 {
     if (hasAbilityShield || ignoreMoldBreaker || battlerDef == battlerAtk)
@@ -5831,7 +5832,7 @@ u32 GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMoldBreaker, 
 //removing ai check with addition of ctx struct can get what  need from that
 //don't think can use ctx as argument tho
 #define NEW_ABILITY_CATEGORY //-use only for things that don't affect type chart relations
-bool8 IsBattlerofTypeAffinity(enum Ability atkAbility, enum BattlerId battlerToCheck, enum Ability battlerAbility, u8 typeFactor, bool32 SelfAffecting)
+bool8 IsBattlerofTypeAffinity(enum BattlerId battlerToCheck, enum Ability battlerAbility, u8 typeFactor, bool32 SelfAffecting)
 {
     //extra protection for effects that check partner 
     //takes place before attacks so think should be fine without alive check?
@@ -5851,9 +5852,39 @@ bool8 IsBattlerofTypeAffinity(enum Ability atkAbility, enum BattlerId battlerToC
     //going back I don't need battleratk I really can just use have a bool for selftarget
     //I just brain farted and couldn't realize it, should be fine to pass from
     //ai functions
+    //thought may not need self affecting and atkability
+    //could use battler not equal gbattlerattacker
+    //and gBattleStruct->moldBreakerActive
+    //can exclude targetbattler ability breakable
+    //as all affinities are breakable
+    //just need better understand how moldbreakeractive is used/set
+    //is confusing
+    //but if used in ai checks then can't use battlerattacker...
+    //ok not in ai but using cntx helper
+    //hmm ok seems rather than atkability long as I have selfaffecting
+    //which tells if affinity check is for offense or defense
+    //when self affecting is false its checking the opponent
+    //ideally I can remove atkabiilty argumetn
+    //and replace w check for moldbreakeractive
+    //yet I STILL don't understand how its used
+    //I get it now, main thing is where the func is set
+    //has check for currmove not none because its also called in atkcanceler
+    //meaning it updates modlbreaker status on each attack
+    //so biggest thing I need to understand is when it gets set
+    //compared to where I have my affinity checks
+    //I see it set in pp atkcanceler
+    //moldbreaker check appears to be at end of cancelers
+    //so wouldn't work for check here
+    //hmm but also is in handleAction_UseMove which occurs
+    //before atkcancelers so believe may be usable here like I want
+    //followed path looks solid
+    //handleaction triggers before atkcanceler
+    //and sets moldbreaker so should be able to use here
+    //realize logic wrong don't want return here
+    //as still need to check for type itself
     if (SelfAffecting == FALSE
-    && atkAbility == ABILITY_MOLD_BREAKER)
-        return FALSE;
+    && gBattleStruct->moldBreakerActive)
+        battlerAbility = ABILITY_NONE;
 
     switch(typeFactor)
     {
@@ -6228,6 +6259,25 @@ bool32 CanBePoisoned(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     return FALSE;
 }
 
+//need test hopefully works for keeping poison 
+//consistent without needing to change in multiple places
+//looks good, now just need type check for battler effectiveness -vsonic important
+bool32 CanPoisonType(enum BattlerId battlerDef, enum Ability abilityDef)
+{
+    //mostly accurate can use this w poison move
+    //if modifier is 0 i.e immune to poison
+    //can say cant be poisoned
+    u16 species = gBattleMons[battlerDef].species;
+    //immunity don't need ability check
+    //enum Ability battlerAbility = GetBattlerAbility(battlerDef);
+    
+    if (IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_POISON, FALSE)
+    || CalcPartyMonTypeEffectivenessMultiplier(MOVE_POISON_STING, species, ABILITY_NONE) == UQ_4_12(0.0))
+        return FALSE;
+
+    return TRUE;
+}
+
 // TODO: check order of battlerAtk and battlerDef
 bool32 CanBeBurned(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
@@ -6299,7 +6349,16 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyPoisoned;
         }
-        else if (abilityAtk != ABILITY_CORROSION && IS_BATTLER_ANY_TYPE(battlerDef, TYPE_POISON, TYPE_STEEL))
+        //need test make sure this operator logic works and doesnt change to or 
+        //rather than and
+        //canpoisontype not perfect since it uses spescies type not battler type
+        //and type changing moves exist
+        //annoyingly believe will need make type effect standalone func
+        //that ignores target ability
+        else if (abilityAtk != ABILITY_CORROSION 
+        && !CanPoisonType(battlerDef, abilityDef)
+        )
+        //IS_BATTLER_ANY_TYPE(battlerDef, TYPE_POISON, TYPE_STEEL))
         {
             battleScript = BattleScript_NotAffected;
         }
@@ -7104,8 +7163,8 @@ static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability
     if (IsFloatingSpecies(species))//used if as breakline, as else if only reads if everything above it is false
         grounded = FALSE; //nice new version of floating setup greatly cleanns up this function
 
-    else if ((IsBattlerofTypeAffinity(atkAbility, battler, ability, TYPE_FLYING, FALSE)
-    || IsBattlerofTypeAffinity(atkAbility, battler, ability, TYPE_WIND, FALSE))
+    else if ((IsBattlerofTypeAffinity(battler, ability, TYPE_FLYING, FALSE)
+    || IsBattlerofTypeAffinity(battler, ability, TYPE_WIND, FALSE))
      && holdEffect == HOLD_EFFECT_FLOAT_STONE)
         grounded = FALSE;
     //for setting the sript to play think can do it in atk49 moveend
@@ -8680,7 +8739,7 @@ static inline u32 CalcDefenseStat(struct BattleContext *ctx)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.65));
 
     //status effects
-    if (IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_GROUND, FALSE) 
+    if (IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_GROUND, FALSE) 
     && (sideStatus & SIDE_STATUS_MUDSPORT) && !usesDefStat) //if done right these should stack
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.7));
         //spDefense = (170 * spDefense) / 100; 
@@ -8692,15 +8751,15 @@ static inline u32 CalcDefenseStat(struct BattleContext *ctx)
     }
 
     // sandstorm sp.def boost for rock types
-    if ((IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_ROCK, FALSE) 
-    || IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_GROUND, FALSE)) 
+    if ((IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_ROCK, FALSE) 
+    || IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_GROUND, FALSE)) 
     && IsBattlerWeatherAffected(battlerDef, WEATHER_SANDSTORM) && !usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
 
     //considered giving hail and snow diff buffs more phsy def for hail
     //but believe too much to manage and too much w defense changes to type    
     // snow def boost for ice types
-    if (IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_ICE, FALSE) 
+    if (IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_ICE, FALSE) 
     && IsBattlerWeatherAffected(battlerDef, WEATHER_COLD_ANY))
     {
         if (usesDefStat)
@@ -10205,7 +10264,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct BattleCont
     if (GetMoveCategory(ctx->move) == DAMAGE_CATEGORY_STATUS && ctx->move != MOVE_THUNDER_WAVE)
     {
         modifier = UQ_4_12(1.0);
-        if (ctx->move == MOVE_GLARE && IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_GHOST, FALSE))
+        if (ctx->move == MOVE_GLARE && IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_GHOST, FALSE))
             modifier = UQ_4_12(0.0);
     }
 
@@ -10229,7 +10288,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct BattleCont
         
     }
     else if (GetMoveEffect(ctx->move) == EFFECT_SHEER_COLD 
-    && IsBattlerofTypeAffinity(ctx->abilityAtk, ctx->battlerDef, ctx->abilityDef, TYPE_ICE, FALSE))
+    && IsBattlerofTypeAffinity(ctx->battlerDef, ctx->abilityDef, TYPE_ICE, FALSE))
     {
         modifier = UQ_4_12(0.0);
     }
@@ -11441,7 +11500,7 @@ enum MoveTarget GetBattlerMoveSelectionTargetType(enum BattlerId battler, enum M
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
     if (effect == EFFECT_CURSE 
-    && !IsBattlerofTypeAffinity(GetBattlerAbility(battler), battler, GetBattlerAbility(battler), TYPE_GHOST, TRUE))
+    && !IsBattlerofTypeAffinity(battler, GetBattlerAbility(battler), TYPE_GHOST, TRUE))
         return TARGET_USER;
 
     if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
@@ -11948,6 +12007,8 @@ void ClearDamageCalcResults(void)
     gBattleStruct->unableToUseMove = FALSE;
 	gBattleStruct->preAttackAnimPlayed = FALSE;
     gBattleScripting.savedDmg = 0;
+
+    //check each turn for if mold breaker is active
     if (gCurrentMove != MOVE_NONE)
         gBattleStruct->moldBreakerActive = IsMoldBreakerTypeAbility(gBattlerAttacker, GetBattlerAbility(gBattlerAttacker)) || MoveIgnoresTargetAbility(gCurrentMove);
     else
@@ -12369,7 +12430,7 @@ bool32 CanMoveSkipAccuracyCalc(enum BattlerId battlerAtk, enum BattlerId battler
     u32 nonVolatileStatus = GetMoveNonVolatileStatus(move);
 
     if ((gBattleMons[battlerDef].volatiles.lockOn && gBattleMons[battlerDef].volatiles.battlerWithSureHit == battlerAtk)
-     || (move == MOVE_TOXIC && IsBattlerofTypeAffinity(abilityAtk, battlerDef, abilityDef, TYPE_POISON, FALSE))
+     || (move == MOVE_TOXIC && IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_POISON, FALSE))
      || gBattleMons[battlerDef].volatiles.glaiveRush)
     {
         effect = TRUE;
@@ -12505,8 +12566,8 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     #define FLYING_TYPE_BONUS
         if (IsBattlerGrounded_IgnoreException(battlerAtk, atkAbility, atkHoldEffect)
         && !IsBattlerGrounded_IgnoreException(battlerDef, defAbility, defHoldEffect) //make function for below
-        && (IsBattlerofTypeAffinity(atkAbility, battlerDef, defAbility, TYPE_FLYING, FALSE)
-        || IsBattlerofTypeAffinity(atkAbility, battlerDef, defAbility, TYPE_WIND, FALSE))
+        && (IsBattlerofTypeAffinity(battlerDef, defAbility, TYPE_FLYING, FALSE)
+        || IsBattlerofTypeAffinity(battlerDef, defAbility, TYPE_WIND, FALSE))
         && atkAbility != ABILITY_KEEN_EYE
         && atkAbility != ABILITY_MINDS_EYE
         && atkAbility != ABILITY_GOLDENEYE
@@ -12552,9 +12613,9 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
         //sand stream is not here beacuse it explicitly does not give weather immunity
         if (IsBattlerWeatherAffected(battlerAtk, WEATHER_SANDSTORM) 
         && !(MoveSureHitEvasionBoostedTargets(gCurrentMove))
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_ROCK, TRUE)
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_STEEL, TRUE)
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_GROUND, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_ROCK, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_STEEL, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_GROUND, TRUE)
         && atkAbility != ABILITY_SAND_RUSH
         && atkAbility != ABILITY_SAND_VEIL
         && atkAbility != ABILITY_SAND_FORCE
@@ -12569,9 +12630,9 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
         if (((gBattleMons[battlerAtk].volatiles.sandtomb)
        )
         && !(MoveSureHitEvasionBoostedTargets(gCurrentMove))
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_ROCK, TRUE)
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_STEEL, TRUE)
-        && !IsBattlerofTypeAffinity(atkAbility, battlerAtk, atkAbility, TYPE_GROUND, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_ROCK, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_STEEL, TRUE)
+        && !IsBattlerofTypeAffinity(battlerAtk, atkAbility, TYPE_GROUND, TRUE)
         && atkAbility != ABILITY_SAND_RUSH
         && atkAbility != ABILITY_SAND_VEIL
         && atkAbility != ABILITY_SAND_FORCE
@@ -12629,7 +12690,7 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     if (IsBattlerTrappedViaMove(battlerDef))
                 calc = (calc * 115) / 100;//  should still select normally before hand, but it just change when executed.
     if (gBattleMons[battlerDef].status1 & STATUS1_SLEEP) { //.target = MOVE_TARGET_SELECTED, 
-        if (IsBattlerofTypeAffinity(atkAbility, battlerDef, defAbility, TYPE_PSYCHIC, FALSE)) //important chek this think have function for type checking
+        if (IsBattlerofTypeAffinity(battlerDef, defAbility, TYPE_PSYCHIC, FALSE)) //important chek this think have function for type checking
             calc = (calc * 105) / 100; // to take advantage of these buffs I want to have a button to display real move accuracy in battle. maybe L
         else
             calc = (calc * 160) / 100;
@@ -12717,7 +12778,7 @@ bool32 BreaksThroughSemiInvulnerablity(enum BattlerId battlerAtk, enum BattlerId
 
     if (state != STATE_COMMANDER)
     {
-        if (move == MOVE_TOXIC && IsBattlerofTypeAffinity(abilityAtk, battlerDef, abilityDef, TYPE_POISON, FALSE))
+        if (move == MOVE_TOXIC && IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_POISON, FALSE))
             return TRUE;
         if (IsSureHitAbility(abilityAtk) || IsSureHitAbility(abilityDef))
             return TRUE;
@@ -12774,7 +12835,7 @@ static bool32 IsOpposingSideEmpty(enum BattlerId battler)
 bool32 IsAffectedByPowderMove(enum BattlerId battler, enum Ability ability, enum Ability atkAbility, enum HoldEffect holdEffect)
 {
     if ((ability == ABILITY_OVERCOAT)
-        || IsBattlerofTypeAffinity(atkAbility, battler, ability, TYPE_GRASS, FALSE)
+        || IsBattlerofTypeAffinity(battler, ability, TYPE_GRASS, FALSE)
         || holdEffect == HOLD_EFFECT_SAFETY_GOGGLES)
         return FALSE;
     return TRUE;
@@ -13113,7 +13174,7 @@ bool32 TryActivateBattlePoisonHeal(enum BattlerId battler)  //change mind better
             return TRUE;
         }
 
-        else if (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_POISON, TRUE) 
+        else if (IsBattlerofTypeAffinity(battler, ability, TYPE_POISON, TRUE) 
             && ((GetBattlerHoldEffect(battler) == HOLD_EFFECT_BLACK_SLUDGE)
             || (GetBattlerHoldEffect(battler) == HOLD_EFFECT_TOXIC_ORB)))
         {
@@ -13149,7 +13210,7 @@ bool32 TryActivateHeatTrance(enum BattlerId battler)  //change mind better to do
 
         //since I already stipulated ability is heat trance this is fine
         //it just means is fire type
-        else if (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_FIRE, TRUE) 
+        else if (IsBattlerofTypeAffinity(battler, ability, TYPE_FIRE, TRUE) 
             && ((GetBattlerHoldEffect(battler) == HOLD_EFFECT_FLAME_ORB)))
         {
             return TRUE;

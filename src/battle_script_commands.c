@@ -16963,10 +16963,10 @@ void BS_HandleEscapePrevention(void)
 
     if (gBattleMons[battler].volatiles.escapePrevention
     || battlerability == ABILITY_HANDS_OF_FATE
-    || (IsBattlerofTypeAffinity(abilityAtk, battler, battlerability, TYPE_GHOST, SelfTarget)
+    || (IsBattlerofTypeAffinity(battler, battlerability, TYPE_GHOST, SelfTarget)
     && gBattleMons[battler].species != SPECIES_SPIRITOMB)
-    || ((IsBattlerofTypeAffinity(abilityAtk, battler, battlerability, TYPE_FLYING, SelfTarget)
-    || IsBattlerofTypeAffinity(abilityAtk, battler, battlerability, TYPE_WIND, SelfTarget))
+    || ((IsBattlerofTypeAffinity(battler, battlerability, TYPE_FLYING, SelfTarget)
+    || IsBattlerofTypeAffinity(battler, battlerability, TYPE_WIND, SelfTarget))
     && !IsFlyingTypeBattlerUnableToFly(battler))
     )
     {
@@ -17109,7 +17109,7 @@ void BS_affinitybasedjump(void)  //may need to adjust currinstr values
         //need check consider replacing w IsBattlerofTypeAffinity
         //but only want that to apply to specific type based system effects not type chart related things
         //so think will reinstate jumpiftype2 script to use specifically for that as an alternative
-        if (IsBattlerofTypeAffinity(abilityAtk, battler, battlerAbility, type, SelfTarget))
+        if (IsBattlerofTypeAffinity(battler, battlerAbility, type, SelfTarget))
             gBattlescriptCurrInstr = jumpPtr;
         else
             gBattlescriptCurrInstr = cmd->nextInstr;
@@ -17117,7 +17117,7 @@ void BS_affinitybasedjump(void)  //may need to adjust currinstr values
     // jumpifnottype
     else       //FALSE
     {
-        if (IsBattlerofTypeAffinity(abilityAtk, battler, battlerAbility, type, SelfTarget))
+        if (IsBattlerofTypeAffinity(battler, battlerAbility, type, SelfTarget))
             gBattlescriptCurrInstr = cmd->nextInstr;
         else
             gBattlescriptCurrInstr = jumpPtr;

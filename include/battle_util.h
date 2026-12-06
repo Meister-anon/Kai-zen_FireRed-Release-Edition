@@ -462,6 +462,7 @@ bool32 IsEntrainmentTargetOrSimpleBeamBannedAbility(u16 ability);
 bool8 IsMoveCounterAttack(u16 move); 
 
 bool32 DoesMoveUseCryInBattleAnim(enum Move move);
+bool32 CanPoisonType(enum BattlerId battlerDef, enum Ability abilityDef);
 bool32 CanBeParalyzedViaAbility(enum BattlerId battlerId);
 bool32 CanThaw(u32 move, enum BattlerId battler); //always use gcurrentmove hope work, need rewrite for modern update
 bool32 CanBattlerHeal(enum BattlerId battlerId); //simplify heal check
@@ -566,7 +567,7 @@ bool8 ShouldCacophonyElevateMoveEffect(u16 move);
 void CacophonyElevateMoveEffect(void);
 
 //reworked function to include moldbreaker negate for cleaner use
-bool8 IsBattlerofTypeAffinity(enum Ability atkAbility, enum BattlerId battlerToCheck, enum Ability battlerAbility, u8 typeFactor, bool32 SelfAffecting); //for new category of abiility, replace sipmle checks for isbattler type
+bool8 IsBattlerofTypeAffinity(enum BattlerId battlerToCheck, enum Ability battlerAbility, u8 typeFactor, bool32 SelfAffecting); //for new category of abiility, replace sipmle checks for isbattler type
 //was still tweaking unsure if keep
 u8 ShouldActivateBindingBand(void); //function made for attempt setup pre healthbar drop activation
 

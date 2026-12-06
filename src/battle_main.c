@@ -3959,6 +3959,11 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
     enum BattleMoveEffects effect = GetMoveEffect(gCurrentMove);
 
     ClearIllusionMon(battler);
+    //taken from EE clearsetdataonleave func
+    //remove on port
+    if (battler == gBattlerAttacker)
+        gBattleStruct->moldBreakerActive = FALSE;
+
     if (effect != EFFECT_BATON_PASS)
     {
         for (i = 0; i < NUM_BATTLE_STATS; ++i)
@@ -4147,6 +4152,16 @@ const u8* FaintClearSetData(enum BattlerId battler) //see about make status1 not
     enum BattlerId battlerSide = GetBattlerSide(battler);
     bool32 keepGastroAcid = gBattleMons[battler].volatiles.gastroAcid;
     bool32 keepTransformed = gBattleMons[battler].volatiles.transformed;
+
+    //taken from EE clearsetdataonleave func
+    //remove on port
+    //looks weird but battlestruct is set of
+    //effects that apply to a individual battler
+    //so this makes sense if moldbreaker user is fainted battler
+    //clear effect
+    if (battler == gBattlerAttacker)
+        gBattleStruct->moldBreakerActive = FALSE;
+
 
     for (enum Stat i = 0; i < NUM_BATTLE_STATS; ++i)
         gBattleMons[battler].statStages[i] = DEFAULT_STAT_STAGE;
@@ -5700,7 +5715,7 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed /= 2;
     //note with affinity change need to pay close attention to interaction could be broken on wrong mon
     //...float stone onix is probably the fastest mon in the game?
-    else if (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_ROCK, TRUE) && holdEffect == HOLD_EFFECT_FLOAT_STONE)
+    else if (IsBattlerofTypeAffinity(battler, ability, TYPE_ROCK, TRUE) && holdEffect == HOLD_EFFECT_FLOAT_STONE)
         speed = (speed * 150) / 100;
     else if (holdEffect == HOLD_EFFECT_CHOICE_SCARF)
         speed = (speed * 150) / 100;
@@ -5712,7 +5727,7 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed *= 2;
     if (gBattleMons[battler].volatiles.unburdenActive)
         speed *= 2;
-    if (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_GRASS, TRUE) && (gSideStatuses[GET_BATTLER_SIDE(battler)] & SIDE_STATUS_WATERSPORT)) //give to more grass types
+    if (IsBattlerofTypeAffinity(battler, ability, TYPE_GRASS, TRUE) && (gSideStatuses[GET_BATTLER_SIDE(battler)] & SIDE_STATUS_WATERSPORT)) //give to more grass types
         speed = (speed * 150) / 100; //should prob make grass specific text string, i.e x became revitalized  //vsonic important
         //put in moveendI guess moveend sport, just to display string vsonic
 
@@ -5727,9 +5742,9 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         //flyig tuype can still just get up and fly away
         //and strengthens type a bit, but need function for flyingmonthatcantfly or something
         //make simpler permanently grounded species could combine nah can't fit in category well
-        if ((IsBattlerofTypeAffinity(ability, battler, ability, TYPE_GHOST, TRUE) && gBattleMons[battler].species != SPECIES_SPIRITOMB)
-        || (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_FLYING, TRUE) && !IsFlyingTypeBattlerUnableToFly(battler) && !IsBattlerGrounded(battler, ability, atkability, holdEffect))
-        || (IsBattlerofTypeAffinity(ability, battler, ability, TYPE_WIND, TRUE) && !IsFlyingTypeBattlerUnableToFly(battler) && !IsBattlerGrounded(battler, ability, atkability, holdEffect)))
+        if ((IsBattlerofTypeAffinity(battler, ability, TYPE_GHOST, TRUE) && gBattleMons[battler].species != SPECIES_SPIRITOMB)
+        || (IsBattlerofTypeAffinity(battler, ability, TYPE_FLYING, TRUE) && !IsFlyingTypeBattlerUnableToFly(battler) && !IsBattlerGrounded(battler, ability, atkability, holdEffect))
+        || (IsBattlerofTypeAffinity(battler, ability, TYPE_WIND, TRUE) && !IsFlyingTypeBattlerUnableToFly(battler) && !IsBattlerGrounded(battler, ability, atkability, holdEffect)))
         {
             if (gBattleMons[battler].volatiles.trapSetViaMoldBreaker)
                 speed /= 2;
@@ -6161,7 +6176,8 @@ static void TurnValuesCleanUp(bool8 var0) //resets protect structs specific disb
     gBattleStruct->tryDestinyBond = FALSE;
     gBattleStruct->tryGrudge = FALSE;
     ClearPursuitValues();
-    ClearDamageCalcResults();}
+    ClearDamageCalcResults();
+}
 
 static void SpecialStatusesClear(void) //intimidatedmon is a special status so this function is what's resetting it outside of the faint condition
 {
