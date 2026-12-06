@@ -15757,8 +15757,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_GRASS,
-        .abilities = {ABILITY_OVERGROW, ABILITY_CONTRARY},
-        .abilityHidden = {ABILITY_SAND_RUSH, ABILITY_PRANKSTER},
+        .abilities = {ABILITY_OVERGROW, ABILITY_PRANKSTER},
+        .abilityHidden = {ABILITY_CONTRARY, ABILITY_SERENE_GRACE},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -15862,8 +15862,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_BLAZE, ABILITY_FLAME_BODY},
-        .abilityHidden = {ABILITY_THICK_FAT, ABILITY_GUTS},
+        .abilities = {ABILITY_BLAZE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -15897,8 +15897,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_BLAZE, ABILITY_KLUTZ}, //hard to decide think I like rattled better as a consistent effect?
-        .abilityHidden = {ABILITY_THICK_FAT, ABILITY_SAND_RUSH}, //hes kind of a slow glass canon? so guess these are fine?
+        .abilities = {ABILITY_THICK_FAT, ABILITY_FLAME_BODY}, //hard to decide think I like rattled better as a consistent effect?
+        .abilityHidden = {ABILITY_BLAZE, ABILITY_SAND_RUSH}, //hes kind of a slow glass canon? so guess these are fine?
         //.bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -15925,18 +15925,18 @@ const struct SpeciesInfo gSpeciesInfo[] =
         100,
         85
         ),
-        MON_TYPES(TYPE_GROUND, TYPE_FIGHTING),
+        MON_TYPES(TYPE_GROUND, TYPE_FIGHTING),//include mega emboar w floating mechanic moldbreaker goes very far plus new ground type
         .catchRate = 45,
         .expYield = 238,
         //.evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(12.5),//think add moldbreaker to torchsoul give that to mega form too
         .eggCycles = 20,
         .friendship = 15,
-        .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroup1 = EGG_GROUP_FIELD,
+        .growthRate = GROWTH_MEDIUM_SLOW, //w reworked recoil think flame body more preferred specially for cost of losing item slot to use klutz
+        .eggGroup1 = EGG_GROUP_FIELD, //Torch soul too good to be most common ability swap to hidden
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_TORCHSOUL, ABILITY_KLUTZ}, //magma armor, or klutz magma armor would be nice but think it wants recoil block more
-        .abilityHidden = {ABILITY_THICK_FAT, ABILITY_SAND_RUSH},// want to get triple stab so blaze may get rid of adaptability?
+        .abilities = {ABILITY_THICK_FAT, ABILITY_FLAME_BODY}, //magma armor, or klutz magma armor would be nice but think it wants recoil block more
+        .abilityHidden = {ABILITY_TORCHSOUL, ABILITY_SAND_RUSH},// want to get triple stab so blaze may get rid of adaptability?
         //.bodyColor = BODY_COLOR_RED, //w speed drop don't think sand rush really worth it, keep anyway
         .noFlip = FALSE,
         .floating = FALSE,//nah imma drop sand rush for magma armor
@@ -23448,6 +23448,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = EVOLUTION({EVO_LEVEL, RELATIVE_EVO(32, LOW_EFFORT), 0, SPECIES_SLIGGOO},
             {EVO_LEVEL_FORM, RELATIVE_EVO(32, LOW_EFFORT), F_HISUIAN_FORM, SPECIES_SLIGGOO_HISUIAN}), //Should hopefully blank these for now without issue
     },
+    //keep low effort this thing is abysmal to level
+    //passed level 20 playing legacy might be better w my changes
+    //really holds up to title of weakest dragon sheesh
+    //dies in one hit to everything that's hit lvl 30 power spike
 
     [SPECIES_SLIGGOO] =
     {

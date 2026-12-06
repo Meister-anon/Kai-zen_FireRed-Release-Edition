@@ -3133,7 +3133,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TORCHSOUL] =
     {
         .name = _("Torch Soul"),
-        .description = COMPOUND_ABILITY_STRING("Possesses a burning inner-flame.\nGain FIRE Affinity and boosts Fire moves."),
+        .description = COMPOUND_ABILITY_STRING("Possesses a burning inner-flame.\nGain psuedo FIRE type and Moldbreaker."),
         .aiRating = 5,
         .breakable = TRUE,
     },

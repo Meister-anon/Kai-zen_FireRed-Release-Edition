@@ -2297,17 +2297,17 @@ static const struct AbilityLearnset sTepigAbilityLearnset[] = {
 
 static const struct AbilityLearnset sPigniteAbilityLearnset[] = {
     ABILITY_FLASH_FIRE,
+    ABILITY_KLUTZ,
     ABILITY_RECKLESS,
     ABILITY_MOLD_BREAKER,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sEmboarAbilityLearnset[] = {
+    ABILITY_KLUTZ,
     ABILITY_RECKLESS,
     ABILITY_FLASH_FIRE,
-    ABILITY_FLAME_BODY,
     ABILITY_SHEER_FORCE,
-    ABILITY_MOLD_BREAKER,
     ABILITY_SET_END
 };
 

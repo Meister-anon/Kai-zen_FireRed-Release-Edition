@@ -8016,7 +8016,7 @@ const struct ItemInfo gItemsInfo[] =
       .itemId = ITEM_METRONOME,
       .price =  0,
       .holdEffect = HOLD_EFFECT_METRONOME,//note effect changed update description
-      .holdEffectParam =  0,
+      .holdEffectParam =  20,
       .description = gItemDescription_ITEM_EV_SHACKLES,
 //      "description":  gItemDescription_ITEM_NONE
       .importance = 0,
