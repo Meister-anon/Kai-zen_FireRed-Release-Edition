@@ -295,7 +295,7 @@ struct SpecialStatus
     
     
     u8 changedStatsBattlerId; // Battler that was responsible for the latest stat change. Can be self. 
-    u8 gemParam:7;
+    u8 gemParam:7; //7 to hold full 100%
     u8 gemBoost:1;   
     u8 field12;
     u8 field13;//check moody case for switchin line something something = 2

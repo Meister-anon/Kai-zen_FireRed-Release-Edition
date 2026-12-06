@@ -410,6 +410,15 @@ static inline bool32 IsDragonDartsSecondHit(enum BattlerId battlerAtk, enum Move
     return FALSE;
 }
 
+//copy of MulByTypeEffectiveness
+//just for battler type only needed for CanPoisonType func
+static inline void RawTypeEffectivenessCalc(uq4_12_t *modifier, enum Type moveType, enum Type defType)
+{
+    uq4_12_t mod = GetTypeModifier(moveType, defType);
+
+    *modifier = uq4_12_multiply(*modifier, mod);
+}
+
 //may change effects and ability checks
 //into single canberedirected
 //or cannotberedirected check
@@ -6259,20 +6268,35 @@ bool32 CanBePoisoned(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     return FALSE;
 }
 
+//copy of MulByTypeEffectiveness
+//made specifically for poison check hopefully works
+//point to have poison checks auto update
+//with type chart adjust as poison immunity is strictly
+//for types immune to poison dmg or poison itself
+static bool32 IsBattlerTypeImmuneToPoisonDmg(enum BattlerId battler)
+{
+    uq4_12_t Calculatedmod = UQ_4_12(1.0);
+    enum Type types[3];
+    GetBattlerTypes(battler, FALSE, types);
+
+    RawTypeEffectivenessCalc(&Calculatedmod, TYPE_POISON, types[0]);
+    if (types[1] != types[0])
+        RawTypeEffectivenessCalc(&Calculatedmod, TYPE_POISON, types[1]);
+    if (types[2] != TYPE_MYSTERY && types[2] != types[1] && types[2] != types[0])
+        RawTypeEffectivenessCalc(&Calculatedmod, TYPE_POISON, types[2]);
+
+    return Calculatedmod == UQ_4_12(0.0);
+}
+
 //need test hopefully works for keeping poison 
 //consistent without needing to change in multiple places
 //looks good, now just need type check for battler effectiveness -vsonic important
+//////^ -unsure how to do this typeeffectiveness is done one time
+//using battleContext struct no way to pass or store it
 bool32 CanPoisonType(enum BattlerId battlerDef, enum Ability abilityDef)
-{
-    //mostly accurate can use this w poison move
-    //if modifier is 0 i.e immune to poison
-    //can say cant be poisoned
-    u16 species = gBattleMons[battlerDef].species;
-    //immunity don't need ability check
-    //enum Ability battlerAbility = GetBattlerAbility(battlerDef);
-    
+{  
     if (IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_POISON, FALSE)
-    || CalcPartyMonTypeEffectivenessMultiplier(MOVE_POISON_STING, species, ABILITY_NONE) == UQ_4_12(0.0))
+    || IsBattlerTypeImmuneToPoisonDmg(battlerDef))
         return FALSE;
 
     return TRUE;
@@ -6380,7 +6404,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyParalyzed;
         }
-        else if (GetMoveType(gCurrentMove) == TYPE_ELECTRIC && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ELECTRIC))
+        else if (GetMoveType(gCurrentMove) == TYPE_ELECTRIC && IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_ELECTRIC, FALSE))
         {
             battleScript = BattleScript_NotAffected;
         }
@@ -6399,7 +6423,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyBurned;
         }
-        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_FIRE))
+        else if (IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_FIRE, FALSE))
         {
             battleScript = BattleScript_NotAffected;
         }
@@ -6450,7 +6474,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyBurned;
         }
-        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE) || IsBattlerWeatherAffected(battlerDef, WEATHER_SUN))
+        else if (IsBattlerofTypeAffinity(battlerDef, abilityDef, TYPE_ICE, FALSE) || IsBattlerWeatherAffected(battlerDef, WEATHER_SUN))
         {
             battleScript = BattleScript_NotAffected;
         }
@@ -13536,6 +13560,7 @@ bool32 CanActivateTimeControl(enum BattlerId battler)
 //alex says is fine to use as func is apparently local
 //i.e everything it needs to do is handled in the function it does it in.
 //so no need to worry about oversteppings
+//Only used in result message not for moves/calculations
 void GetTypeEffectivenessMultiplier(struct BattleContext *ctx)
 {
     ctx->battlerAtk = gBattlerAttacker;
