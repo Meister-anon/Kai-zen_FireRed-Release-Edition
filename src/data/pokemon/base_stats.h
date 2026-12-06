@@ -15977,7 +15977,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         63,
         45
         ),
-        MON_TYPES(TYPE_WATER, TYPE_NORMAL),
+        MON_TYPES(TYPE_WATER),
         .catchRate = 45,
         .expYield = 62,
         //.evYield_SpAttack = 1,
