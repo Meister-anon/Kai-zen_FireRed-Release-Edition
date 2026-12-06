@@ -19027,7 +19027,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         //#endif
         .effect = EFFECT_HIT,
         .type = TYPE_FAIRY,
-        .accuracy = 90,
+        .accuracy = 80,
         .pp = 15,
         .target = TARGET_BOTH,
         .priority = 0,
@@ -19050,6 +19050,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     //power 95 acc 90
     //think make attract 50 odds?
     //idea fall in love in spring
+    //don't need to do attract but idk guess could keep
+    //droppign acc back to 80 though
+    //with enamorous new ability to set attract on switch
+    //and infatuation acc effects, would make default acc 
+    //100% accurate without needing to buff
+    //
 
     [MOVE_MYSTICAL_POWER] =
     {
