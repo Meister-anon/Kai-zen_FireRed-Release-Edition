@@ -349,8 +349,7 @@ bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum Abil
 //Copy ai ver specific for ones that don't need check battle effects exception
 //mostly for terrain funcs
 bool32 IsBattlerGrounded_IgnoreException(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect); 
-bool8 IsFloatingTargetImmunetoGroundBasedMoves(enum BattlerId battler_def, enum Ability abilityAtk, enum Ability abilityDef, u16 move);
-
+bool8 IsFloatingTargetImmunetoGroundBasedMoves(enum BattlerId battler_atk, enum BattlerId battler_def, enum Ability abilityAtk, enum Ability abilityDef, enum Move move);
 //EE stuff
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck);
 u32 DoEndTurnEffects(void);

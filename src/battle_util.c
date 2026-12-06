@@ -3734,6 +3734,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_TORCHSOUL:
         case ABILITY_TURBOBLAZE:
             if (shouldAbilityTrigger)
             {
@@ -7110,6 +7111,7 @@ bool8 IsFloatingSpecies(u16 species)
 
 //VSONIC not 100% but original was false for check negation
 //so think ignore negation is correct
+//used for run logic and trap effect speed checks
 bool8 IsFlyingTypeBattlerUnableToFly(enum BattlerId battler)
 {
     u16 species = gBattleMons[battler].species;
@@ -10295,7 +10297,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct BattleCont
     //need test hopefully works right
     //meant to allow no gurad to bypass ground miss
     //since they can already hit through semi invulnerable
-    else if (IsFloatingTargetImmunetoGroundBasedMoves(ctx->battlerDef, ctx->abilityAtk, ctx->abilityDef, ctx->move) 
+    else if (IsFloatingTargetImmunetoGroundBasedMoves(ctx->battlerAtk, ctx->battlerDef, ctx->abilityAtk, ctx->abilityDef, ctx->move) 
     && !IsBattlerGroundedInverseCheck(ctx->battlerDef, ctx->abilityDef, ctx->abilityAtk, ctx->holdEffectDef, INVERSE_BATTLE, ctx->isAnticipation) 
     )
     {
@@ -12887,7 +12889,7 @@ bool8 CanSurviveInstantKOWithSturdy(enum BattlerId battler)
 //for some reason wasn't tracking propery
 //for type effect display w mold breaker
 //but making movetype an argument fixed issue
-bool8 IsFloatingTargetImmunetoGroundBasedMoves(enum BattlerId battler_def, enum Ability abilityAtk, enum Ability abilityDef, u16 move)
+bool8 IsFloatingTargetImmunetoGroundBasedMoves(enum BattlerId battler_atk, enum BattlerId battler_def, enum Ability abilityAtk, enum Ability abilityDef, enum Move move)
 {
 
     //is a bit confusing no guard hits semi invulnerable
@@ -12902,7 +12904,7 @@ bool8 IsFloatingTargetImmunetoGroundBasedMoves(enum BattlerId battler_def, enum 
     if (MoveCantDamageFloatingTargets(move) && !IsBattlerGrounded_IgnoreException(battler_def, abilityDef, GetBattlerHoldEffect(battler_def)))
     {
 
-        if ((abilityAtk == ABILITY_MOLD_BREAKER)
+        if ((IsMoldBreakerTypeAbility(battler_atk, abilityAtk))
         || (IsSureHitAbility(abilityAtk) || IsSureHitAbility(abilityDef)))
             return FALSE;
         else
