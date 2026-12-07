@@ -3796,8 +3796,46 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
                 //should prevent learnable hms from showing in  list until you have the badge to use them(working)
                 //less restrictive condition to give more flying options
                 if (ShouldDisplayHMFieldMove(j)
-                && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) || IsFloatingSpecies(species) || IsMonType(&mons[slotId], TYPE_FLYING)
+                && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) 
+                || IsFloatingSpecies(species) 
+                || IsMonType(&mons[slotId], TYPE_FLYING)
                 || IsMonType(&mons[slotId], TYPE_WIND))
+                && sPartyMenuInternal->numActions <= 5) 
+                    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+            }
+            break;
+            case MOVE_FLASH:
+            {
+                //Like flying this is an imperative skill to have
+                //losing access is very impactful so makes sense
+                //to do the same and open up access
+                if (ShouldDisplayHMFieldMove(j)
+                && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) 
+                || IsMonType(&mons[slotId], TYPE_ELECTRIC)
+                || IsMonType(&mons[slotId], TYPE_FIRE))
+                && sPartyMenuInternal->numActions <= 5) 
+                    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+            }
+            break;
+            case MOVE_SURF:
+            case MOVE_DIVE:
+            case MOVE_WATERFALL:
+            {
+                //Same for this too
+                if (ShouldDisplayHMFieldMove(j)
+                && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) 
+                || IsMonType(&mons[slotId], TYPE_WATER))
+                && sPartyMenuInternal->numActions <= 5) 
+                    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+            }
+            break;
+            case MOVE_STRENGTH:
+            case MOVE_ROCK_SMASH:
+            {
+                //Same for this too
+                if (ShouldDisplayHMFieldMove(j)
+                && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) 
+                || IsMonType(&mons[slotId], TYPE_FIGHTING))
                 && sPartyMenuInternal->numActions <= 5) 
                     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
             }
