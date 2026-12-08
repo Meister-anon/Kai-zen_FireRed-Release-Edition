@@ -234,6 +234,7 @@ static const u16 gTM_Moves[] =
 };
 
 /*
+MOVE_ENCORE
 gunk shot
 smack down
 venoshock

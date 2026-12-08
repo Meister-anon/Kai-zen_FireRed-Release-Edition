@@ -10031,7 +10031,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Volbeat"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(65, 53, 75, 85, 77, 85),
+         STATS(65, 77, 75, 85, 73, 85),
         MON_TYPES(TYPE_BUG, TYPE_ELECTRIC), 
         .catchRate = 150,
         .expYield = 151,
@@ -10055,13 +10055,14 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
     //get tail glow
+    //this will make up for sp offense
 
     [SPECIES_ILLUMISE] =
     {
         .speciesName = _("Illumise"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(85, 47, 75, 95, 73, 85),
+         STATS(85, 43, 75, 95, 77, 85),
         MON_TYPES(TYPE_BUG, TYPE_GRASS),    //grass for sweet smelling  fragance/aroma
         .catchRate = 150,
         .expYield = 151,
@@ -10084,7 +10085,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sIllumiseTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     }, //give grass and fairy moves and acrobatics  strength sap
-    //give quiver dance
+    //give quiver dance - rebalance stats relative to volbeat
+    //thematically for quiver dance, has higher sp atk sp def and speed
     //give aroma veil over oblivious
     //does mostly same thing and more thematic
     //not physical attacker so not worried about intimidate either

@@ -7604,7 +7604,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_TAIL_GLOW] =
     {
         .name = COMPOUND_STRING("Tail Glow"),
-        .description = COMPOUND_MOVE_STRING("The user flashes a\nlight that sharply\nraises its SP. ATK\nstat."),
+        .description = COMPOUND_MOVE_STRING("The user flashes a\nlight drastically\nraising its SP. ATK\nstat."),
         #if UPDATED_MOVE_DATA <= GEN_5
             .effect = EFFECT_SPECIAL_ATTACK_UP_3,
         #else
@@ -13229,7 +13229,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_STRUGGLE_BUG] =
     {
         .name = COMPOUND_STRING("Struggle Bug"),
-        .description = COMPOUND_MOVE_STRING("the user attacks\nthe foe desperately.\nLowers Sp. Atk\nand Infests foe."),
+        .description = COMPOUND_MOVE_STRING("The user attacks\nthe foe desperately.\nLowers Sp. Atk\nand has high chance\nto Infest foes."),
         #if UPDATED_MOVE_DATA <= GEN_6
             .power = 40,
         #else
@@ -13237,7 +13237,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         #endif
         .effect = EFFECT_HIT,
         .type = TYPE_BUG,
-        .accuracy = 100,
+        .accuracy = 95,
         .pp = 15,
         .target = TARGET_BOTH,
         .priority = 0,
@@ -13248,7 +13248,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         },
         {
             .moveEffect = MOVE_EFFECT_INFESTATION,
-            .chance = 100,
+            .chance = 50,
         }),
         //.contestEffect = CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
         //.contestCategory = CONTEST_CATEGORY_TOUGH,
