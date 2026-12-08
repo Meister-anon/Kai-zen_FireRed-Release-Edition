@@ -23342,7 +23342,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        67,
+        81,
         58,
         67,
         106,
