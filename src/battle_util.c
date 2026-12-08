@@ -9336,7 +9336,11 @@ static inline uq4_12_t GetAttackerItemsModifier(enum BattlerId battlerAtk, uq4_1
         // according to bulbapedia this is the "correct" way to calculate the metronome boost
         // due to the limited domain of damage numbers it will never really matter whether this is off by one
         
-        //me new adjusted affect should be take the lesser of a 100% boost and what 10% + 20% * num turns is
+        //me; new adjusted affect should be take the lesser of a 100% boost and what 10% + 20% * num turns is
+        //changes default multipler 0,20,40...100
+        //to 10, 30, 50, 70, 90, 100
+        //stays 5 stacks, but gets the benefit of
+        //a boost on first turn of use
         return uq4_12_add(UQ_4_12(1.0), min(UQ_4_12(1.0), UQ_4_12(0.1) + metronomeBoostBase * metronomeTurns));
         break;
     case HOLD_EFFECT_EXPERT_BELT:
