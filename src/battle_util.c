@@ -4453,14 +4453,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 break;
             case ABILITY_HEALER:
-                gBattleScripting.battler = BATTLE_PARTNER(battler);
+                if (gBattleMons[BATTLE_PARTNER(battler)].status1 & STATUS1_ANY)
+                    gBattleScripting.battler = BATTLE_PARTNER(battler);
+                else if (gBattleMons[battler].status1 & STATUS1_ANY)
+                    gBattleScripting.battler = battler;
+
                 if (IsBattlerAlive(gBattleScripting.battler)
                     && gBattleMons[gBattleScripting.battler].status1 & STATUS1_ANY
                     && RandomPercentage(RNG_HEALER, 30))
                 {
                     BattleScriptExecute(BattleScript_HealerActivates);
                     effect++;
-                }
+                }//prioritizes partner
                 break;
             case ABILITY_BALL_FETCH:
                 if (!(gBattleTypeFlags & BATTLE_TYPE_RAID)

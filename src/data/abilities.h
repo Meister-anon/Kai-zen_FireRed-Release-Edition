@@ -1105,9 +1105,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_HEALER] =
     {
         .name = _("Healer"),
-        .description = COMPOUND_ABILITY_STRING("If partner is statused, may attempt to\nheal them. Cures status."),
-        .aiRating = 0,
+        .description = COMPOUND_ABILITY_STRING("If team is statused, may attempt to\nheal them. Cures status."),
+        .aiRating = 2,
     },//vsonic
+    //think apply same effect to self?
+    //will attempt to heal prioritizing partner first then self
+    //at same 30% odds
 
     [ABILITY_FRIEND_GUARD] =
     {
