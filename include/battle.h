@@ -1900,15 +1900,42 @@ static inline bool32 DoesTargetAbilityBlockCrit(enum BattlerId battlerAtk, enum 
 
 }
 
+//vsonic keep eye on if right
 static inline bool32 DoesTargetAbilityBlockFlinch(enum BattlerId battlerDef, enum  Ability ability)
 {
     if (ability == ABILITY_REIKI
     || ability == ABILITY_INNER_FOCUS
+    || ability == ABILITY_FEMME_FATALE
     || (ability == ABILITY_ILLUSION
-    && gBattleStruct->illusion[battlerDef].state == ILLUSION_ON))
+    && gBattleStruct->illusion[battlerDef].state == ILLUSION_ON)
+    || IsAbilityOnSide(battlerDef, ABILITY_AROMA_VEIL))
         return TRUE;
 
     return FALSE;    
+}
+
+static inline bool32 IsTargetImmuneToStench(enum Ability targetAbility)
+{
+    return (targetAbility == ABILITY_STENCH
+        || targetAbility == ABILITY_LEAF_GUARD
+        || targetAbility == ABILITY_SWEET_VEIL
+        || targetAbility == ABILITY_FLOWER_VEIL
+        || targetAbility == ABILITY_AFTERMATH);//immune for opposite reason also putride
+}
+
+//check 2 flinch conditions on field stench
+//or trapped via clamp
+//consolidated odds
+static inline bool32 ShouldActivatePreTurnFlinch(enum BattlerId battlerAtk, enum Ability abilityAtk)
+{
+    if (((IsAbilityOnField(ABILITY_STENCH)
+        && !IsTargetImmuneToStench(abilityAtk))  
+        || gBattleMons[battlerAtk].volatiles.clamp)
+        && !DoesTargetAbilityBlockFlinch(battlerAtk, abilityAtk)
+        && (Random() % 5) == 1)        
+        {
+            gBattleMons[battlerAtk].volatiles.flinched = TRUE;
+        }
 }
 
 

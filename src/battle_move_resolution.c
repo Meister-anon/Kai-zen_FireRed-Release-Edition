@@ -293,6 +293,9 @@ static enum CancelerResult CancelerFocusGen5(struct BattleContext *ctx)
 
 static enum CancelerResult CancelerFlinch(struct BattleContext *ctx)
 {
+
+    ShouldActivatePreTurnFlinch(ctx->battlerAtk, ctx->abilityAtk);
+
     if (gBattleMons[ctx->battlerAtk].volatiles.flinched)
     {
         CancelMultiTurnMoves(ctx->battlerAtk, SKY_DROP_ATTACKCANCELER_CHECK);

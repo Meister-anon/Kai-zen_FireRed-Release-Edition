@@ -1365,10 +1365,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_AROMA_VEIL] =
     {
         .name = _("Aroma Veil"),
-        .description = COMPOUND_ABILITY_STRING("Protects itself and allies from effects\nthat prevent the use of moves."),
+        .description = COMPOUND_ABILITY_STRING("Protects itself and allies from effects\nthat prevent move use or cause flinch."),
         .aiRating = 3,
         .breakable = TRUE,
     },
+    //think will buff in some way, idea came up with 
+    //block flinch if not already, should block
+    //new stench affect
 
     [ABILITY_FLOWER_VEIL] =
     {
