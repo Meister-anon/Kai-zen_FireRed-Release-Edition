@@ -1491,6 +1491,7 @@ const u8 *CheckSkyDropState(enum BattlerId battler, enum SkyDropState skyDropSta
     return result;
 }
 
+//vsonic make sure to include reworked rage in this
 const u8 *CancelMultiTurnMoves(enum BattlerId battler, enum SkyDropState skyDropState)
 {
     const u8 *result = NULL;
@@ -12713,9 +12714,26 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     }
 
     //status based Acc effects
+    //-rebalanced move acc but this system change
+    //would prob have made low acc effects doable
+    //guard mode to/or take turn to setup stronger low acc moves
+    //that way low acc is actually somehting you can engage with
+    //it just requires extra setup to use
+    //with this in mind may go back and undo acc buffs 
+    //further thought decided will def do this
+    //there's more value in increasing utility of status moves
+    //and diversifying play by making low acc effects just 
+    //require setup, compared to base game where
+    //they are just useless. -vsonic important
     if (gBattleMons[battlerDef].volatiles.infatuatedwithMon) //need to figure out how to lower evasion to go along with these accuracy boosts.
             calc = (calc * 140) / 100;
-    if ((gBattleMons[battlerDef].volatiles.confusionTurns) && defAbility != ABILITY_TANGLED_FEET)
+    //forgot to add bug exclusion w new affinity
+    //also this gives confusion new value, and things
+    //like swagger/flatter can be useful to setup big move payoffs
+    //i.e with the change for acc boosting.
+    if ((gBattleMons[battlerDef].volatiles.confusionTurns) 
+    && defAbility != ABILITY_TANGLED_FEET
+    && !IsBattlerofTypeAffinity(battlerDef, defAbility, TYPE_BUG, FALSE))
             calc = (calc * 120) / 100;
     if (IsBattlerTrappedViaMove(battlerDef))
                 calc = (calc * 115) / 100;//  should still select normally before hand, but it just change when executed.
@@ -12733,6 +12751,8 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
          //   evasionStage = 4;
         if (gBattleMons[battlerDef].status1 & STATUS1_FREEZE)
             calc = (calc * 160) / 100;
+        if (gBattleMons[battlerDef].status1 & STATUS1_FROSTBITE)
+            calc = (calc * 130) / 100;
         if (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS) //ok evasion and accuracy stages are put together, so I'll just use evasion.
             calc = (calc * 130) / 100;
           //  evasionStage = 3;
