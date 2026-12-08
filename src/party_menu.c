@@ -3795,11 +3795,16 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             {
                 //should prevent learnable hms from showing in  list until you have the badge to use them(working)
                 //less restrictive condition to give more flying options
+                //realize may not need this most mon that can fly float
+                //some by design aren't able to fly so shouldn't get this
+                //is no problem to add fly to learnset of other mon
+                //not already included in condition ex. raikou and such
                 if (ShouldDisplayHMFieldMove(j)
                 && (CanSpeciesLearnTMHMmove(species, sFieldMoves[j]) 
                 || IsFloatingSpecies(species) 
-                || IsMonType(&mons[slotId], TYPE_FLYING)
-                || IsMonType(&mons[slotId], TYPE_WIND))
+                //|| IsMonType(&mons[slotId], TYPE_FLYING)
+                //|| IsMonType(&mons[slotId], TYPE_WIND)
+                )
                 && sPartyMenuInternal->numActions <= 5) 
                     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
             }
