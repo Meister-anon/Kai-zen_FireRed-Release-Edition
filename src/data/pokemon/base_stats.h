@@ -10073,7 +10073,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_FLUCTUATING,
         .eggGroup1 = EGG_GROUP_BUG,
         .eggGroup2 = EGG_GROUP_HUMAN_LIKE,
-        .abilities = {ABILITY_OBLIVIOUS, ABILITY_TINTED_LENS},
+        .abilities = {ABILITY_AROMA_VEIL, ABILITY_TINTED_LENS},
         .abilityHidden = {ABILITY_PRANKSTER, ABILITY_HONEY_GATHER}, //added for sweet scent
         //.bodyColor = BODY_COLOR_PURPLE,
         .noFlip = FALSE,
@@ -10085,6 +10085,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
     }, //give grass and fairy moves and acrobatics  strength sap
     //give quiver dance
+    //give aroma veil over oblivious
+    //does mostly same thing and more thematic
+    //not physical attacker so not worried about intimidate either
 
     [SPECIES_ROSELIA] =
     {
