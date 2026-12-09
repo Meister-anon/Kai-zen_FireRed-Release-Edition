@@ -3702,7 +3702,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(85, 54, 115, 60, 100, 51),
-        MON_TYPES(TYPE_GRASS, TYPE_GRASS),
+        MON_TYPES(TYPE_GRASS),
         .catchRate = 45,
         .expYield = 87,
         //.evYield_Defense = 1,
@@ -3713,7 +3713,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_LEAF_GUARD},
-        .abilityHidden = {ABILITY_REGENERATOR, ABILITY_NONE},
+        .abilityHidden = {ABILITY_REGENERATOR, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -4390,7 +4390,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_WATER_ABSORB, ABILITY_WATER_ABSORB},
+        .abilities = {ABILITY_WATER_ABSORB, ABILITY_NONE},
         .abilityHidden = {ABILITY_LIQUID_VOICE, ABILITY_STURDY},   //YES this is a joke
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
@@ -8781,7 +8781,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_EARLY_BIRD},
-        .abilityHidden = {ABILITY_PICKPOCKET, ABILITY_NONE},
+        .abilityHidden = {ABILITY_PICKPOCKET, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -8813,7 +8813,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_INFILTRATOR},//why does it need earlybird? its grass dark, its immune to all forms of sleep?
         //#ifdef BATTLE_ENGINE          //ok so thats not actually how status moves worked, but I tweaked so status moves that set status 1, have to pass type immunity check
-            .abilityHidden = {ABILITY_PICKPOCKET, ABILITY_NONE}, //with chlorophyll water sport, should outspeed pretty much everything
+            .abilityHidden = {ABILITY_PICKPOCKET, ABILITY_WATER_ABSORB}, //with chlorophyll water sport, should outspeed pretty much everything
         //.bodyColor = BODY_COLOR_BROWN, //give moves feint and watersport think also give mudsport. hmm good idea since I removed grass electirc resistance, so give them both mudsport/watersport 
         .noFlip = FALSE,
         .floating = FALSE,//as both water and mud/ground are important for plants  vsonic
@@ -8822,7 +8822,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .levelUpLearnset = sNuzleafLevelUpLearnset,
         .tmhmLearnset = sNuzleafTMHMLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_LEAF_STONE, 0, SPECIES_SHIFTRY}), //Should hopefully blank these for now without issue    
-    },//CONSIDER could give bandit king?
+    },//CONSIDER could give bandit king? -can't sustain enough
+    //seems strange but transition one nullification ability for another
+    //idea water to grow at maturity comes into its own
+    //gives these unique ish niche to itself
 
     [SPECIES_SHIFTRY] =
     {
@@ -10109,7 +10112,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_NATURAL_CURE, ABILITY_POISON_POINT},
-        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_NONE},
+        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -13010,7 +13013,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_NATURAL_CURE, ABILITY_POISON_POINT},
-        .abilityHidden = {ABILITY_TECHNICIAN, ABILITY_NONE},
+        .abilityHidden = {ABILITY_TECHNICIAN, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -13474,7 +13477,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
         .abilities = {ABILITY_STICKY_HOLD, ABILITY_STORM_DRAIN},
-        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_PURPLE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -13503,7 +13506,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
         .abilities = {ABILITY_STICKY_HOLD, ABILITY_STORM_DRAIN},
-        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_PURPLE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -14743,7 +14746,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_LEAF_GUARD},
-        .abilityHidden = {ABILITY_REGENERATOR, ABILITY_NONE},
+        .abilityHidden = {ABILITY_REGENERATOR, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -17713,7 +17716,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_OWN_TEMPO},
-        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_NONE},
+        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -17752,7 +17755,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
         .abilities = {ABILITY_CHLOROPHYLL, ABILITY_OWN_TEMPO},
-        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_NONE},
+        .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -19546,7 +19549,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_MINERAL,
         .abilities = {ABILITY_IRON_BARBS, ABILITY_TOUGH_SPINES},
-        .abilityHidden = {ABILITY_ANTICIPATION, ABILITY_AFTERMATH},
+        .abilityHidden = {ABILITY_AFTERMATH, ABILITY_ANTICIPATION},
         //.bodyColor = BODY_COLOR_GRAY,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -25313,8 +25316,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
-        .abilities = {ABILITY_LEAF_GUARD, ABILITY_NONE},
-        .abilityHidden = {ABILITY_CONTRARY, ABILITY_NONE},
+        .abilities = {ABILITY_LEAF_GUARD, ABILITY_SOLAR_POWER},
+        .abilityHidden = {ABILITY_CONTRARY, ABILITY_SHARPNESS},
         //.bodyColor = BODY_COLOR_PINK,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -25349,8 +25352,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_GRASS,
         .eggGroup2 = EGG_GROUP_GRASS,
-        .abilities = {ABILITY_LEAF_GUARD, ABILITY_NONE},
-        .abilityHidden = {ABILITY_CONTRARY, ABILITY_NONE},
+        .abilities = {ABILITY_LEAF_GUARD, ABILITY_SOLAR_POWER},
+        .abilityHidden = {ABILITY_CONTRARY, ABILITY_SHARPNESS},
         //.bodyColor = BODY_COLOR_PINK,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -25360,6 +25363,14 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sLurantisTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //is a plant pretending to be a bug I think?
+    //such a cool design for this and pre evo
+    //Put water absorb on learned abilities
+    //MAKE SURE has access to signal beam, weather ball
+    //contrary lets you use leaf storm effectively
+    //but solar power would turn into actual
+    //mixed attacker without needing to compromise stat distro
+
 
     [SPECIES_MORELULL] =
     {
@@ -26358,7 +26369,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_MINERAL,
         .eggGroup2 = EGG_GROUP_MINERAL,
         .abilities = {ABILITY_STEELWORKER, ABILITY_NONE},
-        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_LONG_REACH, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_GREEN,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -43844,7 +43855,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
             .eggGroup1 = EGG_GROUP_GRASS,
             .eggGroup2 = EGG_GROUP_GRASS,
             .abilities = {ABILITY_CHLOROPHYLL, ABILITY_HUSTLE},
-            .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_NONE},
+            .abilityHidden = {ABILITY_LEAF_GUARD, ABILITY_DANCER},
             //.bodyColor = BODY_COLOR_GREEN,
             .noFlip = TRUE,
         .floating = FALSE,
@@ -45979,7 +45990,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
         .abilities = {ABILITY_STICKY_HOLD, ABILITY_STORM_DRAIN},
-        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -46007,7 +46018,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_AMORPHOUS,
         .abilities = {ABILITY_STICKY_HOLD, ABILITY_STORM_DRAIN},
-        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_NONE},
+        .abilityHidden = {ABILITY_SAND_FORCE, ABILITY_WATER_ABSORB},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
         .floating = FALSE,

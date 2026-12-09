@@ -12,7 +12,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_NONE] =
     {
         .name = _("-------"),
-        .description = COMPOUND_STRING("No special ability."),
+        .description = COMPOUND_ABILITY_STRING("No special ability."),
         .aiRating = 0,
         .cantBeSwapped = TRUE,
         .cantBeTraced = TRUE,
@@ -102,6 +102,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
         .breakable = TRUE,
     },
+    //surpisingly few grass types get this
+    //think want to spread around a bit - DONE
 
     [ABILITY_OBLIVIOUS] =
     {
@@ -966,7 +968,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SNOW_WARNING] =
     {
         .name = _("Snow Warning"),
-        .description = COMPOUND_STRING("Summons snow in battle."),
+        .description = COMPOUND_ABILITY_STRING("Summons snow in battle."),
         .aiRating = 8,
     },
 
@@ -2200,21 +2202,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_LINGERING_AROMA] =
     {
         .name = _("Lingering Aroma"),
-        .description = COMPOUND_STRING("Spreads with contact.\nOverwrites attacker ability."),
+        .description = COMPOUND_ABILITY_STRING("Spreads with contact.\nOverwrites attacker ability."),
         .aiRating = 5,
     },
 
     [ABILITY_SEED_SOWER] =
     {
         .name = _("Seed Sower"),
-        .description = COMPOUND_STRING("Turns the ground into Grassy Terrain\nwhen the Pokémon is hit by an attack."),//vsonic
+        .description = COMPOUND_ABILITY_STRING("Turns the ground into Grassy Terrain\nwhen the Pokémon is hit by an attack."),//vsonic
         .aiRating = 5,
     },
 
     [ABILITY_THERMAL_EXCHANGE] =
     {
         .name = _("Thermal Exchange"),
-        .description = COMPOUND_STRING("Boosts Attack when hit by a Fire move.\nThe Pokémon also cannot be burned."),
+        .description = COMPOUND_ABILITY_STRING("Boosts Attack when hit by a Fire move.\nThe Pokémon also cannot be burned."),
         .aiRating = 4,
         .breakable = TRUE,
     },
@@ -2222,7 +2224,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ANGER_SHELL] =
     {
         .name = _("Anger Shell"),
-        .description = COMPOUND_STRING("When an attack drops its HP to <= half,\ndef stats fall, ups Atk stats and speed."),//vsonic
+        .description = COMPOUND_ABILITY_STRING("When an attack drops its HP to <= half,\ndef stats fall, ups Atk stats and speed."),//vsonic
         .aiRating = 3,
     },
 
@@ -2237,7 +2239,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_WELL_BAKED_BODY] =
     {
         .name = _("Well-Baked Body"),
-        .description = COMPOUND_STRING("The Pokémon takes is immune to Fire moves\nInstead, its Defense is sharply boosted."), //vsonic
+        .description = COMPOUND_ABILITY_STRING("The Pokémon takes is immune to Fire moves\nInstead, its Defense is sharply boosted."), //vsonic
         .aiRating = 5,
         .breakable = TRUE,
     },
@@ -2253,7 +2255,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_GUARD_DOG] =
     {
         .name = _("Guard Dog"),
-        .description = COMPOUND_STRING("Boosts the Pokémon’s Atk if intimidated.\nMoves or items that force switch out fail"),
+        .description = COMPOUND_ABILITY_STRING("Boosts the Pokémon’s Atk if intimidated.\nMoves or items that force switch out fail"),
         .aiRating = 5,
         .breakable = TRUE,
     },
@@ -2261,7 +2263,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ROCKY_PAYLOAD] =
     {
         .name = _("Rocky Payload"),
-        .description = COMPOUND_STRING("Powers up Rock moves by 50 percent."),
+        .description = COMPOUND_ABILITY_STRING("Powers up Rock moves by 50 percent."),
         .aiRating = 6,
     },//didn't realize that's what this did, but its basically fake stab
     //do I need to lower it to match new stab
@@ -2270,14 +2272,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_WIND_POWER] =
     {
         .name = _("Wind Power"),
-        .description = COMPOUND_STRING("The Pokémon becomes charged by wind moves\nboosting the power of its next Elec. move"),
+        .description = COMPOUND_ABILITY_STRING("The Pokémon is charged by wind moves\nboosting power of its next Elec. move"),
         .aiRating = 4,
     },//vsonic wind moves not set yet
 
     [ABILITY_ZERO_TO_HERO] =
     {
         .name = _("Zero to Hero"),
-        .description = COMPOUND_STRING("Changes form on switch out."),
+        .description = COMPOUND_ABILITY_STRING("Changes form on switch out."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2290,7 +2292,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_COMMANDER] =
     {
         .name = _("Commander"),
-        .description = COMPOUND_STRING("Commands from Dondozo."),
+        .description = COMPOUND_ABILITY_STRING("Commands from Dondozo."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2302,14 +2304,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ELECTROMORPHOSIS] =
     {
         .name = _("Electromorphosis"),
-        .description = COMPOUND_STRING("The Pokémon becomes charged when damaged,\nboosting the power of its next Elec. move"),
+        .description = COMPOUND_ABILITY_STRING("The Pokémon becomes charged when damaged,\nboosting power of its next Elec. move"),
         .aiRating = 5,
     },
 
     [ABILITY_PROTOSYNTHESIS] =
     {
         .name = _("Protosynthesis"),
-        .description = COMPOUND_STRING("Sun boosts best stat."),
+        .description = COMPOUND_ABILITY_STRING("Sun boosts best stat."),
         .aiRating = 7,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2320,7 +2322,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_QUARK_DRIVE] =
     {
         .name = _("Quark Drive"),
-        .description = COMPOUND_STRING("Elec. field ups best stat."),
+        .description = COMPOUND_ABILITY_STRING("Elec. field ups best stat."),
         .aiRating = 7,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2331,7 +2333,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_GOOD_AS_GOLD] =
     {
         .name = _("Good as Gold"),
-        .description = COMPOUND_STRING("Avoids status problems."),
+        .description = COMPOUND_ABILITY_STRING("Avoids status problems."),
         .aiRating = 8,
         .breakable = TRUE,
     },
@@ -2370,28 +2372,28 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ORICHALCUM_PULSE] =
     {
         .name = _("Orichalcum Pulse"),
-        .description = COMPOUND_STRING("Summons sunlight in battle."),
+        .description = COMPOUND_ABILITY_STRING("Summons sunlight in battle.\nBoosts attack in harsh sunlight."),
         .aiRating = 8,
     },
 
     [ABILITY_HADRON_ENGINE] =
     {
         .name = _("Hadron Engine"),
-        .description = COMPOUND_STRING("Field becomes Electric."),
+        .description = COMPOUND_ABILITY_STRING("Field becomes Electric.\nBoosts Sp.Atk on Electric Terrain."),
         .aiRating = 8,
     },
 
     [ABILITY_OPPORTUNIST] =
     {
         .name = _("Opportunist"),
-        .description = COMPOUND_STRING("Copies foe's stat change."),
+        .description = COMPOUND_ABILITY_STRING("Copies foe's stat change."),
         .aiRating = 5,
     },
 
     [ABILITY_CUD_CHEW] =
     {
         .name = _("Cud Chew"),
-        .description = COMPOUND_STRING("Eats a used berry again."),
+        .description = COMPOUND_ABILITY_STRING("Eats a used berry again."),
         .aiRating = 4,
     },
 
@@ -2405,21 +2407,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SUPREME_OVERLORD] =
     {
         .name = _("Supreme Overlord"),
-        .description = COMPOUND_STRING("Inherits fallen's strength."),
+        .description = COMPOUND_ABILITY_STRING("Inherits fallen's strength."),
         .aiRating = 6,
     },
 
     [ABILITY_COSTAR] =
     {
         .name = _("Costar"),
-        .description = COMPOUND_STRING("Copies ally's stat changes."),
+        .description = COMPOUND_ABILITY_STRING("Copies ally's stat changes."),
         .aiRating = 5,
     },
 
     [ABILITY_TOXIC_DEBRIS] =
     {
         .name = _("Toxic Debris"),
-        .description = COMPOUND_STRING("Throws poison spikes if hit."),
+        .description = COMPOUND_ABILITY_STRING("Throws poison spikes if hit."),
         .aiRating = 4,
     },
 
@@ -2434,7 +2436,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EARTH_EATER] =
     {
         .name = _("Earth Eater"),
-        .description = COMPOUND_STRING("Eats ground to heal HP."),
+        .description = COMPOUND_ABILITY_STRING("Eats ground to heal HP."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -2442,21 +2444,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_MYCELIUM_MIGHT] =
     {
         .name = _("Mycelium Might"),
-        .description = COMPOUND_STRING("Status moves never fail."),
+        .description = COMPOUND_ABILITY_STRING("Status moves never fail."),
         .aiRating = 2,
     },
 
     [ABILITY_HOSPITALITY] =
     {
         .name = _("Hospitality"),
-        .description = COMPOUND_STRING("Restores ally's HP."),
+        .description = COMPOUND_ABILITY_STRING("Restores ally's HP."),
         .aiRating = 5,
     },
 
     [ABILITY_MINDS_EYE] =
     {
         .name = _("Mind's Eye"),
-        .description = COMPOUND_STRING("Ignores the immunities of GHOST types.\nIgnore Evasion checks and Acc can't fall."),
+        .description = COMPOUND_ABILITY_STRING("Ignores the immunities of GHOST types.\nIgnore Evasion checks and Acc can't fall."),
         .aiRating = 8,
         .breakable = TRUE,
     },//not mix of scrappy is just foresight
@@ -2466,7 +2468,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EMBODY_ASPECT_TEAL_MASK] =
     {
         .name = _("Embody Aspect"),
-        .description = COMPOUND_STRING("Raises Speed."),
+        .description = COMPOUND_ABILITY_STRING("Raises Speed."),
         .aiRating = 6,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2477,7 +2479,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK] =
     {
         .name = _("Embody Aspect"),
-        .description = COMPOUND_STRING("Raises Attack."),
+        .description = COMPOUND_ABILITY_STRING("Raises Attack."),
         .aiRating = 6,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2488,7 +2490,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EMBODY_ASPECT_WELLSPRING_MASK] =
     {
         .name = _("Embody Aspect"),
-        .description = COMPOUND_STRING("Raises Sp. Def."),
+        .description = COMPOUND_ABILITY_STRING("Raises Sp. Def."),
         .aiRating = 6,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2499,7 +2501,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK] =
     {
         .name = _("Embody Aspect"),
-        .description = COMPOUND_STRING("Raises Defense."),
+        .description = COMPOUND_ABILITY_STRING("Raises Defense."),
         .aiRating = 6,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2510,7 +2512,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TOXIC_CHAIN] =
     {
         .name = _("Toxic Chain"),
-        .description = COMPOUND_STRING("The corrosive chain empowers its moves.\nMay badly poison any target of attack."),
+        .description = COMPOUND_ABILITY_STRING("The corrosive chain empowers its moves.\nMay badly poison any target of attack."),
         .aiRating = 8,
     },
 
@@ -2532,7 +2534,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TERA_SHIFT] =
     {
         .name = _("Tera Shift"),
-        .description = COMPOUND_STRING("Terastallizes upon entry."),
+        .description = COMPOUND_ABILITY_STRING("Terastallizes upon entry."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2545,7 +2547,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TERA_SHELL] =
     {
         .name = _("Tera Shell"),
-        .description = COMPOUND_STRING("Resists all at full HP."),
+        .description = COMPOUND_ABILITY_STRING("Resists all at full HP."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2556,7 +2558,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_TERAFORM_ZERO] =
     {
         .name = _("Teraform Zero"),
-        .description = COMPOUND_STRING("Zeroes weather and terrain."),
+        .description = COMPOUND_ABILITY_STRING("Zeroes weather and terrain."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2566,7 +2568,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_POISON_PUPPETEER] =
     {
         .name = _("Poison Puppeteer"),
-        .description = COMPOUND_STRING("Confuses poisoned foes."),
+        .description = COMPOUND_ABILITY_STRING("Confuses poisoned foes."),
         .aiRating = 8,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,

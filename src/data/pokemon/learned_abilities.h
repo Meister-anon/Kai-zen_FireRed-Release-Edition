@@ -209,16 +209,19 @@ static const struct AbilityLearnset sGolbatAbilityLearnset[] = {
 
 static const struct AbilityLearnset sOddishAbilityLearnset[] = {
     ABILITY_PHOTOSYNTHESIZE,
+    ABILITY_WATER_ABSORB,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sGloomAbilityLearnset[] = {
     ABILITY_PHOTOSYNTHESIZE,
+    ABILITY_WATER_ABSORB,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sVileplumeAbilityLearnset[] = {
     ABILITY_PHOTOSYNTHESIZE,
+    ABILITY_WATER_ABSORB,
     ABILITY_TOXIC_DELUGE,
     ABILITY_TOXIC_CHAIN, //think this may be fine?
     ABILITY_SET_END
@@ -860,6 +863,7 @@ static const struct AbilityLearnset sAzumarillAbilityLearnset[] = {
 
 static const struct AbilityLearnset sSudowoodoAbilityLearnset[] = {
     ABILITY_SOLAR_POWER,
+    ABILITY_WATER_ABSORB,
     ABILITY_SET_END
 };//trick of it believing its a plant and acting like one
 
@@ -2861,6 +2865,8 @@ static const struct AbilityLearnset sMienshaoAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sDruddigonAbilityLearnset[] = {
+    ABILITY_WATER_ABSORB,
+    ABILITY_MOLD_BREAKER,
     ABILITY_SET_END
 };
 
@@ -3424,10 +3430,13 @@ static const struct AbilityLearnset sAraquanidAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sFomantisAbilityLearnset[] = {
+    ABILITY_WATER_ABSORB,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sLurantisAbilityLearnset[] = {
+    ABILITY_WATER_ABSORB,
+    ABILITY_PROTOSYNTHESIS,
     ABILITY_SET_END
 };
 
