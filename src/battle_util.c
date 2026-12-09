@@ -10158,7 +10158,8 @@ static inline void MulByTypeEffectiveness(struct BattleContext *ctx, uq4_12_t *m
         mod = UQ_4_12(1.0);
 
     //make exclusive for flying type only as for wind would remove its only weakness
-    if (ctx->moveType == TYPE_ELECTRIC && defType == TYPE_FLYING 
+    if ((ctx->moveType == TYPE_ELECTRIC || ctx->moveType == TYPE_WIND)
+    && defType == TYPE_FLYING 
     && IsBattlerGrounded(ctx->battlerDef, ctx->abilityDef, ctx->abilityAtk, ctx->holdEffectDef)
     && mod == SUPER_EFFECTIVE)
         mod = UQ_4_12(1.0);

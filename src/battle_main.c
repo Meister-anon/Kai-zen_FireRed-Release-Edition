@@ -419,12 +419,26 @@ const u16 gTypeEffectivenessTable[NUMBER_OF_MON_TYPES][NUMBER_OF_MON_TYPES] =
 
     [TYPE_FAIRY] =      {______,    X(1.55),  ______,   ______,   X(0.5),   ______,   ______,   ______,   X(1.55),   X(0.5),   ______,   X(0.5),   ______,   X(0.0),   ______,   X(0.5),   ______,   X(1.55),   X(1.55),   ______,   ______,   ______}, // fairy
 
-    [TYPE_WIND] =     {______,    ______,   X(1.55),   ______,   ______,   X(0.5),   X(0.5),   X(1.55),   ______,   X(0.5),   ______,  ______,   ______,   X(1.55),   X(0.5),   X(0.5),   ______,   ______,   ______,   ______,     ______,   ______}, // wind
+    [TYPE_WIND] =     {______,    ______,   X(1.55),   X(1.55),   ______,   X(0.5),   X(0.5),   ______,   ______,   X(0.5),   ______,  ______,   ______,   X(1.55),   ______,   X(0.5),   ______,   ______,   ______,   ______,     ______,   ______}, // wind
 
     [TYPE_SOUND] =    {______,    ______,   ______,   ______,    ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,    ______,   ______,      ______,   ______}, // sound
 };//                     None      normal     fight    flying    poison    ground     rock      bug       ghost    steel     mystery    fire      water    grass    electric   psychic    ice      dragon      dark      fairy        wind       sound
 
 #undef X
+
+//remove wind super to bug, flying beat bug because they were birds
+//same thing for electricity, unfortunately
+//for sake of accuracy wind type would need to beat flying
+//if flying is bird type or more specifically creatures
+//that would need to manipulate forces to be able to fly
+//rather than possess control of wind
+//ex. winged creatures planes and the like
+//should be mostly fine since mostly just flying
+//types that have access to new cat wind moves
+//also a buff for raikou allows it to have one type
+//offense capable of hitting electric rather than both resisted
+//think add grounded exception for flying just like w electric to better
+//balance -done
 
 //think may re add dark resisting dark, doesn't reallyh work for
 //gothitelle to be part dark as goth and be weak to shadows/darkness
