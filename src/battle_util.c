@@ -8315,6 +8315,19 @@ static inline u32 CalcAttackStat(struct BattleContext *ctx)
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
         }
     }
+    else if (ctx->abilityAtk == ABILITY_REIKI)
+    {
+        if (IsBattleMovePhysical(move))
+        {
+            atkStat = ReturnStatConditional(battlerAtk, ctx->abilityAtk, gBattleMons[battlerAtk].spAttack, STAT_SPATK);
+            atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK]; //little weird but is conversion of sp to atk and allows use of physical boost moves like bulk up
+        }
+        else
+        {
+            atkStat = ((ReturnStatConditional(battlerAtk, ctx->abilityAtk, gBattleMons[battlerAtk].spAttack, STAT_SPATK) * 2) / 3);
+            atkStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
+        }   
+    }
     else
     {
         if (IsBattleMovePhysical(move))
@@ -10139,9 +10152,10 @@ static inline void MulByTypeEffectiveness(struct BattleContext *ctx, uq4_12_t *m
         mod = UQ_4_12(1.0);
     }
     else if (/*(ctx->moveType == TYPE_FIGHTING || ctx->moveType == TYPE_NORMAL) &&*/ defType == TYPE_GHOST
-        && (ctx->abilityAtk == ABILITY_SCRAPPY || ctx->abilityAtk == ABILITY_MINDS_EYE || ctx->abilityAtk == ABILITY_REIKI
+        && IsForesightTypeAbility(ctx->move, ctx->battlerAtk, ctx->battlerDef, ctx->abilityAtk, ctx->holdEffectAtk) 
+        /*(ctx->abilityAtk == ABILITY_SCRAPPY || ctx->abilityAtk == ABILITY_MINDS_EYE || ctx->abilityAtk == ABILITY_REIKI
         || (ctx->abilityAtk == ABILITY_PHANTOM_TOUCH && IsMoveMakingContact(ctx->battlerAtk, ctx->battlerDef, ctx->abilityAtk, ctx->holdEffectAtk, ctx->move))
-        )
+        )*/
         && mod == NO_EFFECT)
     {
         mod = UQ_4_12(1.0);

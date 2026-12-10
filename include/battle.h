@@ -1740,6 +1740,13 @@ static inline u32 GetBattlerChosenMove(enum BattlerId battler)
     return gBattleMons[battler].moves[gBattleStruct->chosenMovePositions[battler]];
 }
 
+//ability that allows normal and fighting attacks to hit ghost types
+static inline bool32 IsForesightTypeAbility(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum HoldEffect atkHoldEffect)
+{
+    return (abilityAtk == ABILITY_SCRAPPY || abilityAtk == ABILITY_MINDS_EYE || abilityAtk == ABILITY_REIKI
+        || (abilityAtk == ABILITY_PHANTOM_TOUCH && IsMoveMakingContact(battlerAtk, battlerDef, abilityAtk, atkHoldEffect, move)));
+}
+
 //these are abilities that hit through semiinvul and skip acc check
 //rename later with new understanding of what these do
 //makes sense to break through ground miss
@@ -1894,7 +1901,6 @@ static inline bool32 DoesTargetAbilityBlockCrit(enum BattlerId battlerAtk, enum 
         || abilityDef == ABILITY_SHELL_ARMOR
         || (abilityDef == ABILITY_MAGMA_ARMOR && IsPhysicalMove(battlerAtk, move)) //removed physical move macro for function consolidating effects
         || abilityDef == ABILITY_INNER_FOCUS
-        || abilityDef == ABILITY_REIKI
         || (abilityDef == ABILITY_TANGLED_FEET && gBattleMons[battlerDef].volatiles.confusionTurns)
         || abilityDef == ABILITY_GRASS_PELT);
 

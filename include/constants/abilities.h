@@ -443,7 +443,7 @@ ABILITIES_COUNT_GEN8 = 269,
  ABILITY_FUGUE = 404,   //wow this being = 404, is so appropriate lmao, malamar new signature ability confusion & sleep always max turns
  ABILITY_CRYOSTORM = 405, //for separating hail ability from snow ability
  ABILITY_SECRET_ARTS = 406, //shadow mega greninja ability part no guard part unseen fist to break protect and guard
- ABILITY_REIKI = 407, //mega mewtwo x ability inner focus + scrappy
+ ABILITY_REIKI = 407, //mega mewtwo x ability inner focus + scrappy also converts sp to physical atk for move dmg etc.
  ABILITY_AURORA_SHIFT = 408, //deoxys defense ability
  ABILITY_DETERMINATION = 409, //idea from Opal speed boost version of moxie think give tyrogue fighing type
  ABILITY_POET_ARTIST = 410,

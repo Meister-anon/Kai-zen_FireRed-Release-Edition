@@ -3340,7 +3340,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_REIKI] = 
     {
         .name = _("Reiki"),
-        .description = COMPOUND_ABILITY_STRING("Prevents Flinch, Crit, and Intimidation.\nIgnores the immunities of GHOST types."),
+        .description = COMPOUND_ABILITY_STRING("Inner Focus and Scrappy, Sp. dmg 2/3rd.\nPhysical moves use Sp. Atk but Atk stage"),
         .aiRating = 7,
         .breakable = TRUE,
     },//inner focus + scrappy for mega mewtwo x idea

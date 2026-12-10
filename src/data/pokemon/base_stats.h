@@ -40770,7 +40770,20 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isLegendary = TRUE,
         .isMegaEvolution = TRUE,
-    },//weighted gi is cool, giving inner focus would prob be better for meta/competitive
+    },
+    //new idea think this still doesn't work
+    //too difficult to make mixed attacker that also has bulk
+    //think what will do is 0 attack put everyting in sp atk
+    //but make ability do heavy lifting, phy moves use sp atk stat
+    //to calc sp atks do same but have half damage drop off
+    //since psychic energy is being used to funnel into physical energy
+    //half may be too much but works better to make this
+    //the physical one 
+    //rebalanced like what I have, strong,
+    //but has effective counters, affected by burn dmg
+    //potentially destroyed by loss of ability
+
+    //weighted gi is cool, giving inner focus would prob be better for meta/competitive
     //since its against ubers
     //give more moves, mostly needs fighting moves/
     //hmm also need change ability,
