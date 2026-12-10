@@ -7223,6 +7223,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sMantineTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //vsonic important think take some from black/white dex entry
+    //"If it builds up enough speed swimming, 
+    //it can fly over 300 feet out of the water from the surface of the ocean." 
 
     [SPECIES_SKARMORY] =
     {
@@ -14528,7 +14531,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Mantyke"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(45, 20, 50, 50, 65, 120),
+         STATS(55, 20, 50, 50, 65, 120),
         MON_TYPES(TYPE_WATER, TYPE_FLYING),
         .catchRate = 25,
         .expYield = 69,
@@ -14543,7 +14546,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .abilityHidden = {ABILITY_WATER_VEIL, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
-        .floating = TRUE,
+        .floating = FALSE,
         .safariZoneFleeRate = 50,
         .abilityLearnset = sMantykeAbilityLearnset,
         .levelUpLearnset = sMantykeLevelUpLearnset,
@@ -40286,7 +40289,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         78,
-        115,
+        120,
         106,
         100,
         120,
@@ -40363,7 +40366,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         120,
         68,
         125,
-        115
+        120
         ), //getting shell smash but don't think much can do without making bad 
         MON_TYPES(TYPE_WATER, TYPE_STEEL), //so just treat it as a don't use thing if competitive
         .catchRate = 45,
@@ -40632,7 +40635,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         65,
         90
         ),
-        MON_TYPES(TYPE_BUG, TYPE_FLYING),
+        MON_TYPES(TYPE_BUG, TYPE_NORMAL),
         .catchRate = 45,
         .expYield = 210,
         //.evYield_Attack = 2,
@@ -40643,7 +40646,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_BUG,
         .eggGroup2 = EGG_GROUP_BUG,
         .abilities = {ABILITY_AERILATE, ABILITY_AERILATE},
-        .abilityHidden = {ABILITY_SHARPNESS, ABILITY_NONE},
+        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_BROWN,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -40654,6 +40657,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //think want change this keep pinsir
+    //new type bug normal rather than flying
+    //w aerialte and joat bonus is still stronger than before
+    //just has floating bonus now
+    //Keeps from being 4x to rock as well
 
     [SPECIES_GYARADOS_MEGA] =
     {
@@ -40663,10 +40671,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
          STATS(
         95,
         145,
-        99,
+        104,
         81,
-        70,
-        120
+        60,
+        125
         ),
         MON_TYPES(TYPE_WATER, TYPE_DARK), //after lockstin vid realized can't be dragon type
         .catchRate = 45,
@@ -40682,7 +40690,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
-        .floating = FALSE,
+        .floating = TRUE, //jets above water, and keep koinobori(flying fish kite) portion of design
         .safariZoneFleeRate = 50,
         .abilityLearnset = NULL,
         .levelUpLearnset = sGyaradosLevelUpLearnset,
@@ -40743,10 +40751,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         91,
-        154,
-        85,
+        45,
+        165,
         145,
-        145,
+        174, //reiki makes effective stat for special moves 116
         100
         ),
         MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
@@ -41017,9 +41025,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
          STATS(
         75,
         90,
+        120,
         115,
-        115,
-        130,
+        135,
         90
         ),
         MON_TYPES(TYPE_DARK, TYPE_FIRE),
@@ -41058,10 +41066,10 @@ const struct SpeciesInfo gSpeciesInfo[] =
          STATS(
         100,
         154,
-        130,
+        140,
         51,
         95,
-        120
+        125
         ),
         MON_TYPES(TYPE_ROCK, TYPE_DARK),
         .catchRate = 45,

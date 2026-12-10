@@ -5909,6 +5909,10 @@ bool8 IsBattlerofTypeAffinity(enum BattlerId battlerToCheck, enum Ability battle
     && gBattleStruct->moldBreakerActive)
         battlerAbility = ABILITY_NONE;
 
+    //affinities don't involve effectiveness 
+    //speficially if I make ghost affinity
+    //won't involve normal fighting immunity
+    //but the ability to escape all traps and battles
     switch(typeFactor)
     {
         case TYPE_FLYING:
