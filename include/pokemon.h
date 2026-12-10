@@ -741,6 +741,9 @@ idea add mechanic to megas (exclude primal revert) give 15% health restore
 
  -unsure on banning from guarding, but guard pierce is moslty 
  to validate mechanic and get around issue of no items
+
+ need figure how handle ability for mega 
+ will I have 2 ability options I can switch or no?
 */
 
 
