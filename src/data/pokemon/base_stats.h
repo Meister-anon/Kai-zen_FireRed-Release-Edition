@@ -41255,7 +41255,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        75,
+        68,
         115,
         155,
         20,
@@ -41331,14 +41331,14 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        90,
-        130,
-        215,
-        40,
+        70,
+        120,
+        230,
+        20,
         5,
-        110
+        145
         ),
-        MON_TYPES(TYPE_STEEL, TYPE_STEEL),
+        MON_TYPES(TYPE_STEEL),
         .catchRate = 45,
         .expYield = 284,
         //.evYield_Defense = 3,
@@ -41364,6 +41364,13 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //give support moves
     //gets body press so can do damage plus w new mechanic change
     //should be solid
+    //lowered attack to attempt balance
+    //idea turn into raid boss boosted defenses
+    //attempt make defensive mega that actually works
+    //but with body press existing now it may be unstoppable
+
+    //idk I may actually have to ban this thing
+    //from having body press
 
     //w pure power worry bout bringingbase changes so just incrase hp instead
     //new idea mega is focused on offense to bring out attack over defense so drop def
@@ -41416,7 +41423,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         135,
         80
         ),
-        MON_TYPES(TYPE_ELECTRIC, TYPE_ELECTRIC),
+        MON_TYPES(TYPE_ELECTRIC, TYPE_NORMAL),
         .catchRate = 45,
         .expYield = 201,
         //.evYield_Speed = 2,
@@ -41615,7 +41622,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         115,
         60
         ),
-        MON_TYPES(TYPE_DARK, TYPE_NORMAL), //w type change makes more sense to set this back to fairy?
+        MON_TYPES(TYPE_DARK, TYPE_FAIRY), //w type change makes more sense to set this back to fairy?
         .catchRate = 30, //4x to dark but may be fine, if I use suker punch no one else can hit me with it
         .expYield = 198,//hard to decide between normal and fairy, fairy offers useful immunity, but normal is more damage
         //.evYield_Attack = 2,
@@ -41639,6 +41646,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     },//change magic bounce to reflect intimidate back to attacker
     //w joat being normal allows to function as split attacker
     //but need to remember future sight skips joat as well as stab
+    //Think do want to make this fairy as counterpart to Z mega
 
     [SPECIES_GLALIE_MEGA] =
     {
@@ -41834,9 +41842,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
          STATS(
         65,
         136,
-        94,
-        135,
-        74,
+        104,
+        145,
+        54,
         96
         ),
         MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING),
@@ -41904,6 +41912,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //it turns into a one man raid boss
     //I'm honestly not even sure this thing is killable with weather up,
     //outside of doubles...
+    //recolor shiny is terrible
 
     [SPECIES_LUCARIO_MEGA] =
     {
@@ -41912,7 +41921,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         70,
-        135,
+        145,
         88,
         112,
         130,
@@ -41948,7 +41957,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        100,
+        107,
         132,
         105,
         30,
@@ -41979,6 +41988,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //weather changes should improve this, i.e fire dmg drop
+    //also no real reason to use crystorm on this?
+    //well its better in singles I guess
 
     [SPECIES_GALLADE_MEGA] =
     {
@@ -42061,9 +42073,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         50,
-        150,
+        140,
         110,
-        96,
+        106,
         150,
         110
         ),

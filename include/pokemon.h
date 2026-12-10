@@ -730,6 +730,18 @@ struct SpeciesInfo  // had to adjust struct order to match paste value from base
             const u16 *tmhmLearnset; //these are just names, in struct will be .name
             const struct Evolution *evolutions;
 };
+//mega evolution unique updates, -vsonic important
+/*
+idea add mechanic to megas (exclude primal revert) give 15% health restore 
+    on mega evolve.
+    for reference leftovers heals 12.5% per turn
+ other addition mega can't use guard mode (some defensive megas would be insane if could)
+ but allow them to have some degree of guard pierce 50%?
+ with that guard mode of target would block 25% dmg not 50%
+
+ -unsure on banning from guarding, but guard pierce is moslty 
+ to validate mechanic and get around issue of no items
+*/
 
 
 
