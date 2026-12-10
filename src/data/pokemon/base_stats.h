@@ -9867,6 +9867,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sMedititeTMHMLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, RELATIVE_EVO(37, MEDIUM_EFFORT), 0, SPECIES_MEDICHAM}), //Should hopefully blank these for now without issue
     },//note add explosion and self destruct to list of immune moves
+    //decided not to give telepathy as wanted to avoid
+    //situation where mon was stritly better w eviolite
+    //i.e a chansey blissey situation
 
     [SPECIES_MEDICHAM] =
     {
@@ -9884,8 +9887,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_HUMAN_LIKE,
         .eggGroup2 = EGG_GROUP_HUMAN_LIKE,
-        .abilities = {ABILITY_PURE_POWER, ABILITY_FOREWARN},
-        .abilityHidden = {ABILITY_BULLETPROOF, ABILITY_LIMBER},
+        .abilities = {ABILITY_PURE_POWER, ABILITY_TELEPATHY},
+        .abilityHidden = {ABILITY_BULLETPROOF, ABILITY_SPEED_BOOST},
         //.bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -9894,7 +9897,13 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .levelUpLearnset = sMedichamLevelUpLearnset,
         .tmhmLearnset = sMedichamTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
-    },//since hp so low may need to raise these further?
+    },//post buff decide add telepathy back to this in place of forwarn
+    //is basically inversion of friend guard at this point
+    //while limber is cool and makes sense think want to give speed boost instead?
+    //serves similar purpose and is more true to original design as it was meant to be
+    //speed as its highest stat
+    
+    //since hp so low may need to raise these further?
     //yeah think need to raise further super poison sting is doing a quarter health even with high defense, because low hp
     //and its a freakin 15 bp move...
     //doesn't seem like much at lower levels, but then I survived a bide

@@ -1538,13 +1538,12 @@ static const struct AbilityLearnset sMawileAbilityLearnset[] = {
 };
 
 static const struct AbilityLearnset sMedititeAbilityLearnset[] = {
-    ABILITY_TELEPATHY,
     ABILITY_PRECISE_STRIKE,
     ABILITY_SET_END
 };
 
 static const struct AbilityLearnset sMedichamAbilityLearnset[] = {
-    ABILITY_TELEPATHY,
+    ABILITY_LIMBER,
     ABILITY_PRECISE_STRIKE,
     ABILITY_SET_END
 };
