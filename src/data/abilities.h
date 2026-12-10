@@ -120,6 +120,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
         .breakable = TRUE,
     },
+    //and potentially better description
+    //overall its basically better utility umbrella
     //may need to make breakable
     //vsonic need to work out
 
@@ -941,6 +943,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_ABILITY_STRING("Attacks bypass immunities of Ghost-type\nPokémon to deal neutral damage."),
         .aiRating = 6,
     },
+    //is known but would be nice to be able to
+    //state intimidate immunity
 
     [ABILITY_STORM_DRAIN] =
     {
@@ -1990,7 +1994,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_STEAM_ENGINE] =
     {
         .name = _("Steam Engine"),
-        .description = COMPOUND_ABILITY_STRING("Fire or Water hits up Speed.\nAlso shortens Egg Hatch Time."),
+        .description = COMPOUND_ABILITY_STRING("Fire/Water hits raises Speed to the max.\nAlso shortens Egg Hatch Time."),
         .aiRating = 3,
     },
 

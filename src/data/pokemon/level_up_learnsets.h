@@ -6952,12 +6952,25 @@ static const struct LevelUpMove sBanetteLevelUpLearnset[] = {
     LEVEL_UP_MOVE(20, MOVE_CURSE)
     LEVEL_UP_MOVE(25, MOVE_SPITE)
     LEVEL_UP_MOVE(32, MOVE_WILL_O_WISP)
-    LEVEL_UP_MOVE(39, MOVE_FEINT_ATTACK)
-    LEVEL_UP_MOVE(48, MOVE_SHADOW_BALL)
+    LEVEL_UP_MOVE(36, MOVE_FEINT_ATTACK)
+    LEVEL_UP_MOVE(40, MOVE_SHADOW_BALL)
+    LEVEL_UP_MOVE(48, MOVE_LIFE_DRAIN)
     LEVEL_UP_MOVE(55, MOVE_SNATCH)
     LEVEL_UP_MOVE(64, MOVE_GRUDGE)
     LEVEL_UP_END
 };
+
+/*
+static const struct LevelUpMove sBanetteMegaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_BITTER_MALICE)
+    LEVEL_UP_MOVE( 1, MOVE_FLASH_FREEZE)
+    LEVEL_UP_MOVE( 1, MOVE_LIFE_DRAIN)
+    LEVEL_UP_MOVE( 1, MOVE_DARK_SWAMP)
+    LEVEL_UP_MOVE( 1, MOVE_WILL_O_WISP)
+    LEVEL_UP_END
+};*/
+//MEGA learnsets should all be list of lvl 1 moves
+//vsonic important
 
 static const struct LevelUpMove sSeviperLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_PARTING_SHOT)

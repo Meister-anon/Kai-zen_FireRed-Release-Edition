@@ -41583,7 +41583,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .floating = TRUE,
         .safariZoneFleeRate = 50,
         .abilityLearnset = NULL,
-        .levelUpLearnset = sBanetteLevelUpLearnset,
+        .levelUpLearnset = sBanetteLevelUpLearnset,//sBanetteMegaLevelUpLearnset
         .tmhmLearnset = sBanetteTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
@@ -41592,6 +41592,15 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //think may make memento neutral?
     //just to have tiers of memento mon
     //vsonic
+    //using your mega for memento is that even worth it?
+    //I dont' think so especially if they can just switch out
+    //to cleanse it
+    //with status changes I could get rid of prankster and it'll
+    //still mostly perform the same, giving room
+    //for diff ability
+    //I removed prankster from base form and this doesn't seem
+    //to get many hmm ok if I keep prankser I can give this
+    //flash freeze for that keep prankster
 
     [SPECIES_ABSOL_MEGA] =
     {

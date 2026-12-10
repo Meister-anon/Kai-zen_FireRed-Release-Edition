@@ -21035,7 +21035,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_FLASH_FREEZE] =
     {
         .name = COMPOUND_STRING("Flash Freeze"),
-        .description = COMPOUND_MOVE_STRING("Instantly freezes\nthe foe with a gust\nof sub-zero wind."),
+        .description = COMPOUND_MOVE_STRING("Instantly freezes\nthe foe to sub-zero\nwith a chilling aura"),
         .accuracy = 75, //85 was way too high
         .effect = EFFECT_NON_VOLATILE_STATUS,   //ice will o wisp - give to regice also need to make animation maybe just use sheer cold animation? done
         .power = 0,
@@ -21925,6 +21925,7 @@ use wonder gaurd logic to determine its super effective
     //undecided if should make tm
     //unsure why but I forgot to label this healing move and forgot to add a heal percentage?
     //is 0 supposed to default to 50%? I can't remember
+    //think anim use quick attack lurch into spite/curse ghostly effects?
 
 
     [MOVE_DARK_SWAMP] =
@@ -21934,7 +21935,7 @@ use wonder gaurd logic to determine its super effective
         .effect = EFFECT_ABSORB,
         .power = 60,
         .type = TYPE_DARK,
-        .accuracy = 95,
+        .accuracy = 100,
         .pp = 10,
         .target = TARGET_BOTH,
         .priority = 0,
@@ -21947,6 +21948,10 @@ use wonder gaurd logic to determine its super effective
     //made 60 bp to continue trend of oddly broken dark moves category
     //forgot was meant to add grounnd based logic to this
     //as first instance of separating floating exclusion from just ground type effects
+    //potentially make 100 acc, already can't hit floating enemies
+    //also I feel like there is a move animation that is already perfect for this?
+    //the one where foe gets sucked down into dark portal with gross sound effects
+    //idk if its in emerald but I recall it from something hmm -vsonic
 
     [MOVE_SNOW_DAY] =
     {
