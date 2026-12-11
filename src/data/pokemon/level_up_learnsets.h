@@ -6649,8 +6649,11 @@ static const struct LevelUpMove sAltariaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(47, MOVE_BODY_SLAM)
     LEVEL_UP_MOVE(50, MOVE_PERISH_SONG)
     LEVEL_UP_MOVE(56, MOVE_SKY_ATTACK)
+    LEVEL_UP_MOVE(60, MOVE_LAST_RESORT)
     LEVEL_UP_END
 };
+//give mega MOVE_HEAD_CHARGE
+//vsonic
 
 static const struct LevelUpMove sWynautLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SPLASH)
@@ -10799,6 +10802,7 @@ static const struct LevelUpMove sAudinoLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND)
     LEVEL_UP_MOVE( 5, MOVE_BABY_DOLL_EYES)
     LEVEL_UP_MOVE( 9, MOVE_REFRESH)
+    LEVEL_UP_MOVE(11, MOVE_ICY_WIND)
     LEVEL_UP_MOVE(13, MOVE_DISARMING_VOICE)
     LEVEL_UP_MOVE(17, MOVE_DOUBLE_SLAP)
     LEVEL_UP_MOVE(21, MOVE_ATTRACT)

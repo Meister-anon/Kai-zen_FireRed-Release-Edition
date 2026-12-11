@@ -40494,7 +40494,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         10,
         65,
         150,
-        155,
+        165,
         165
         ),
         MON_TYPES(TYPE_PSYCHIC, TYPE_PSYCHIC),
@@ -41381,7 +41381,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         60,
-        90,
+        100,
         80,
         100,
         80,
@@ -41409,6 +41409,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //is this mega even good?
+    //seems balanced but strong, with support
 
     [SPECIES_MANECTRIC_MEGA] =
     {
@@ -41530,11 +41532,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
            //hp, atk, def, spd, spatk, spdef
          STATS(
         75,
-        110,
-        110,
         90,
-        110,
-        105
+        120,
+        70,
+        130,
+        155
         ),
         MON_TYPES(TYPE_DRAGON, TYPE_FAIRY),
         .catchRate = 45,
@@ -41558,6 +41560,18 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //like medicham I question is this good?
+    //checked wolfey vid one of worst all time
+    //main reason altaria is a treat is dragon dance
+    //that in mind rather than boost atk and speed
+    //can invset in defenses and make it a sweeper
+    //its already a fairy so idk if pixilate is even good
+    //(just relized didn't even have a normal move to use for ability)
+    //other than to use w return or some strong recoil move
+    //alright redid stats keeping in mind atk speed boost via dragon dance
+    //and defense boost w cotton guard
+    //believe it also has access to roost via tm
+    //plan to add head charge as pixilate move
 
     [SPECIES_BANETTE_MEGA] =
     {
@@ -41843,8 +41857,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         65,
         136,
         104,
-        145,
-        54,
+        154,
+        45,
         96
         ),
         MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING),
@@ -41869,6 +41883,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //attempt give niche as fastest mega evo
 
     [SPECIES_GARCHOMP_MEGA] =
     {
@@ -42053,8 +42068,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_REGENERATOR, ABILITY_NONE}, //maybe give ABILITY_AURA_OF_LIGHT
-        .abilityHidden = {ABILITY_AURA_OF_LIGHT, ABILITY_NONE}, //empathic curse would also be cool if I could swing it
+        .abilities = {ABILITY_TELEPATHY, ABILITY_NONE}, //maybe give ABILITY_AURA_OF_LIGHT
+        .abilityHidden = {ABILITY_NONE, ABILITY_NONE}, //empathic curse would also be cool if I could swing it
         //.bodyColor = BODY_COLOR_WHITE, //intent being a benefit of it staying on the field and hanging aroud
        .noFlip = FALSE,
         .floating = FALSE,
@@ -42065,6 +42080,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //w healer change idk may use in place of healer figure this later tired
+    //vsonic
+    //Actually as is meant to be a support I think will give telepathy
+    //idea mega evolves gains telepathy out of desire to be perfect
+    //battle partner/support/ally
 
     [SPECIES_DIANCIE_MEGA] =
     {
