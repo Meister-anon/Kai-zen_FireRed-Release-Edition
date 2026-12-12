@@ -34,7 +34,8 @@
 //on compile
 //need add #define ITEM_SAFARI_BALL_2 568 //for safari expansion to get around safari zone ball scripts
 
-
+//tested item ids are ordered by this
+//not order within item array
 enum __attribute__((packed)) Item
 {
     ITEM_NONE = 0,

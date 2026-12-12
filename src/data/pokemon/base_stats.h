@@ -14597,7 +14597,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Abomasnow"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(107, 92, 75, 60, 92, 85),
+         STATS(107, 92, 75, 50, 112, 85),
         MON_TYPES(TYPE_GRASS, TYPE_ICE),
         .catchRate = 60,
         .expYield = 173,
@@ -41975,8 +41975,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         107,
         132,
         105,
-        30,
-        132,
+        10,
+        152,
         105
         ),
         MON_TYPES(TYPE_GRASS, TYPE_ICE),
@@ -41991,7 +41991,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_SLOW,
         .eggGroup1 = EGG_GROUP_MONSTER,
         .eggGroup2 = EGG_GROUP_GRASS,
-        .abilities = {ABILITY_SNOW_WARNING, ABILITY_CRYOSTORM},
+        .abilities = {ABILITY_STURDY, ABILITY_STURDY},
         .abilityHidden = {ABILITY_NONE, ABILITY_NONE},//put cry storm beside this try to be able to 
         //.bodyColor = BODY_COLOR_WHITE, //swap w ability item
         .noFlip = FALSE,
@@ -42006,6 +42006,21 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //weather changes should improve this, i.e fire dmg drop
     //also no real reason to use crystorm on this?
     //well its better in singles I guess
+    //looking at legacy changes they gave it ability sturdy
+    //can set snow on base form so no need to have it on mega too
+    //smart change
+    //is a trick room mega
+    //I was gonna give heatproof but I guess sturdy makes more sense
+    //if already in trick room then can prob make more of
+    //sturdy, idea is to one shot
+    //if that fails can take a hit that would otherwise kill
+    //out speed in trick room and ko
+    //Then again things like charizard could reset the weather it 
+    //needs on mega evo, so could keep weather ability
+    //to reapply since slowest has priority in weather war
+    //hmm but if I'm already in trick room which I should be,
+    //then that wouldn't matter as I'd be the fastest...
+    //could burn move slot on weather move since has priority now
 
     [SPECIES_GALLADE_MEGA] =
     {
@@ -52305,6 +52320,48 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //think give signature move that has fient effect make higher poewr than ability
     //so is separate thing
     //since has shadow powers and is ninja also want to give spirit shackle
+
+    [SPECIES_MALAMAR_MEGA] =
+    {
+        .speciesName = _("Malamar"),
+ 
+           //hp, atk, def, spd, spatk, spdef
+         STATS(86, 123, 118, 76, 40, 132),
+        MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
+        .catchRate = 80,
+        .expYield = 169,
+        //.evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = 15,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroup1 = EGG_GROUP_WATER_1,
+        .eggGroup2 = EGG_GROUP_WATER_2,
+        .abilities = {ABILITY_FUGUE, ABILITY_NONE},//make new trick room ability vsonic
+        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
+        //.bodyColor = BODY_COLOR_BLUE,
+        .noFlip = FALSE,
+        .floating = FALSE,
+        .safariZoneFleeRate = 50,
+        .abilityLearnset = NULL,
+        .levelUpLearnset = sMalamarLevelUpLearnset,
+        .tmhmLearnset = sMalamarTMHMLearnset,
+        .evolutions = NULL, //Should hopefully blank these for now without issue
+        .isMegaEvolution = TRUE,
+    },
+    //mega malamar has contrary when add replace w new ability
+    //twisted trick or something
+    //basically auto trick room toggle twist dimmensions 
+    //on enter the field
+    //if trick room is active twist dimmensions back to normal
+    //and vice versa
+    //think keep relatively average speed, 
+    //faster than best trick room mon
+    //but slow enough to be faster than normal mon
+    //inside trick room, think something in mid 70s
+    //maybe 76 as joke on twisting reversing everything
+    //would need redo mega stats as well
+
 
     [SPECIES_CEFIREON] =
     {
