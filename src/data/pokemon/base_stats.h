@@ -15055,7 +15055,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .speciesName = _("Gallade"),
  
            //hp, atk, def, spd, spatk, spdef
-         STATS(78, 125, 65, 85, 65, 115),
+         STATS(83, 125, 65, 80, 65, 115),
         MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 233,
@@ -42013,11 +42013,11 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(
-        78,
+        83,
         165,
         105,
         110,
-        45,
+        40,
         115
         ),
         MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
