@@ -15155,16 +15155,9 @@ void BS_JumpIfIntimidateAbilityPrevented(void)
     case ABILITY_UNAWARE:
     case ABILITY_TROJAN_SWORD:
     case ABILITY_FEMME_FATALE:
-    case ABILITY_QUEENLY_MAJESTY:    
-        if (GetConfig(B_UPDATED_INTIMIDATE) >= GEN_8)
-        {
-            hasAbility = TRUE;
-            gBattlescriptCurrInstr = BattleScript_IntimidatePrevented;
-        }
-        else
-        {
-            gBattlescriptCurrInstr = cmd->nextInstr;
-        }
+    case ABILITY_QUEENLY_MAJESTY:  
+        hasAbility = TRUE;
+        gBattlescriptCurrInstr = BattleScript_IntimidatePrevented;
         break;
     case ABILITY_GUARD_DOG:
         hasAbility = TRUE;
