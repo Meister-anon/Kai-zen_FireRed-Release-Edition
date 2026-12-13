@@ -20741,8 +20741,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         95,
         97,
         76,
-        65,
-        105,
+        55,
+        115,
         76
         ),
         MON_TYPES(TYPE_FIRE, TYPE_NORMAL), //Best I can come up w for abuff for this
@@ -20755,7 +20755,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FIELD,
         .eggGroup2 = EGG_GROUP_FIELD,
-        .abilities = {ABILITY_GLUTTONY, ABILITY_FLAME_BODY},
+        .abilities = {ABILITY_GLUTTONY, ABILITY_NO_GUARD},
         .abilityHidden = {ABILITY_WHITE_SMOKE, ABILITY_FLASH_FIRE},//swap it up give flame body think swap 
         //.bodyColor = BODY_COLOR_RED,    //can literally set tongue on fire
         .noFlip = FALSE,
@@ -20768,6 +20768,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
     },
     //according JPR main issues is moves and availability, as was a extremely late mon in region
     //added stat change from Wooper
+    //decide give legacy ability no guard and move inferno
+    //replace flame body
 
     [SPECIES_DURANT] =
     {

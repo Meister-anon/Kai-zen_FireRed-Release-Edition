@@ -13114,9 +13114,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .name = COMPOUND_STRING("Inferno"),
         .description = COMPOUND_MOVE_STRING("Powerful and sure\nto inflict burn,\nbut inaccurate."),
         .effect = EFFECT_HIT,
-        .power = 70,
+        .power = 100,
         .type = TYPE_FIRE,
-        .accuracy = 95,
+        .accuracy = 75,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -15091,7 +15091,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     [MOVE_MYSTICAL_FIRE] =
     {
         .name = COMPOUND_STRING("Mystical Fire"),
-        .description = COMPOUND_MOVE_STRING("Breathes a special,\nhot fire.\nMay lower Sp. Atk."),
+        .description = COMPOUND_MOVE_STRING("Breathes a special,\nwhite-hot fire.\nLowers Sp. Atk."),
         #if UPDATED_MOVE_DATA <= GEN_7
             .power = 75,
         #else
@@ -15100,7 +15100,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
         .effect = EFFECT_HIT,
         .type = TYPE_FIRE,
         .accuracy = 100,
-        .pp = 10,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -22099,12 +22099,12 @@ use wonder gaurd logic to determine its super effective
         .name = COMPOUND_STRING("Focus Strike"),
         .description = COMPOUND_STRING("Powerful attack, moves last.\nThe user flinches if\nthey take more than\na quarter max Hp dmg"),
         .effect = EFFECT_FOCUS_PUNCH,
-        .power = 150,
+        .power = 170,
         .type = TYPE_FIGHTING,
-        .accuracy = 100,
+        .accuracy =  90,
         .pp = 20,
         .target = TARGET_SELECTED,
-        .priority = -3,
+        .priority = 0,//-3,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
         .punchingMove = TRUE,
@@ -22123,6 +22123,12 @@ use wonder gaurd logic to determine its super effective
         //.validApprenticeMove = TRUE,
     },
     //didn't I change this to work off hp threshold
+    //vsonic keep eye one
+    //hp threshold may be enough to balance without needing negative priority
+    //on a frail fast mon sucker punch may be enough to break it 
+    //could make neutral priority but 90 or 95 acc
+    //could then boost to either 170 or 200 dmg
+    //get tm from saffron gym
 
     [MOVE_RECHARGE] =
     {

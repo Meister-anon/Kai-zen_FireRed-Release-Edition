@@ -294,6 +294,8 @@ steel surge
 close combat late stage tm
 MOVE_RECHARGE
 */
+//add focus_strike may replace focus punch in mon learnset
+//but give tm in saffron fighting gym
 
 //should add stomping tantrum? see its a tm in gen 9
 
