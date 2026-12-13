@@ -41991,9 +41991,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_SLOW,
         .eggGroup1 = EGG_GROUP_MONSTER,
         .eggGroup2 = EGG_GROUP_GRASS,
-        .abilities = {ABILITY_STURDY, ABILITY_STURDY},
-        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},//put cry storm beside this try to be able to 
-        //.bodyColor = BODY_COLOR_WHITE, //swap w ability item
+        .abilities = {ABILITY_ICE_SCALES, ABILITY_ICE_SCALES},
+        .abilityHidden = {ABILITY_NONE, ABILITY_NONE},
+        //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
         .floating = FALSE,
         .safariZoneFleeRate = 50,
@@ -42003,6 +42003,20 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .evolutions = NULL, //Should hopefully blank these for now without issue
         .isMegaEvolution = TRUE,
     },
+    //ICE REFLECTIVE give reflect light screen
+    //has ingrain in place of leech seed
+    //with weather and now ice scales as ability
+    //can turn 1 mega to turn into raid boss on a timer
+    //boosting both defenses together
+    //with my ice type changes may potentially reverse my custom ice effect
+    //would be nice for this to have 50% def and 50% sp def
+    //but could also just keep as is, and just prioritize reflect
+    //want a healing option as a move so move giga drain out of 
+    //egg moves
+    //weather and ability change removes some of need
+    //to split ev investment can go full offense and hp like 
+    //it actually needs 
+
     //weather changes should improve this, i.e fire dmg drop
     //also no real reason to use crystorm on this?
     //well its better in singles I guess

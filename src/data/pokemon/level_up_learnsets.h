@@ -9142,6 +9142,8 @@ static const struct LevelUpMove sSnoverLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(0, MOVE_BLIZZARD)
+    LEVEL_UP_MOVE( 1, MOVE_GIGA_DRAIN)
     LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH)
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW)
     LEVEL_UP_MOVE( 1, MOVE_LEER)
@@ -9153,14 +9155,17 @@ static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = {
     LEVEL_UP_MOVE(17, MOVE_SWAGGER)
     LEVEL_UP_MOVE(21, MOVE_MIST)
     LEVEL_UP_MOVE(26, MOVE_ICE_SHARD)
-    LEVEL_UP_MOVE(31, MOVE_INGRAIN)
+    LEVEL_UP_MOVE(31, MOVE_MEGA_DRAIN)
     LEVEL_UP_MOVE(36, MOVE_WOOD_HAMMER)
-    LEVEL_UP_MOVE(47, MOVE_BLIZZARD)
+    LEVEL_UP_MOVE(41, MOVE_INGRAIN)
+    LEVEL_UP_MOVE(47, MOVE_HAIL)
     LEVEL_UP_MOVE(58, MOVE_SHEER_COLD)
     LEVEL_UP_END
 };
+//give snow move same level as hail
 
 static const struct LevelUpMove sWeavileLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(0, MOVE_ARCTIC_RAKE)
     LEVEL_UP_MOVE( 1, MOVE_EMBARGO)
     LEVEL_UP_MOVE( 1, MOVE_REVENGE)
     LEVEL_UP_MOVE( 1, MOVE_ASSURANCE)
@@ -9183,6 +9188,7 @@ static const struct LevelUpMove sWeavileLevelUpLearnset[] = {
     LEVEL_UP_MOVE(47, MOVE_DARK_PULSE)
     LEVEL_UP_END
 };
+//THINK potentially give line life drain help survival since frail
 
 static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_MAGNETIC_FLUX)
