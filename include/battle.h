@@ -2057,11 +2057,17 @@ static inline bool32 CanFocusPunchSucceed(enum BattlerId battler)
     return gProtectStructs[battler].turnDmg < (gBattleMons[battler].maxHP / 4);
 }
 
+//tweaked slightly allow both to get bonus
+//thought was only for tornadus mostly think fine to keep as was
 static inline bool32 IsbattlerDivergentTypeOfMove(enum BattlerId battler, enum Type moveType)
 {
-    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING)
+    return (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING)
+    && moveType == TYPE_WIND);
+
+    /*return ((IS_BATTLER_OF_TYPE(battler, TYPE_FLYING)
     && moveType == TYPE_WIND)
-        return TRUE;
+    || (IS_BATTLER_OF_TYPE(battler, TYPE_WIND)
+    && moveType == TYPE_FLYING));*/
 
     //could work but problem with this is 
     //ground and rock aren't cut from same thing
@@ -2080,7 +2086,6 @@ static inline bool32 IsbattlerDivergentTypeOfMove(enum BattlerId battler, enum T
         return TRUE;
     */
 
-   return FALSE;
     
 }
 

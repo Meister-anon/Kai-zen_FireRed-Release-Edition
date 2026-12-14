@@ -419,7 +419,7 @@ const u16 gTypeEffectivenessTable[NUMBER_OF_MON_TYPES][NUMBER_OF_MON_TYPES] =
 
     [TYPE_FAIRY] =      {______,    X(1.55),  ______,   ______,   X(0.5),   ______,   ______,   ______,   X(1.55),   X(0.5),   ______,   X(0.5),   ______,   X(0.0),   ______,   X(0.5),   ______,   X(1.55),   X(1.55),   ______,   ______,   ______}, // fairy
 
-    [TYPE_WIND] =     {______,    ______,   X(1.55),   X(1.55),   ______,   X(0.5),   X(0.5),   ______,   ______,   X(0.5),   ______,  ______,   ______,   X(1.55),   ______,   X(0.5),   ______,   ______,   ______,   ______,     ______,   ______}, // wind
+    [TYPE_WIND] =     {______,    ______,   X(1.55),   X(1.55),   ______,   X(0.5),   X(0.5),   ______,   ______,   X(0.5),   ______,  ______,   ______,   X(1.55),   ______,   X(0.5),   ______,   ______,   ______,   ______,     X(0.5),   ______}, // wind
 
     [TYPE_SOUND] =    {______,    ______,   ______,   ______,    ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,   ______,    ______,   ______,      ______,   ______}, // sound
 };//                     None      normal     fight    flying    poison    ground     rock      bug       ghost    steel     mystery    fire      water    grass    electric   psychic    ice      dragon      dark      fairy        wind       sound
@@ -439,6 +439,9 @@ const u16 gTypeEffectivenessTable[NUMBER_OF_MON_TYPES][NUMBER_OF_MON_TYPES] =
 //offense capable of hitting electric rather than both resisted
 //think add grounded exception for flying just like w electric to better
 //balance -done
+
+//realize wind is sort of a counterpart to electric, and they pair well together as such,
+//both types are moslty neutral offensively with only a single weakness
 
 //think may re add dark resisting dark, doesn't reallyh work for
 //gothitelle to be part dark as goth and be weak to shadows/darkness
