@@ -23,7 +23,7 @@ bool8 BattleInitAllSprites(u8 *state, u8 *battlerId);
 void ClearSpritesHealthboxAnimData(void);
 void CopyAllBattleSpritesInvisibilities(void);
 void CopyBattleSpriteInvisibility(enum BattlerId battlerId);
-void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, u8 notTransform);
+void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, u8 FormGfxId);
 void BattleLoadSubstituteOrMonSpriteGfx(enum BattlerId battlerId, bool8 loadMonSprite);
 void LoadBattleMonGfxAndAnimate(enum BattlerId battlerId, bool8 loadMonSprite, u8 spriteId);
 void TrySetBehindSubstituteSpriteBit(enum BattlerId battler, enum Move move);

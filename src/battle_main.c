@@ -92,7 +92,7 @@ static void SpriteCB_BounceEffect(struct Sprite *sprite);
 static void SpriteCB_PlayerThrowUpdate(struct Sprite *sprite);
 static void BattleStartClearSetData(void);
 static void DoBattleIntro(void); //EE addition
-static void TurnValuesCleanUp(bool8 var0);
+static void TurnValuesCleanUp(bool32 endTurn);
 static void SpecialStatusesClear(void);
 static void BattleIntroPrepareBackgroundSlide(void);
 static void BattleIntroDrawTrainersOrMonsSprites(void);
@@ -6121,13 +6121,13 @@ static void TryChangingTurnOrderEffects(struct BattleCalcValues *calcValues, u32
 }
 
 #define END_TURN_RESET //resets values for end turn
-static void TurnValuesCleanUp(bool8 var0) //resets protect structs specific disble structs and folloemetimer at turn end
+static void TurnValuesCleanUp(bool32 endTurn) //resets protect structs specific disble structs and folloemetimer at turn end
 {
-    //u8 *dataPtr;
+    //u8 *dataPtr; 
 
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
-        if (var0)
+        if (endTurn)
         {
             //gProtectStructs[i].protected = FALSE;
             //gProtectStructs[i].endured = FALSE;
@@ -6172,6 +6172,10 @@ static void TurnValuesCleanUp(bool8 var0) //resets protect structs specific disb
                     gBattleMons[i].volatiles.rechargeTimer = 0;
             }*/
            //removed recharge logic just leaving to be handled in atk canceler
+           
+           if (gBattleStruct->battlerState[i].GuardModeOn)
+                gBattleStruct->battlerState[i].GuardModeOn = FALSE;
+            gBattleStruct->battlerState[i].guardDmgTaken = 0;
                 
         }
         if (gBattleMons[i].volatiles.substituteHP == 0)

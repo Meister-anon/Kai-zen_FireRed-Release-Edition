@@ -736,6 +736,8 @@ enum SpeciesGfxChange
     SPECIES_GFX_CHANGE_FORM_CHANGE,
     SPECIES_GFX_CHANGE_FORM_CHANGE_INSTANT,
     SPECIES_GFX_CHANGE_ILLUSION_OFF,
+    SPECIES_GFX_CHANGE_GHOST_UNVEIL, //EE ver. of FR ghost amim
+    SPECIES_GFX_CHANGE_GUARD_MODE, //unsure if will use keep eye on how dynamax tint set and removed
 };
 
 // Flags given to various functions to indicate which palettes to consider.

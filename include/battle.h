@@ -718,8 +718,9 @@ struct BattlerState
     u32 canPickupItem:1; //with my reworked effect prob don't need this prob don't even need for honey gather ...but why is it a battler effet...rather than party
     u32 ateBoost:1;
     u32 wasAboveHalfHp:1; // For Berserk, Emergency Exit, Wimp Out and Anger Shell.
-    u32 freespace:11; //realize since I want for full turn best put turn dmg in protectstructs
-    u32 selectionScriptFinished:1;
+    u32 freespace:1; //realize since I want for full turn best put turn dmg in protectstructs
+    u32 guardDmgTaken:10; //considered take half dmg but would only save 1 bit, reset at turn end
+    u32 selectionScriptFinished:1;//^note freespace from above was from reworking commander
     u32 lastMoveTarget:3; // The last target on which each mon used a move, for the sake of Instruct
     // End of Word
     u16 hpOnSwitchout;
@@ -731,10 +732,46 @@ struct BattlerState
     u16 numMisses:3; //added just for multihit result bring actually can use bool, wrong was missing logic, but could lower 1 bit as don't need accout for pop bomb
     u16 successfulHit:1; //needed for stomping tantrum with multihit miss change instad of count miss use to count success if none set stompingtantrum
     u16 commanderType:3;
-    u16 padding:3;//prob remove successfail stuff
+    u16 GuardModeOn:1;//turn off when dmgtaken is greater than mon defense stat
+    u16 padding:2;//prob remove protect successfail stuff, get 2 back from that
 };
+//for guardMode, if take 2 hits of diff move category, still keep initial value
+//in total for current relevant defense stat work on more, just know doin average of
+//defense stats doesn't really make sense -vsonic important
+
 //shouldn't caught mon also be in here? -believe is custom I added
 //if need to potentailly add storedHp to this for binding band rework
+
+//vsonic IMPORTANT notes for guard mode
+//but would need handle dynamically
+        //check on move end and turn end
+        //plan keep guarding long as dmg taken doesn't break threshold
+        //beleive was half of relevant defense stat
+        //is ungaurded dmg not hp dmg taken
+        //would need keep track of dmg taken
+        //since there are things like dancer that can 
+        //cause more than 2 attacks per turn
+        //so need move end calc after each attack
+        //weighing total dmg or can just store dmg taken to guard
+        //won't need divide that way
+        //no still need divide that's what keeps it from easily
+        //blocking all attacks in turn
+        //ok first idea full dmg against half defense
+        //new idea guarded portion i.e half dmg againast half defense
+        //easier on storage space hmm idk that may be too strong?
+        //yeah too much, will take all my space struct space but worth
+        //for balance
+        //other idea should the defense calculated be battle defense
+        //or mon defense, the latter is more measured
+        //but allowing stat changes in calc will allow counterplay
+        //and also for abuse in more mon being able to tank harder
+        //w setup moves
+        //most likely to just take mon stats as simpler to deal with
+        //and inforces idea of intrinsic benefit of species itself
+        //well either option does that but chose still stands
+        //plan for mega mon to be able to hit through opposing guard
+        //even if guarding themselves
+
 struct PartyState
 {
     //Ah right I didn't make this once per battle
@@ -1848,6 +1885,14 @@ static inline bool32 DoesProtectFail(enum BattlerId battler)
 {
     return (gBattleStruct->battlerState[battler].protectSuccessiveFail
     || gBattleStruct->battlerState[battler].protectTurnOrderFail);
+}
+
+//toyed w idea of megas not being able to guard
+//but think that is worse overall and would require
+//over boosting them to achieve balance.
+static inline bool32 IsBattlerGuarded(enum BattlerId battler)
+{
+    return gBattleStruct->battlerState[battler].GuardModeOn;
 }
 
 static inline enum Ability AbilityPreventsRecoilDmg(enum Ability ability)

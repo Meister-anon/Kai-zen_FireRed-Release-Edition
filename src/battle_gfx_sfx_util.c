@@ -408,48 +408,58 @@ bool8 IsBattleSEPlaying(enum BattlerId battlerId)
     }
 }
 
+//hmm maybe this was issue...
+//idk which fixed it but is mostly working now
+//just loading the wrong sprite for some reason
+//basically loading front sprite when it should be
+//the back sprite for my side
+//saving progress for now
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
-    u32 monsPersonality, currentPersonality, paletteOffset;
+    u32 personalityValue, paletteOffset;
     u16 species;
-    u8 position;
+    enum BattlerPosition position;
     const u16 *paletteData;
     bool32 isShiny;
     struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
     if (illusionMon != NULL)
         mon = illusionMon;
 
-    monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
+    if (GetMonData(mon, MON_DATA_IS_EGG) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE) // Don't load GFX of egg Pokémon.
+        return;
+
     if (gBattleSpritesDataPtr->battlerData[battler].transformSpecies == SPECIES_NONE)
     {
         species = GetMonData(mon, MON_DATA_SPECIES);
-        currentPersonality = monsPersonality;
-    }
+        personalityValue = GetMonData(mon, MON_DATA_PERSONALITY);
+        isShiny = IsMonShiny(mon);
+    }//ok made this new value and replaced ability check as 
+    //transform changes ability  works
+    else if (gBattleMons[battler].volatiles.inversionTransformed)
+    {
+        species = gBattleSpritesDataPtr->battlerData[battler].transformSpecies;
+        isShiny = IsMonShiny(mon);
+        personalityValue = GetMonData(mon, MON_DATA_PERSONALITY);;
+    }//need test
     else
     {
         //need party of targetmon
         species = gBattleSpritesDataPtr->battlerData[battler].transformSpecies;
-        currentPersonality = GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_PERSONALITY);
+        personalityValue = GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_PERSONALITY);
         isShiny = IsMonShiny(GetBattlerMon(gBattlerTarget));
     }
     position = GetBattlerPosition(battler);
     HandleLoadSpecialPokePic_DontHandleDeoxys(!IsOnPlayerSide(battler),
                                               gMonSpritesGfxPtr->spritesGfx[position],
-                                              species, currentPersonality);
+                                              species, personalityValue);
     paletteOffset = OBJ_PLTT_ID(battler);
     
-    //ok made this new value and replaced ability check as 
-    //transform changes ability  works
-    if (gBattleMons[battler].volatiles.inversionTransformed)
-    {
-        isShiny = IsMonShiny(mon);
-        currentPersonality = monsPersonality;
-    }
+    
     
     if (gBattleSpritesDataPtr->battlerData[battler].transformSpecies == SPECIES_NONE)
         paletteData = GetMonSpritePal(mon);
     else
-        paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, currentPersonality);
+        paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
     
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
@@ -460,6 +470,13 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     {
         BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
         CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, 32);
+    }
+
+    //to test
+    if (IsBattlerGuarded(battler))
+    {
+        BlendPalette(paletteOffset, 16, 4, RGB(0, 31, 12));
+        CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
     }
 }
 
@@ -700,111 +717,116 @@ void CopyBattleSpriteInvisibility(enum BattlerId battler)
     gBattleSpritesDataPtr->battlerData[battler].invisible = gSprites[gBattlerSpriteIds[battler]].invisible;
 }
 
-void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, u8 notTransform)
+//believe this is what is breaking my form change stuff
+//had custom stuff not on this branch
+//for now just update to EE
+//will add back custom changes as needed
+//from Master - vsonic important
+void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, u8 FormGfxId)
 {
     u16 targetSpecies;
     u32 personalityValue, paletteOffset;
-    u8 position;
+    enum BattlerPosition position;
     const u16 *paletteData;
     bool32 isShiny;
+    const void *src;
     struct Pokemon PartyMon;
+    struct Pokemon *monAtk = GetBattlerMon(battlerAtk);
+    struct Pokemon *monDef = GetBattlerMon(battlerDef);
+    void *dst;
 
-    //TODO: notTransform is bool8 in pokeem. Document it with a more reasonable name here. 
-    if (notTransform == 255)
+    position = IsContest() ? B_POSITION_PLAYER_LEFT : GetBattlerPosition(battlerAtk);
+
+    if (FormGfxId == SPECIES_GFX_CHANGE_TRANSFORM)
     {
-        const void *src;
-        void *dst;
-        
-        position = GetBattlerPosition(battlerAtk);
-        targetSpecies = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_SPECIES);
-        personalityValue = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_PERSONALITY);
-        HandleLoadSpecialPokePic_DontHandleDeoxys(TRUE,
-                                                  gMonSpritesGfxPtr->spritesGfx[position],
-                                                  targetSpecies,
-                                                  personalityValue);
-        src = gMonSpritesGfxPtr->spritesGfx[position];
-        dst = (void *)(VRAM + 0x10000 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
-        DmaCopy32(3, src, dst, 0x800);
-        paletteOffset = OBJ_PLTT_ID(battlerAtk);
-        isShiny = IsMonShiny(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
-        paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
-        LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
-        gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
-        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleMonForms[battlerAtk]);
-        SetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_NICKNAME, gSpeciesInfo[targetSpecies].speciesName);
-        UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], &gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
-        TryAddPokeballIconToHealthbox(gHealthboxSpriteIds[battlerAtk], 1); 
+        // Get base form if its currently Gigantamax
+        if (IsGigantamaxed(battlerDef))
+            targetSpecies = GetBattlerPartyState(battlerDef)->changedSpecies;
+        else if (gBattleStruct->illusion[battlerDef].state == ILLUSION_ON)
+            targetSpecies = GetIllusionMonSpecies(battlerDef);
+        else
+            targetSpecies = GetMonData(monDef, MON_DATA_SPECIES);
     }
-    /*else if (notTransform) // Castform form change
+    else
     {
-        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleSpritesDataPtr->animationData->animArg);
-        paletteOffset = OBJ_PLTT_ID(battlerAtk);
-        LoadPalette(gBattleStruct->castformPalette[gBattleSpritesDataPtr->animationData->animArg], paletteOffset, 32);
-        gBattleMonForms[battlerAtk] = gBattleSpritesDataPtr->animationData->animArg;
-        if (gBattleSpritesDataPtr->battlerData[battlerAtk].transformSpecies != SPECIES_NONE)
-        {
-            BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
-            CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, 32);
-        }
-        gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
-    }*/
-    else //only this is transform, only change here
+        targetSpecies = GetMonData(monAtk, MON_DATA_SPECIES);
+        //personalityValue = GetMonData(monDef, MON_DATA_PERSONALITY);
+    }
+    gBattleSpritesDataPtr->battlerData[battlerAtk].transformSpecies = targetSpecies;
+
+    if (FormGfxId == SPECIES_GFX_CHANGE_TRANSFORM)
     {
-        const void *src;
-        void *dst;
-
-        position = GetBattlerPosition(battlerAtk);
-        /*if (GetBattlerSide(battlerDef) == B_SIDE_OPPONENT)
-            targetSpecies = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_SPECIES);
-        else
-            targetSpecies = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_SPECIES);
-        */
-       //value now set in the transform logic from battlecontroller/pokemon
-        targetSpecies = gBattleSpritesDataPtr->battlerData[battlerAtk].transformSpecies;
-        if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
-        {
-            personalityValue = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_PERSONALITY);
-            isShiny = IsMonShiny(&gEnemyParty[gBattlerPartyIndexes[battlerDef]]);
-            PartyMon = gPlayerParty[gBattlerPartyIndexes[battlerAtk]];
-            HandleLoadSpecialPokePic_DontHandleDeoxys(FALSE,
-                                                      gMonSpritesGfxPtr->spritesGfx[position],
-                                                      targetSpecies,
-                                                      personalityValue);
-        }
-        else
-        {
-            personalityValue = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_PERSONALITY);
-            isShiny = IsMonShiny(&gPlayerParty[gBattlerPartyIndexes[battlerDef]]);
-            PartyMon = gEnemyParty[gBattlerPartyIndexes[battlerAtk]];
-            HandleLoadSpecialPokePic_DontHandleDeoxys(TRUE,
-                                                      gMonSpritesGfxPtr->spritesGfx[position],
-                                                      targetSpecies,
-                                                      personalityValue);
-        }
-        src = gMonSpritesGfxPtr->spritesGfx[position];
-        dst = (void *)(VRAM + 0x10000 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
-        DmaCopy32(3, src, dst, 0x800);
-        paletteOffset = OBJ_PLTT_ID(battlerAtk);
-
-        //as not transforming into target, should use own shiny value
+        personalityValue = GetMonData(monDef, MON_DATA_PERSONALITY);
+        isShiny = IsMonShiny(monDef); //may change think want keep my own shininess, default mondef
+    }
+    else
+    {
+        personalityValue = GetMonData(monAtk, MON_DATA_PERSONALITY);
+        isShiny = IsMonShiny(monAtk);
+    }
+    /* think above can handle, leaving off for now
+    //as not transforming into target, should use own shiny value
         if (gBattleMons[battlerAtk].volatiles.inversionTransformed)
         {
             isShiny = IsMonShiny(&PartyMon);
             personalityValue = GetMonData(&PartyMon, MON_DATA_PERSONALITY);
         }
+    */
+
+        HandleLoadSpecialPokePic_DontHandleDeoxys(TRUE,
+                                                  gMonSpritesGfxPtr->spritesGfx[position],
+                                                  targetSpecies,
+                                                  personalityValue);
+
+        //dividor for contest ends here
+        //general values below
+
+        
+
+        src = gMonSpritesGfxPtr->spritesGfx[position];
+        dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
+        DmaCopy32(3, src, dst, MON_PIC_SIZE);
+        paletteOffset = OBJ_PLTT_ID(battlerAtk);
         paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
-        LoadPalette(paletteData, paletteOffset, 32);
+        LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
+        
+        //EE puts ghost setup here can't port because diff in party struct
+        //as well as transformation and form change tints here
+        //oh its same as FR logic for ghost stuff think I can put
+        if (FormGfxId == SPECIES_GFX_CHANGE_GHOST_UNVEIL)
+        {
+            SetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_NICKNAME, gSpeciesInfo[targetSpecies].speciesName);
+            UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], &gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
+            TryAddPokeballIconToHealthbox(gHealthboxSpriteIds[battlerAtk], TRUE); 
+        }
 
-        //since inversion doesn't use target 
-        //worried of potential issue w using BattlerDef/battlerId in gbattlemonforms
+        /* - could use for guard mode perhaps?
+        // dynamax tint
+        if (GetActiveGimmick(battlerAtk) == GIMMICK_DYNAMAX)
+        {
+            // Calyrex and its forms have a blue dynamax aura instead of red.
+            if (GetBaseSpecies(targetSpecies) == SPECIES_CALYREX)
+                BlendPalette(paletteOffset, 16, 4, RGB(12, 0, 31));
+            else
+                BlendPalette(paletteOffset, 16, 4, RGB(31, 0, 12));
+            CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
+        }
+        */
 
-        BlendPalette(paletteOffset, 16, 6, RGB_WHITE); //pink color transorm blend
-        CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, 32);
-        //gBattleSpritesDataPtr->battlerData[battlerAtk].transformSpecies = targetSpecies;
-        gBattleMonForms[battlerAtk] = gBattleMonForms[battlerDef]; //don't know what this is, but is transferring target form to attacker?
+        //to test - may not be place for this
+        //as not handling as form change? idk
+        //just want to copy how tint set/clears for dynamax
+        if (IsBattlerGuarded(battlerAtk))
+        {
+            BlendPalette(paletteOffset, 16, 4, RGB(0, 31, 12));
+            CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
+        }
+        
         gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleMonForms[battlerAtk]);
-    }
+        //still unsure what gBattleMonForms is, it doesn't exist in EE, intsead its just a 0 here
+    
+    
 }
 
 void BattleLoadSubstituteOrMonSpriteGfx(enum BattlerId battler, bool8 loadMonSprite)

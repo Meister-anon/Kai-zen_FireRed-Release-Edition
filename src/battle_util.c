@@ -10872,6 +10872,11 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         return FALSE;
     }
 
+    //this should be fail condition
+    //GetBattleFormChangeTargetSpecies
+    //assigns currentspecies to targetspecies at start
+    //if formchange logic doesn't complete
+    //it should not reassign target species and return false here
     if (targetSpecies != currentSpecies)
     {
         // Saves the original species on the first form change.
