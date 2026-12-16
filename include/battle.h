@@ -1875,7 +1875,7 @@ static inline enum Ability AbilityPreventsRecoilDmg(enum Ability ability)
 //don't want any plain move or prio move to proc ability
 //but would like synergy with rain
 //moved these here to fix include isssue
-static inline u32 CanActivateGulpMissle(u32 move)
+static inline bool32 CanActivateGulpMissle(u32 move)
 {
     return (gBattleMovePower >= 80 && GetMoveType(move) == TYPE_WATER);
 }

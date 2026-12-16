@@ -5610,12 +5610,11 @@ BattleScript_Battle_ZeroToHeroActivate::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUpScripting
     handleformchange BS_SCRIPTING, 0
-	@playanimation BS_ATTACKER, B_ANIM_FORM_CHANGE_INSTANT
-	@waitanimation
-    handleformchange BS_SCRIPTING, 1
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE_INSTANT
+	waitanimation
 	printstring STRINGID_ZEROTOHEROTRANSFORMATION
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_BattlerFormChangeFromAfterAnimation
+	waitmessage B_WAIT_TIME_IMPORTANT_STRINGS
+    return
 
 BattleScript_BattlerFormChangeEnd3NoPopup::
 	call BattleScript_BattlerFormChangeNoPopup

@@ -1350,7 +1350,7 @@ enum SportsUsedStringID
     F(STRINGID_TEAMSURROUNDEDBYROCKS,                                         ("{B_DEF_TEAM1} Pokémon became surrounded by rocks!"))\
     F(STRINGID_PKMNHURTBYROCKSTHROWN,                                         ("{B_ATK_NAME_WITH_PREFIX} is hurt by rocks thrown out by G-Max Volcalith!"))\
     F(STRINGID_MOVEBLOCKEDBYDYNAMAX,                                         ("The move was blocked by the power of Dynamax!"))\
-    F(STRINGID_ZEROTOHEROTRANSFORMATION,                                         ("{B_SCR_NAME_WITH_PREFIX} underwent\na heroic transformation!\p"))\
+    F(STRINGID_ZEROTOHEROTRANSFORMATION,                                         ("{B_SCR_NAME_WITH_PREFIX} underwent\na heroic transformation!"))\
     F(STRINGID_THETWOMOVESBECOMEONE,                                         ("The two moves have become one! It's a combined move!{PAUSE 16}"))\
     F(STRINGID_ARAINBOWAPPEAREDONSIDE,                                         ("A rainbow appeared in the sky on {B_ATK_TEAM2} team's side!"))\
     F(STRINGID_THERAINBOWDISAPPEARED,                                         ("The rainbow on {B_ATK_TEAM2} team's side disappeared!"))\

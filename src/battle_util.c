@@ -5686,7 +5686,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 //attempt to store hp and pass back to passivehp after heal
                 s32 storedHp = gBattleMons[battler].hp;
                 
-
+                //is this right place? wanted affect to be use move dive under get a snack and heal
+                //oh yeah this is on attacker side
+                //so would pop up and heal before I do move
+                //vsonic important need test but unsure may need
+                //add not semi invulnerable check to main condition
+                //to prevent activating twice for two turn effects
+                //or just a plain thing for not activate on 2nd turn
+                //of two turn effect? or maybe only activate on 2nd turn
+                //if that's simpler so not ignore things like power herb
                 if (CanBattlerHeal(battler))
                 {
                     s32 healAmount = 7; //potentially 6
@@ -10767,7 +10775,7 @@ u32 GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormChanges me
         .ability = ability,
         .status = gBattleMons[battler].status1,
         .gmaxFactor = GetMonData(GetBattlerMon(battler), MON_DATA_GIGANTAMAX_FACTOR),
-        .hp = ability == ABILITY_GULP_MISSILE ? gBattleStruct->passiveHpUpdate[battler] : gBattleMons[battler].hp,
+        .hp = gBattleMons[battler].hp,
         .maxHP = gBattleMons[battler].maxHP,
         .teraType = GetBattlerTeraType(battler),
         .level = gBattleMons[battler].level,
@@ -10776,8 +10784,13 @@ u32 GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormChanges me
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
         ctx.moves[i] = gBattleMons[battler].moves[i];
 
-    if (ability == ABILITY_GULP_MISSILE)
+    if (ability == ABILITY_GULP_MISSILE && ctx.method == FORM_CHANGE_BATTLE_HP_PERCENT_DURING_MOVE)
+    {
+        //pass stored hp value
+        ctx.hp = gBattleStruct->passiveHpUpdate[battler];
         gBattleStruct->passiveHpUpdate[battler] = 0;
+    }
+        
 
     return GetFormChangeTargetSpecies_Internal(ctx);
 }
