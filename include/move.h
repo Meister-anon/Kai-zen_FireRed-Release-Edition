@@ -194,10 +194,8 @@ struct MoveInfo
     union {
         struct {
             u16 stringId;
-            union {
-                u16 status;
-                u16 weather;
-            };
+            enum SemiInvulnerableState state:8;
+            enum BattleWeather weather:8;
         } twoTurnAttack;
         struct {
             u16 species;
@@ -657,14 +655,25 @@ static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
     return gMovesInfo[SanitizeMoveId(moveId)].argument.twoTurnAttack.stringId;
 }
 
-static inline u32 GetMoveTwoTurnAttackStatus(enum Move moveId)
+static inline u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)
 {
-    return UNCOMPRESS_BITS(gMovesInfo[SanitizeMoveId(moveId)].argument.twoTurnAttack.status);
+    moveId = SanitizeMoveId(moveId);
+    enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
+    assertf(effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_FLY || effect == EFFECT_SKY_DROP, "not a two-turn move with status: %S", gMovesInfo[moveId].name);
+    return gMovesInfo[moveId].argument.twoTurnAttack.state;
+}
+
+static inline u32 GetTwoTurnMoveWeather(enum Move moveId)
+{
+    moveId = SanitizeMoveId(moveId);
+    enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
+    assertf(effect == EFFECT_TWO_TURNS_ATTACK || effect == EFFECT_SOLAR_BEAM, "not a two-turn move with weather: %S", gMovesInfo[moveId].name);
+    return gMovesInfo[moveId].argument.twoTurnAttack.weather;
 }
 
 static inline u32 GetMoveTwoTurnAttackWeather(enum Move moveId)
 {
-    return gMovesInfo[SanitizeMoveId(moveId)].argument.twoTurnAttack.status;
+    return gMovesInfo[SanitizeMoveId(moveId)].argument.twoTurnAttack.state;
 }
 
 static inline u32 GetMoveSpeciesPowerOverride_Species(enum Move moveId)
@@ -839,7 +848,7 @@ static inline u16 GetTypeBasedBoostTypeCheck(enum Move moveId)
 static inline bool32 MoveDoesTypelessDmg(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
-    return gMovesInfo[moveId].typelessDmg == TRUE;
+    return gMovesInfo[moveId].typelessDmg;
 }
 
 static inline bool32 IsTwoTurnsMove(enum Move moveId)

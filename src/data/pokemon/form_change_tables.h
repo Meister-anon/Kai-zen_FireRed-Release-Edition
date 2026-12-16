@@ -1744,9 +1744,14 @@ static const struct FormChange sScovillainFormChangeTable[] = {
     {FORM_CHANGE_TERMINATOR},
 };
 
+//adding new transformation option
+//believe need new category
+//almost forgot target species goes first
+//param values come after that
 static const struct FormChange sPalafinZeroFormChangeTable[] =
 {
     {FORM_CHANGE_BATTLE_SWITCH_OUT, SPECIES_PALAFIN_HERO},
+    {FORM_CHANGE_BATTLE_BEFORE_MOVE_IN_STATE, SPECIES_PALAFIN_HERO, STATE_UNDERWATER, ABILITY_ZERO_TO_HERO},
     {FORM_CHANGE_END_BATTLE,        SPECIES_PALAFIN_ZERO},
     {FORM_CHANGE_TERMINATOR},
 };

@@ -2283,7 +2283,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ZERO_TO_HERO] =
     {
         .name = _("Zero to Hero"),
-        .description = COMPOUND_ABILITY_STRING("Changes form on switch out."),
+        .description = COMPOUND_ABILITY_STRING("Changes form on switch out\nor while hidden underwater."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,

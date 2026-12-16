@@ -9,6 +9,7 @@
 #include "battle_anim.h"
 #include "item.h"
 #include "item_use.h"
+#include "battle_scripts.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
 #include "battle_tower.h"
@@ -13568,6 +13569,12 @@ u32 GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
         case FORM_CHANGE_BATTLE_AFTER_MOVE:
             if (formChanges[i].param1 == gCurrentMove
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
+            //requires specific atk canceler case for each ability to work
+        case FORM_CHANGE_BATTLE_BEFORE_MOVE_IN_STATE:
+                if (gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable == formChanges[i].param1
+                && formChanges[i].param2 == ctx.ability)
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY:

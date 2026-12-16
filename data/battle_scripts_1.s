@@ -5604,6 +5604,19 @@ BattleScript_BattlerFormChangeDisguise::
 	waitmessage B_WAIT_TIME_SHORT
 	goto BattleScript_BattlerFormChangeFromAfterAnimation
 
+@not working fully has to open party menu to 
+@clear and show correct sprite
+BattleScript_Battle_ZeroToHeroActivate::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUpScripting
+    handleformchange BS_SCRIPTING, 0
+	@playanimation BS_ATTACKER, B_ANIM_FORM_CHANGE_INSTANT
+	@waitanimation
+    handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_ZEROTOHEROTRANSFORMATION
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_BattlerFormChangeFromAfterAnimation
+
 BattleScript_BattlerFormChangeEnd3NoPopup::
 	call BattleScript_BattlerFormChangeNoPopup
 	end2

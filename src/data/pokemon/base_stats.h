@@ -35277,6 +35277,18 @@ const struct SpeciesInfo gSpeciesInfo[] =
         //.formSpeciesIdTable = sPalafinFormSpeciesIdTable,
         //.formChangeTable = sPalafinZeroFormChangeTable,
     },
+    //No real way to make this good but not broken
+    //what I came up with instead is to tweak its form change mechanic
+    //idea is its a super hero but can't be seen transforming 
+    //hence needing to switch out and switch back in,
+    //which makes it difficult to use.
+    //if INSTEAD it just needed to be untargettable/unseen.
+    //what I could do is allow it to transform via semi invulnerabiity moves as well!
+    //which is even better as its speed doesn't change
+    //with my move changes that also leaves me w multiple options
+    //flip turn still works
+    //but I can also use dive which couldn't just be protect walled
+    //and the new move sea respite
 
     [SPECIES_PALAFIN_HERO] =
     {

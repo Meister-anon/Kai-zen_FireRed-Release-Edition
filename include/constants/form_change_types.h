@@ -167,9 +167,14 @@ enum FormChanges
     // param1: move to check
     FORM_CHANGE_BATTLE_AFTER_MOVE,
     // Form change that activates before using a specific move category.
-    // param1: move category to check
+    // param1: move category to check -  (phys, spec, status)
     // param2: ability to check, optional
     FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY,
+    // Form change that activates before using a move while in specific semi state
+    // for palafin use semi invul move transform while unseen and attack next turn
+    // param1: state to check
+    // param2: ability to check -not optional needed to filter effect
+    FORM_CHANGE_BATTLE_BEFORE_MOVE_IN_STATE,
     // Form change that activates when overworld weather changes.
     // param1: weather to check.
     FORM_CHANGE_OVERWORLD_WEATHER,

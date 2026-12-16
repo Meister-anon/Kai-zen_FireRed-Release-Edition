@@ -863,6 +863,9 @@ enum Volatile
 //not trigger on battle position player left
 #define LEECHSEEDED_BY(battler) (battler + 1)
 
+//no need as of yet but made anyway
+#define STATE_UNSEEN (STATE_UNDERGROUND || STATE_UNDERWATER || STATE_ON_AIR || STATE_PHANTOM_FORCE)
+
 enum SemiInvulnerableState
 {
     STATE_NONE,

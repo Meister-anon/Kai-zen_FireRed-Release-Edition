@@ -45,6 +45,8 @@ static enum CancelerResult CancelerClearFlags(struct BattleContext *ctx)
     return CANCELER_RESULT_SUCCESS;
 }
 
+//need include in canceler to work
+//not enough to just be here
 static bool32 TryFormChangeBeforeMove(void)
 {
     enum Ability ability = GetBattlerAbility(gBattlerAttacker);
@@ -57,6 +59,51 @@ static bool32 TryFormChangeBeforeMove(void)
         return TRUE;
     }
     return FALSE;
+}
+
+//moslty works but for some reason doesn't correctly update?
+//mon doesn't change until after open and close party menu?
+//icon is correct on menu
+static bool32 TryFormChangeBeforeMove_ViaState(void)
+{
+    enum Ability ability = GetBattlerAbility(gBattlerAttacker);
+
+    if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_BEFORE_MOVE_IN_STATE, ability))
+    {
+        gBattleScripting.battler = gBattlerAttacker;
+        BattleScriptCall(BattleScript_Battle_ZeroToHeroActivate);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+//technically still blockable but more niche
+//requires removing ability via neutralizing gas like
+//before finishes using semi invul move
+//oh nvm ability can't be surpressed
+//still balanced by needing semi invul move to activate 
+static enum CancelerResult CancelerFormChangeStateBeforeMove(struct BattleContext *ctx)
+{
+    switch (ctx->abilityAtk)
+    {
+        //UnderwaterZeroToHero
+        case ABILITY_ZERO_TO_HERO:
+        {
+           if (!GetBattlerPartyState(ctx->battlerAtk)->transformZeroToHero
+            && gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable == STATE_UNDERWATER
+            && TryFormChangeBeforeMove_ViaState())
+            {
+                GetBattlerPartyState(ctx->battlerAtk)->transformZeroToHero = TRUE;
+                BattleScriptCall(BattleScript_ZeroToHeroActivates);
+                return CANCELER_RESULT_BREAK;
+            }
+        }
+        break;
+        default:
+            return CANCELER_RESULT_SUCCESS; //if shouldn't trigger just continue
+    }
+
+    
 }
 
 static enum CancelerResult CancelerStanceChangeOne(struct BattleContext *ctx)
@@ -1100,6 +1147,9 @@ static bool32 CanTwoTurnMoveFireThisTurn(struct BattleContext *ctx)
     return TRUE;
 }
 
+//vsonic important needs to be updated
+//EE reworked several funcs since hiatus smh
+//especially sky drop
 static enum CancelerResult CancelerCharging(struct BattleContext *ctx)
 {
     if (!gBattleMoveEffects[GetMoveEffect(ctx->move)].twoTurnEffect
@@ -1122,7 +1172,7 @@ static enum CancelerResult CancelerCharging(struct BattleContext *ctx)
         gLockedMoves[ctx->battlerAtk] = ctx->move;
         gProtectStructs[ctx->battlerAtk].chargingTurn = TRUE;
         if (gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect)
-            gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetMoveTwoTurnAttackStatus(ctx->move);
+            gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(ctx->move);
         BattleScriptCall(BattleScript_TwoTurnMoveCharging);
         result = CANCELER_RESULT_PAUSE;
     }
@@ -1655,6 +1705,7 @@ static enum CancelerResult (*const sMoveSuccessOrderCancelers[])(struct BattleCo
     [CANCELER_CLEAR_FLAGS] = CancelerClearFlags,
     [CANCELER_STANCE_CHANGE_1] = CancelerStanceChangeOne,
     [CANCELER_SKY_DROP] = CancelerSkyDrop,
+    [CANCELER_FORM_CHANGE_IN_STATE] = CancelerFormChangeStateBeforeMove,
     [CANCELER_RECHARGE] = CancelerRecharge,
     [CANCELER_CHILLY_RECEPTION] = CancelerChillyReception,
     [CANCELER_ASLEEP_OR_FROZEN] = CancelerAsleepOrFrozen,
@@ -4968,7 +5019,7 @@ static enum MoveCanceler CancelerCharging(struct BattleContext *ctx)
         gLockedMoves[ctx->battlerAtk] = ctx->move;
         gProtectStructs[ctx->battlerAtk].chargingTurn = TRUE;
         if (gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect)
-            gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetMoveTwoTurnAttackStatus(ctx->move);
+            gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(ctx->move);
         BattleScriptCall(BattleScript_TwoTurnMoveCharging);
         step = CANCELER_RESULT_PAUSE;
     }
