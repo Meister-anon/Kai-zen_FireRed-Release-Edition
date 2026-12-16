@@ -13,12 +13,27 @@ enum Obedience
 
 enum CancelerResult
 {
-    CANCELER_RESULT_SUCCESS,
-    CANCELER_RESULT_BREAK, // Runs script. Increments state
-    CANCELER_RESULT_PAUSE, // Runs script. Does not increment state
+    CANCELER_RESULT_SUCCESS, //Continue without issue
+    CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT, // Runs script. Increments state
+    CANCELER_RESULT_RUN_SCRIPT, // Runs script. Does not increment state
     CANCELER_RESULT_FAILURE, // Move failed, jump to script that handles the failure
+    CANCELER_RESULT_END, // prevents going into canceler again - believe not setup?
 };
 
+//Taken from EE update
+//need entiretey later
+//but for now prob useful w color change
+enum PreAnimActivations
+{
+    PRE_ANIM_STRONG_WINDS,
+    PRE_ANIM_TERA_SHELL,
+    PRE_ANIM_RESIST_BERRY,
+    PRE_ANIM_COLOR_CHANGE,
+};
+
+//after refactor works but 
+//repalces w question mark in stead of form
+//idk if that is because of placement or other factor rn
 enum CancelerState
 {
     CANCELER_STANCE_CHANGE_1,

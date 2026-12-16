@@ -94,8 +94,7 @@ static enum CancelerResult CancelerFormChangeStateBeforeMove(struct BattleContex
             && TryFormChangeBeforeMove_ViaState())
             {
                 GetBattlerPartyState(ctx->battlerAtk)->transformZeroToHero = TRUE;
-                BattleScriptCall(BattleScript_ZeroToHeroActivates);
-                return CANCELER_RESULT_BREAK;
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }
         break;
@@ -109,7 +108,7 @@ static enum CancelerResult CancelerFormChangeStateBeforeMove(struct BattleContex
 static enum CancelerResult CancelerStanceChangeOne(struct BattleContext *ctx)
 {
     if (B_STANCE_CHANGE_FAIL < GEN_7 && ctx->chosenMove == ctx->move && TryFormChangeBeforeMove())
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     return CANCELER_RESULT_SUCCESS;
 }
 
@@ -140,7 +139,7 @@ static enum CancelerResult CancelerChillyReception(struct BattleContext *ctx)
     if (GetMoveEffect(ctx->move) == EFFECT_WEATHER_AND_SWITCH)
     {
         BattleScriptCall(BattleScript_ChillyReceptionMessage);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }
@@ -149,7 +148,7 @@ static enum CancelerResult CancelerChillyReception(struct BattleContext *ctx)
 //defrost change to frostbite
 static enum CancelerResult CancelerAsleepOrFrozen(struct BattleContext *ctx)
 {
-    enum CancelerResult result = CANCELER_RESULT_BREAK;
+    enum CancelerResult result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 
     if (gBattleMons[ctx->battlerAtk].status1 & STATUS1_SLEEP)
     {
@@ -160,7 +159,7 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleContext *ctx)
             gBattleMons[ctx->battlerAtk].volatiles.nightmare = FALSE;
             gEffectBattler = ctx->battlerAtk;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP_UPROAR;
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_MoveUsedWokeUp);
         }
         else
@@ -182,11 +181,11 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleContext *ctx)
                 if (moveEffect == EFFECT_SNORE)
                 {
                     BattleScriptCall(BattleScript_BeforeSnoreMessage);
-                    result = CANCELER_RESULT_BREAK;
+                    result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
                 else if (moveEffect == EFFECT_SLEEP_TALK)
                 {
-                    result = CANCELER_RESULT_BREAK;
+                    result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
                 else
                 {
@@ -199,7 +198,7 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleContext *ctx)
                 TryDeactivateSleepClause(GetBattlerSide(ctx->battlerAtk), gBattlerPartyIndexes[ctx->battlerAtk]);
                 gBattleMons[ctx->battlerAtk].volatiles.nightmare = FALSE;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP;
-                result = CANCELER_RESULT_BREAK;
+                result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 BattleScriptCall(BattleScript_MoveUsedWokeUp);
             }
         }
@@ -216,7 +215,7 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleContext *ctx)
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FREEZE;
             gBattleMons[ctx->battlerAtk].status1 = STATUS1_FROSTBITE;
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_DefrostBattler_KeepStatus);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED;
         }
@@ -271,7 +270,7 @@ static enum CancelerResult CancelerObedience(struct BattleContext *ctx)
             gCurrentMove = gCalledMove = gBattleMons[ctx->battlerAtk].moves[gCurrMovePos];
             BattleScriptCall(BattleScript_IgnoresAndUsesRandomMove);
             gBattlerTarget = GetBattleMoveTarget(gCalledMove, TARGET_NONE);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -427,7 +426,7 @@ static enum CancelerResult CancelerConfused(struct BattleContext *ctx)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = FALSE;
                 BattleScriptCall(BattleScript_MoveUsedIsConfused);
-                return CANCELER_RESULT_BREAK;
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
              // confusion dmg
             else if (RandomPercentage(RNG_CONFUSION, 50))
@@ -451,13 +450,13 @@ static enum CancelerResult CancelerConfused(struct BattleContext *ctx)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = FALSE;
                 BattleScriptCall(BattleScript_MoveUsedIsConfused);
-                return CANCELER_RESULT_BREAK;
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }
         else // snapped out of confusion
         {
             BattleScriptCall(BattleScript_MoveUsedIsConfusedNoMore);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -504,7 +503,7 @@ static enum CancelerResult CancelerInfatuation(struct BattleContext *ctx)
                     //well maybe not, if it reminds you each turn, even if not there, its a good reminder the status is still in effect.
                 {
                     BattleScriptCall(BattleScript_MoveUsedIsInLoveWith); //attack through infatuation
-                    return CANCELER_RESULT_BREAK;
+                    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
                 else
                 {
@@ -517,13 +516,13 @@ static enum CancelerResult CancelerInfatuation(struct BattleContext *ctx)
             else
             {
                 BattleScriptCall(BattleScript_MoveUsedIsInLoveWith); //attack through infatuation
-                    return CANCELER_RESULT_BREAK;
+                    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }
         else
         {
             BattleScriptCall(BattleScript_InLoveUsedMove);//attack through infat
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -549,7 +548,7 @@ static enum CancelerResult CancelerBide(struct BattleContext *ctx)
                 if (!IsBattlerAlive(ctx->battlerDef))
                     gBattlerTarget = GetBattleMoveTarget(MOVE_BIDE, TARGET_SELECTED);
                 gBattlescriptCurrInstr = BattleScript_BideAttack;
-                return CANCELER_RESULT_BREAK; // Jumps to a different script but no failure
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT; // Jumps to a different script but no failure
             }
             else
             {
@@ -575,7 +574,7 @@ static enum CancelerResult CancelerBide(struct BattleContext *ctx)
         else
             BattleScriptCall(BattleScript_ZMoveActivateDamaging);
 
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }*/
@@ -657,7 +656,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleContext *ctx)
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
         BattleScriptCall(battleScript);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
 
     gBattleStruct->submoveAnnouncement = SUBMOVE_FAILURE;
@@ -666,14 +665,14 @@ static enum CancelerResult CancelerCallSubmove(struct BattleContext *ctx)
 
 static enum CancelerResult CancelerThaw(struct BattleContext *ctx)
 {
-    enum CancelerResult result = CANCELER_RESULT_BREAK;
+    enum CancelerResult result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 
     if (gBattleMons[ctx->battlerAtk].status1 & STATUS1_FREEZE)
     {
         if (!(IsMoveEffectRemoveSpeciesType(ctx->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) && !IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FIRE)))
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FREEZE;
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_BattlerDefrosted);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED_BY_MOVE;
         }
@@ -688,7 +687,7 @@ static enum CancelerResult CancelerThaw(struct BattleContext *ctx)
         if (!(IsMoveEffectRemoveSpeciesType(ctx->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) && !IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FIRE)))
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FROSTBITE;
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_BattlerFrostbiteHealed);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_FROSTBITE_HEALED_BY_MOVE;
         }
@@ -704,7 +703,7 @@ static enum CancelerResult CancelerThaw(struct BattleContext *ctx)
 static enum CancelerResult CancelerStanceChangeTwo(struct BattleContext *ctx)
 {
     if (B_STANCE_CHANGE_FAIL >= GEN_7 && gChosenMove == ctx->move && TryFormChangeBeforeMove())
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     return CANCELER_RESULT_SUCCESS;
 }
 
@@ -713,7 +712,7 @@ static enum CancelerResult CancelerAttackstring(struct BattleContext *ctx)
     BattleScriptCall(BattleScript_Attackstring);
     if (!gSpecialStatuses[gBattlerAttacker].dancerUsedMove)
         gLastPrintedMoves[gBattlerAttacker] = gChosenMove;
-    return CANCELER_RESULT_BREAK;
+    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 }
 
 static enum CancelerResult CancelerPPDeduction(struct BattleContext *ctx)
@@ -793,7 +792,7 @@ static enum CancelerResult CancelerPPDeduction(struct BattleContext *ctx)
             DetermineTarget(moveTarget, FALSE);
             ClearDamageCalcResults();
             gBattlescriptCurrInstr = GetMoveBattleScript(ctx->move);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
 
@@ -1108,7 +1107,7 @@ static enum CancelerResult CancelerProtean(struct BattleContext *ctx)
         PrepareStringBattle(STRINGID_EMPTYSTRING3, ctx->battlerAtk);
         gBattleCommunication[MSG_DISPLAY] = 1;
         BattleScriptCall(BattleScript_ProteanActivates);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }
@@ -1132,7 +1131,7 @@ static enum CancelerResult CancelerExplosion(struct BattleContext *ctx)
      && (GetMoveEffect(ctx->move) != EFFECT_FINAL_GAMBIT || !IsBattlerUnaffectedByMove(ctx->battlerDef)))
     {
         BattleScriptCall(BattleScript_Explosion);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
 
     return CANCELER_RESULT_SUCCESS;
@@ -1140,9 +1139,11 @@ static enum CancelerResult CancelerExplosion(struct BattleContext *ctx)
 
 static bool32 CanTwoTurnMoveFireThisTurn(struct BattleContext *ctx)
 {
-    if (gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect
+    if ((gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect
+     && !(GetMoveEffect(ctx->move) == EFFECT_FLY && (gSideStatuses[GetBattlerSide(ctx->battlerAtk)] & SIDE_STATUS_TAILWIND || CanGaleWingsActivate(ctx->battlerAtk, ctx->abilityAtk))))
      || GetMoveEffect(ctx->move) == EFFECT_GEOMANCY
-     || !IsBattlerWeatherAffected(ctx->battlerAtk, GetMoveTwoTurnAttackWeather(ctx->move)))
+     || !IsBattlerWeatherAffected(ctx->battlerAtk, GetMoveTwoTurnAttackWeather(ctx->move))
+     || !CanActivateTimeControl(ctx->battlerAtk))
         return FALSE;
     return TRUE;
 }
@@ -1174,7 +1175,7 @@ static enum CancelerResult CancelerCharging(struct BattleContext *ctx)
         if (gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect)
             gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(ctx->move);
         BattleScriptCall(BattleScript_TwoTurnMoveCharging);
-        result = CANCELER_RESULT_PAUSE;
+        result = CANCELER_RESULT_RUN_SCRIPT;
     }
     else // Try move this turn. Otherwise use next turn
     {
@@ -1192,13 +1193,13 @@ static enum CancelerResult CancelerCharging(struct BattleContext *ctx)
             gProtectStructs[ctx->battlerAtk].chargingTurn = FALSE;
             gLastUsedItem = gBattleMons[ctx->battlerAtk].item;
             BattleScriptCall(BattleScript_PowerHerbActivation);
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
         else // Use move next turn
         {
             gBattleMons[ctx->battlerAtk].volatiles.multipleTurns = TRUE;
             gBattlescriptCurrInstr = BattleScript_MoveEnd;
-            result = CANCELER_RESULT_BREAK;
+            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
 
     }
@@ -1213,13 +1214,13 @@ static enum CancelerResult CancelerMoveSpecificMessage(struct BattleContext *ctx
     case EFFECT_MAGNITUDE:
         CalculateMagnitudeDamage();
         BattleScriptCall(BattleScript_MagnitudeMessage);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     case EFFECT_FICKLE_BEAM:
         gBattleStruct->fickleBeamBoosted = RandomPercentage(RNG_FICKLE_BEAM, 30);
         if (gBattleStruct->fickleBeamBoosted)
         {
             BattleScriptCall(BattleScript_FickleBeamMessage);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
         break;
     default:
@@ -1288,7 +1289,7 @@ static enum CancelerResult CancelerNoTarget(struct BattleContext *ctx)
     {
         gSpecialStatuses[gBattlerTarget].abilityRedirected = FALSE;
         BattleScriptCall(BattleScript_TookAttack);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }*/
@@ -1525,7 +1526,7 @@ static enum CancelerResult CancelerTargetFailure(struct BattleContext *ctx)
             gBattleScripting.battler = ctx->battlerDef;
             gBattleStruct->pledgeMove = FALSE;
             CancelMultiTurnMoves(ctx->battlerAtk, SKY_DROP_ATTACKCANCELER_CHECK);
-            return CANCELER_RESULT_PAUSE;
+            return CANCELER_RESULT_RUN_SCRIPT;
         }
     }
 
@@ -1562,7 +1563,7 @@ static enum CancelerResult CancelerNotFullyProtected(struct BattleContext *ctx)
         {
             BattleScriptCall(BattleScript_CouldntFullyProtect);
             gBattleScripting.battler = battlerDef;
-            return CANCELER_RESULT_PAUSE;
+            return CANCELER_RESULT_RUN_SCRIPT;
         }
     }
 
@@ -1764,7 +1765,7 @@ enum CancelerResult DoAttackCanceler(void)
     {
         result = sMoveSuccessOrderCancelers[gBattleStruct->eventState.atkCanceler](&ctx);
         gProtectStructs[ctx.battlerAtk].cancelerResult = result;
-        if (result != CANCELER_RESULT_PAUSE)
+        if (result != CANCELER_RESULT_RUN_SCRIPT)
             gBattleStruct->eventState.atkCanceler++;
     }
 
@@ -4022,7 +4023,7 @@ static enum MoveCanceler CancelerClearFlags(struct BattleContext *ctx)
 static enum MoveCanceler CancelerStanceChangeOne(struct BattleContext *ctx)
 {
     if (B_STANCE_CHANGE_FAIL < GEN_7 && ctx->chosenMove == ctx->move && TryFormChangeBeforeMove())
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     return CANCELER_RESULT_SUCCESS;
 }
 
@@ -4059,7 +4060,7 @@ static enum MoveCanceler CancelerRecharge(struct BattleContext *ctx)
 //vsonic
 static enum MoveCanceler CancelerAsleepOrFrozen(struct BattleContext *ctx)
 {
-    enum MoveCanceler effect = CANCELER_RESULT_BREAK;
+    enum MoveCanceler effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 
     if (gBattleMons[ctx->battlerAtk].status1 & STATUS1_SLEEP)
     {
@@ -4070,7 +4071,7 @@ static enum MoveCanceler CancelerAsleepOrFrozen(struct BattleContext *ctx)
             gBattleMons[ctx->battlerAtk].volatiles.nightmare = FALSE;
             gEffectBattler = ctx->battlerAtk;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP_UPROAR;
-            effect = CANCELER_RESULT_BREAK;
+            effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_MoveUsedWokeUp);
         }
         else
@@ -4096,7 +4097,7 @@ static enum MoveCanceler CancelerAsleepOrFrozen(struct BattleContext *ctx)
                 }
                 else 
                 {
-                    effect = CANCELER_RESULT_BREAK;
+                    effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
             }
             else
@@ -4104,7 +4105,7 @@ static enum MoveCanceler CancelerAsleepOrFrozen(struct BattleContext *ctx)
                 TryDeactivateSleepClause(GetBattlerSide(ctx->battlerAtk), gBattlerPartyIndexes[ctx->battlerAtk]);
                 gBattleMons[ctx->battlerAtk].volatiles.nightmare = FALSE;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WOKE_UP;
-                effect = CANCELER_RESULT_BREAK;
+                effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 BattleScriptCall(BattleScript_MoveUsedWokeUp);
             }
         }
@@ -4120,7 +4121,7 @@ static enum MoveCanceler CancelerAsleepOrFrozen(struct BattleContext *ctx)
         else // unfreeze
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FREEZE;
-            effect = CANCELER_RESULT_BREAK;
+            effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_BattlerDefrosted);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED;
         }
@@ -4175,7 +4176,7 @@ static enum MoveCanceler CancelerObedience(struct BattleContext *ctx)
             gCurrentMove = gCalledMove = gBattleMons[ctx->battlerAtk].moves[gCurrMovePos];
             BattleScriptCall(BattleScript_IgnoresAndUsesRandomMove);
             gBattlerTarget = GetBattleMoveTarget(gCalledMove, TARGET_NONE);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -4340,13 +4341,13 @@ static enum MoveCanceler CancelerConfused(struct BattleContext *ctx)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = FALSE;
                 BattleScriptCall(BattleScript_MoveUsedIsConfused);
-                return CANCELER_RESULT_BREAK;
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }
         else // snapped out of confusion
         {
             BattleScriptCall(BattleScript_MoveUsedIsConfusedNoMore);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -4379,7 +4380,7 @@ static enum MoveCanceler CancelerInfatuation(struct BattleContext *ctx)
                     //well maybe not, if it reminds you each turn, even if not there, its a good reminder the status is still in effect.
                 {
                     BattleScriptCall(BattleScript_MoveUsedIsInLoveWith); //attack through infatuation
-                    return CANCELER_RESULT_BREAK;
+                    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
                 else
                 {
@@ -4392,13 +4393,13 @@ static enum MoveCanceler CancelerInfatuation(struct BattleContext *ctx)
             else
             {
                 BattleScriptCall(BattleScript_MoveUsedIsInLoveWith); //attack through infatuation
-                    return CANCELER_RESULT_BREAK;
+                    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }
         else
         {
             BattleScriptCall(BattleScript_InLoveUsedMove);//attack through infat
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
     return CANCELER_RESULT_SUCCESS;
@@ -4423,7 +4424,7 @@ static enum MoveCanceler CancelerBide(struct BattleContext *ctx)
                 if (!IsBattlerAlive(ctx->battlerDef))
                     gBattlerTarget = GetBattleMoveTarget(MOVE_BIDE, TARGET_SELECTED);
                 gBattlescriptCurrInstr = BattleScript_BideAttack;
-                return CANCELER_RESULT_BREAK; // Jumps to a different script but no failure
+                return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT; // Jumps to a different script but no failure
             }
             else
             {
@@ -4449,7 +4450,7 @@ static enum MoveCanceler CancelerZMoves(struct BattleContext *ctx)
         else
             BattleScriptCall(BattleScript_ZMoveActivateDamaging);
 
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }
@@ -4531,7 +4532,7 @@ static enum MoveCanceler CancelerCallSubmove(struct BattleContext *ctx)
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
         BattleScriptCall(battleScript);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
 
     gBattleStruct->submoveAnnouncement = SUBMOVE_FAILURE;
@@ -4540,14 +4541,14 @@ static enum MoveCanceler CancelerCallSubmove(struct BattleContext *ctx)
 
 static enum MoveCanceler CancelerThaw(struct BattleContext *ctx)
 {
-    enum MoveCanceler effect = CANCELER_RESULT_BREAK;
+    enum MoveCanceler effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 
     if (gBattleMons[ctx->battlerAtk].status1 & STATUS1_FREEZE)
     {
         if (!(IsMoveEffectRemoveSpeciesType(ctx->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) && !IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FIRE)))
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FREEZE;
-            effect = CANCELER_RESULT_BREAK;
+            effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_BattlerDefrosted);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED_BY_MOVE;
         }
@@ -4562,7 +4563,7 @@ static enum MoveCanceler CancelerThaw(struct BattleContext *ctx)
         if (!(IsMoveEffectRemoveSpeciesType(ctx->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) && !IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FIRE)))
         {
             gBattleMons[ctx->battlerAtk].status1 &= ~STATUS1_FROSTBITE;
-            effect = CANCELER_RESULT_BREAK;
+            effect = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             BattleScriptCall(BattleScript_MoveUsedUnfrostbite);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_FROSTBITE_HEALED_BY_MOVE;
         }
@@ -4578,7 +4579,7 @@ static enum MoveCanceler CancelerThaw(struct BattleContext *ctx)
 static enum MoveCanceler CancelerStanceChangeTwo(struct BattleContext *ctx)
 {
     if (B_STANCE_CHANGE_FAIL >= GEN_7 && gChosenMove == ctx->move && TryFormChangeBeforeMove())
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     return CANCELER_RESULT_SUCCESS;
 }
 
@@ -4587,7 +4588,7 @@ static enum MoveCanceler CancelerAttackstring(struct BattleContext *ctx)
     BattleScriptCall(BattleScript_Attackstring);
     if (!gSpecialStatuses[gBattlerAttacker].dancerUsedMove)
         gLastPrintedMoves[gBattlerAttacker] = gChosenMove;
-    return CANCELER_RESULT_BREAK;
+    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 }
 
 static enum MoveCanceler CancelerPPDeduction(struct BattleContext *ctx)
@@ -4669,7 +4670,7 @@ static enum MoveCanceler CancelerPPDeduction(struct BattleContext *ctx)
             DetermineTarget(moveTarget, FALSE);
             ClearDamageCalcResults();
             gBattlescriptCurrInstr = GetMoveBattleScript(ctx->move);
-            return CANCELER_RESULT_BREAK;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
     }
 
@@ -4947,7 +4948,7 @@ static enum MoveCanceler CancelerProtean(struct BattleContext *ctx)
         PrepareStringBattle(STRINGID_EMPTYSTRING3, ctx->battlerAtk);
         gBattleCommunication[MSG_DISPLAY] = 1;
         BattleScriptCall(BattleScript_ProteanActivates);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }
@@ -4977,7 +4978,7 @@ static enum MoveCanceler CancelerExplosion(struct BattleContext *ctx)
      && (GetMoveEffect(ctx->move) != EFFECT_FINAL_GAMBIT || !IsBattlerUnaffectedByMove(ctx->battlerDef)))
     {
         BattleScriptCall(BattleScript_Explosion);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
 
     return CANCELER_RESULT_SUCCESS;
@@ -5021,7 +5022,7 @@ static enum MoveCanceler CancelerCharging(struct BattleContext *ctx)
         if (gBattleMoveEffects[GetMoveEffect(ctx->move)].semiInvulnerableEffect)
             gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(ctx->move);
         BattleScriptCall(BattleScript_TwoTurnMoveCharging);
-        step = CANCELER_RESULT_PAUSE;
+        step = CANCELER_RESULT_RUN_SCRIPT;
     }
     else // Try move this turn. Otherwise use next turn
     {
@@ -5039,13 +5040,13 @@ static enum MoveCanceler CancelerCharging(struct BattleContext *ctx)
             gProtectStructs[ctx->battlerAtk].chargingTurn = FALSE;
             gLastUsedItem = gBattleMons[ctx->battlerAtk].item;
             BattleScriptCall(BattleScript_PowerHerbActivation);
-            step = CANCELER_RESULT_BREAK;
+            step = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
         else // Use move next turn
         {
             gBattleMons[ctx->battlerAtk].volatiles.multipleTurns = TRUE;
             gBattlescriptCurrInstr = BattleScript_MoveEnd;
-            step = CANCELER_RESULT_BREAK;
+            step = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
 
     }
@@ -5080,7 +5081,7 @@ static enum MoveCanceler CancelerTookAttack(struct BattleContext *ctx)
     {
         gSpecialStatuses[gBattlerTarget].abilityRedirected = FALSE;
         BattleScriptCall(BattleScript_TookAttack);
-        return CANCELER_RESULT_BREAK;
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
     return CANCELER_RESULT_SUCCESS;
 }
