@@ -7160,7 +7160,16 @@ bool8 IsFlyingTypeBattlerUnableToFly(enum BattlerId battler)
 //well those are prob both move end affects
 //so may need to shift move end affect so
 //item removal happens before MOVE_END_GROUND_TARGET
-//vsonic important
+//vsonic important - note reason was necessary
+//grounded flying types take super from ground
+//idk if still doing that?
+//yeah not doing that anymore 
+//so don't really need this
+//if I did do, would make like roost
+//and be 3 turn effect just offers
+//an option for flying specifically rather than only switching out
+//wanted extra utility for them since rearranged 
+//their balance so much
 bool8 CanFlyingTypeRecoverFromSmackDown(enum BattlerId battler)
 {
     u16 species = gBattleMons[battler].species;

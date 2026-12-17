@@ -344,7 +344,7 @@ u8 AtkCanceller_UnableToUseMove(void);
 u8 AtkCanceller_UnableToUseMove2(void);
 bool8 IsFloatingSpecies(u16 species);
 bool8 IsFlyingTypeBattlerUnableToFly(enum BattlerId battler); //battle specific variant
-bool8 CanFlyingTypeRecoverFromSmackDown(enum BattlerId battler); //for use w ascension timer prob rename later vsonic
+bool8 CanFlyingTypeRecoverFromSmackDown(enum BattlerId battler); //for use w ascension timer prob rename later vsonic important may remove
 bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum Ability atkAbility, enum HoldEffect holdEffect);
 //Copy ai ver specific for ones that don't need check battle effects exception
 //mostly for terrain funcs
