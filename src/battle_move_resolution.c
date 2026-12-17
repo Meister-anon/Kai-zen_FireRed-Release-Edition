@@ -61,17 +61,13 @@ static bool32 TryFormChangeBeforeMove(void)
     return FALSE;
 }
 
-//moslty works but for some reason doesn't correctly update?
-//mon doesn't change until after open and close party menu?
-//icon is correct on menu
+//form change logic held within ability case iteself
 static bool32 TryFormChangeBeforeMove_ViaState(void)
 {
     enum Ability ability = GetBattlerAbility(gBattlerAttacker);
 
     if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_BEFORE_MOVE_IN_STATE, ability))
     {
-        gBattleScripting.battler = gBattlerAttacker;
-        BattleScriptCall(BattleScript_Battle_ZeroToHeroActivate);
         return TRUE;
     }
     return FALSE;
@@ -94,6 +90,8 @@ static enum CancelerResult CancelerFormChangeStateBeforeMove(struct BattleContex
             && TryFormChangeBeforeMove_ViaState())
             {
                 GetBattlerPartyState(ctx->battlerAtk)->transformZeroToHero = TRUE;
+                gBattleScripting.battler = gBattlerAttacker;
+                BattleScriptCall(BattleScript_Battle_ZeroToHeroActivate);
                 return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
             }
         }

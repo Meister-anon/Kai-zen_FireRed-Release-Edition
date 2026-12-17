@@ -408,12 +408,6 @@ bool8 IsBattleSEPlaying(enum BattlerId battlerId)
     }
 }
 
-//hmm maybe this was issue...
-//idk which fixed it but is mostly working now
-//just loading the wrong sprite for some reason
-//basically loading front sprite when it should be
-//the back sprite for my side
-//saving progress for now
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
     u32 personalityValue, paletteOffset;
@@ -773,7 +767,7 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
         }
     */
 
-        HandleLoadSpecialPokePic_DontHandleDeoxys(TRUE,
+        HandleLoadSpecialPokePic_DontHandleDeoxys(!IsOnPlayerSide(battlerAtk),
                                                   gMonSpritesGfxPtr->spritesGfx[position],
                                                   targetSpecies,
                                                   personalityValue);

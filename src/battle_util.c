@@ -10786,8 +10786,11 @@ u32 GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormChanges me
 
     if (ability == ABILITY_GULP_MISSILE && ctx.method == FORM_CHANGE_BATTLE_HP_PERCENT_DURING_MOVE)
     {
+        //vsonic - pre hit abilityeffect not setup 
+        //so passing passivehp isn't done meaning defaults to 0 gorge form 
+        //which don't want, turning off for now
         //pass stored hp value
-        ctx.hp = gBattleStruct->passiveHpUpdate[battler];
+        //ctx.hp = gBattleStruct->passiveHpUpdate[battler];
         gBattleStruct->passiveHpUpdate[battler] = 0;
     }
         
