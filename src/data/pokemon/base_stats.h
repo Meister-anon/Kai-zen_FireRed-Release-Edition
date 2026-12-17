@@ -10706,7 +10706,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
  
            //hp, atk, def, spd, spatk, spdef
          STATS(75, 70, 90, 80, 77, 105),
-        MON_TYPES(TYPE_DRAGON, TYPE_FAIRY),
+        MON_TYPES(TYPE_DRAGON, TYPE_FLYING),
         .catchRate = 45,
         .expYield = 172,
         //.evYield_SpDefense = 2,
@@ -10729,6 +10729,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
     },//since changed cloud nine no longer have common anti weather ability, think make storm break
     //and give that out  birds flapping wings or maybe mon with such a strong mood weather can't be enjoyed
     //idk somehting vsonic
+    //Decided keep flying type leave fairy for mega
+    //flying affinity good for this pair w bright powder
+    //gives more option to stat boost up unaccosted
 
     [SPECIES_ZANGOOSE] =
     {
@@ -16672,7 +16675,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FLYING,
         .eggGroup2 = EGG_GROUP_FLYING,
         .abilities = {ABILITY_RIVALRY, ABILITY_SUPER_LUCK},
-        .abilityHidden = {ABILITY_HUGE_POWER, ABILITY_STALWART},
+        .abilityHidden = {ABILITY_PURE_POWER, ABILITY_STALWART},
         //.bodyColor = BODY_COLOR_GRAY,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -16707,7 +16710,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroup1 = EGG_GROUP_FLYING,
         .eggGroup2 = EGG_GROUP_FLYING,
         .abilities = {ABILITY_RIVALRY, ABILITY_SUPER_LUCK},
-        .abilityHidden = {ABILITY_HUGE_POWER, ABILITY_STALWART},
+        .abilityHidden = {ABILITY_PURE_POWER, ABILITY_STALWART},
         //.bodyColor = BODY_COLOR_GRAY,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -18905,8 +18908,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_WATER_1,
         .eggGroup2 = EGG_GROUP_FLYING,
-        .abilities = {ABILITY_KEEN_EYE, ABILITY_BIG_PECKS},
-        .abilityHidden = {ABILITY_HYDRATION, ABILITY_CLOUD_NINE},
+        .abilities = {ABILITY_HYDRATION, ABILITY_BIG_PECKS},
+        .abilityHidden = {ABILITY_KEEN_EYE, ABILITY_CLOUD_NINE},
         //.bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
         .floating = TRUE,
@@ -18954,7 +18957,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     //change shiny form pal base off black swan
     //keep gale wings turns this into special talonflame
     //priority hurricane but can replace cloud nine for serene grace xy legacy change
-    //makes so much sense
+    //makes so much sense - vsonic
 
     [SPECIES_VANILLITE] =
     {
@@ -22140,7 +22143,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         61,
         79
         ),
-        MON_TYPES(TYPE_FAIRY, TYPE_FAIRY),
+        MON_TYPES(TYPE_FAIRY),
         .catchRate = 225,
         .expYield = 61,
         //.evYield_SpDefense = 1,
@@ -22176,7 +22179,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         75,
         98
         ),
-        MON_TYPES(TYPE_FAIRY, TYPE_FAIRY),
+        MON_TYPES(TYPE_FAIRY),
         .catchRate = 120,
         .expYield = 130,
         //.evYield_SpDefense = 2,
@@ -22213,7 +22216,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         112,
         154
         ),
-        MON_TYPES(TYPE_FAIRY, TYPE_FAIRY),
+        MON_TYPES(TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 248,
         //.evYield_SpDefense = 3,
@@ -22696,8 +22699,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_SWEET_VEIL, ABILITY_NONE},
-        .abilityHidden = {ABILITY_UNBURDEN, ABILITY_HONEY_GATHER},
+        .abilities = {ABILITY_SWEET_VEIL, ABILITY_HONEY_GATHER},
+        .abilityHidden = {ABILITY_UNBURDEN, ABILITY_NONE},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -22733,8 +22736,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroup1 = EGG_GROUP_FAIRY,
         .eggGroup2 = EGG_GROUP_FAIRY,
-        .abilities = {ABILITY_SWEET_VEIL, ABILITY_NONE},
-        .abilityHidden = {ABILITY_UNBURDEN, ABILITY_HONEY_GATHER},
+        .abilities = {ABILITY_SWEET_VEIL, ABILITY_HONEY_GATHER},
+        .abilityHidden = {ABILITY_UNBURDEN, ABILITY_PURE_POWER},
         //.bodyColor = BODY_COLOR_WHITE,
         .noFlip = FALSE,
         .floating = FALSE,
@@ -22744,6 +22747,8 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sSlurpuffTMHMLearnset,
         .evolutions = NULL, //Should hopefully blank these for now without issue
     },
+    //very average mon decide give pure power make a little unique
+    //think should be balanced by not great physical moves?
 
     [SPECIES_INKAY] =
     {
@@ -23299,7 +23304,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         110,
         130
         ),
-        MON_TYPES(TYPE_FAIRY, TYPE_FAIRY),
+        MON_TYPES(TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 184,
         //.evYield_SpDefense = 2,
@@ -23910,7 +23915,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         131,
         98
         ),
-        MON_TYPES(TYPE_FAIRY, TYPE_FAIRY),
+        MON_TYPES(TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 306,
         //.evYield_HP = 3,
@@ -39389,7 +39394,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .growthRate = GROWTH_SLOW,
         MON_EGG_GROUPS(EGG_GROUP_UNDISCOVERED),
         .abilities = { ABILITY_TOXIC_CHAIN, ABILITY_NONE  },
-        .abilityHidden = {ABILITY_TECHNICIAN, ABILITY_NONE},
+        .abilityHidden = {ABILITY_TECHNICIAN, ABILITY_SKILL_LINK},
         //.bodyColor = BODY_COLOR_BLACK,
         .noFlip = FALSE,
         .floating = TRUE,

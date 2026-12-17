@@ -6686,7 +6686,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
     {
         .name = COMPOUND_STRING("Heat Wave"),
         .description = COMPOUND_MOVE_STRING("The user exhales a\nheated breath to\nattack. It may also\ninflict a burn."),
-
         .power = 100,
         .effect = EFFECT_HIT,
         .type = TYPE_FIRE,
@@ -22274,7 +22273,7 @@ use wonder gaurd logic to determine its super effective
     },//should never be used or called or set, just necessary to 
     //call move I actually want for unown
 
-    [MOVES_MAGIC_MISSLE] =
+    [MOVE_MAGIC_MISSLE] =
     {
         .name = COMPOUND_STRING("Magic Missle"),
         .description = COMPOUND_MOVE_STRING("The foe is slapped\nrepeatedly, with a\nstick cloaked in\na magical aura\ntwo to five times."),
@@ -22297,5 +22296,35 @@ use wonder gaurd logic to determine its super effective
     //take double slap but guess
     //try to replace hands w wood stick object
     //from branch poke or something I guess?
+
+    [MOVE_CROSSWIND] =
+    {
+        .name = COMPOUND_STRING("Crosswind"),
+        .description = COMPOUND_MOVE_STRING("Whips up a\nturbulent gale\nthat impedes foes.\nMay lower Speed."),
+        .power = 100,
+        .effect = EFFECT_HIT,
+        .type = TYPE_WIND,
+        .accuracy = 90,
+        .pp = 15,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .windMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SPD_MINUS_1,
+            .chance = 20,
+        }),
+        //.contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        //.contestCategory = CONTEST_CATEGORY_BEAUTY,
+        //.contestComboStarterId = 0,
+        //.contestComboMoves = {COMBO_STARTER_SUNNY_DAY},
+        .battleAnimScript = gBattleAnimMove_Tailwind,
+    },
+    //ready for use, not much to this
+    //was able to make the idea into something usable
+    //patch up flying mon lack of good special stab options
+    //would be solid tm but idk may just put in learnset
+    //give exclusively to flying/wind  mon expert flyers
+    //mon w storm break
 
 };
