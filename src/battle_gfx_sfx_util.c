@@ -408,6 +408,10 @@ bool8 IsBattleSEPlaying(enum BattlerId battlerId)
     }
 }
 
+//not understand what this does
+//these are the consistant graphic effects
+//i.e what is loaded when return to battle from party screen etc.
+//HandleSpeciesGfxDataChange is what's initially loaded
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
     u32 personalityValue, paletteOffset;
@@ -793,6 +797,11 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
             UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], &gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
             TryAddPokeballIconToHealthbox(gHealthboxSpriteIds[battlerAtk], TRUE); 
         }
+        else if (FormGfxId == SPECIES_GFX_CHANGE_TRANSFORM)
+        {
+            BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
+            CpuCopy32(&gPlttBufferFaded[paletteOffset], &gPlttBufferUnfaded[paletteOffset], PLTT_SIZEOF(16));
+        }//transform tint
 
         /* - could use for guard mode perhaps?
         // dynamax tint
