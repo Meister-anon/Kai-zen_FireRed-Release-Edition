@@ -730,6 +730,9 @@ static const struct LevelUpMove sNinetalesLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_MIRROR_COAT)
+    LEVEL_UP_MOVE( 1, MOVE_MAGIC_MISSLE)
+    LEVEL_UP_MOVE( 1, MOVE_GRUDGE)
     LEVEL_UP_MOVE( 1, MOVE_SING)
     LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL)
     LEVEL_UP_MOVE( 5, MOVE_POUND)
@@ -743,8 +746,8 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_AMNESIA)
     LEVEL_UP_MOVE(30, MOVE_COVET)
     LEVEL_UP_MOVE(34, MOVE_BODY_SLAM)
-    LEVEL_UP_MOVE(37, MOVE_MIMIC)
-    LEVEL_UP_MOVE(40, MOVE_MIRROR_COAT)
+    LEVEL_UP_MOVE(36, MOVE_CONTRALTO)
+    LEVEL_UP_MOVE(40, MOVE_MIMIC)    
     LEVEL_UP_MOVE(44, MOVE_WISH)
     LEVEL_UP_MOVE(49, MOVE_HYPER_VOICE)
     LEVEL_UP_MOVE(54, MOVE_DOUBLE_EDGE)
@@ -752,6 +755,10 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(0, MOVE_CONTRALTO)
+    LEVEL_UP_MOVE( 1, MOVE_MIRROR_COAT)
+    LEVEL_UP_MOVE( 1, MOVE_MAGIC_MISSLE)
+    LEVEL_UP_MOVE( 1, MOVE_GRUDGE)
     LEVEL_UP_MOVE( 1, MOVE_SING)
     LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL)
     LEVEL_UP_MOVE( 5, MOVE_POUND)
