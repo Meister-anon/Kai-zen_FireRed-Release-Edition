@@ -13066,6 +13066,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .tmhmLearnset = sCranidosTMHMLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, RELATIVE_EVO(30, AVERAGE_EFFORT), 0, SPECIES_RAMPARDOS}), //Should hopefully blank these for now without issue
     }, //THERE'S nothing rock like about most fossil mon, just them being from fossils, and from the stone age... most of this ones moves are normal too
+    //the other reason to be rock is idea until late gen fossil recovery process
+    //was unrefined so rock typing was like an impurity
+    //but again if true rock isn't their real type
 
     [SPECIES_RAMPARDOS] =
     {

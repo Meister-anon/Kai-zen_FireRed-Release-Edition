@@ -6367,7 +6367,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT] =
 
     [MOVE_ANCIENT_POWER] =
     {
-        .name = COMPOUND_STRING("AncientPower"),
+        .name = COMPOUND_STRING("Ancient Power"),
         .description = COMPOUND_MOVE_STRING("An ancient power is\nused to attack. It\nmay also raise all\nthe user's stats."),
 
         .effect = EFFECT_HIT,
