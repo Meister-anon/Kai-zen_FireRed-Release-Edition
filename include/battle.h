@@ -1019,8 +1019,8 @@ struct BattleStruct
     u8 scriptPartyIdx; // for printing the nickname
     u8 battlerPartyIndexes[MAX_BATTLERS_COUNT];
     u8 monToSwitchIntoId[MAX_BATTLERS_COUNT];
-    u8 battlerPartyOrders[MAX_BATTLERS_COUNT][PARTY_SIZE / 2];
-    u8 runTries;
+    u8 battlerPartyOrders[MAX_BATTLERS_COUNT][PARTY_SIZE / 2]; //vsonic important need update to EE 
+    u8 runTries; //^involved process small change without context caused crash 
     u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];
     u8 safariGoNearCounter; //pretty sure not needed, not part of FR safari zone
     u8 safariPkblThrowCounter;

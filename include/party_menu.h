@@ -99,7 +99,7 @@ void BufferBattlePartyCurrentOrder(void);
 void BufferBattlePartyCurrentOrderBySide(enum BattlerId battlerId, u8 flankId);
 void SwitchPartyOrderLinkMulti(enum BattlerId battlerId, u8 slot, u8 slot2);
 void SwitchPartyMonSlots(u8 slot, u8 slot2);
-u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
+enum PartyBattleSlot GetBattleSlotFromBattlePartyId(enum PartyMon battlePartyId);
 void ShowPartyMenuToShowcaseMultiBattleParty(void);
 void ChooseMonForDaycare(void);
 void ChoosePartyMonByMenuType(u8 menuType);

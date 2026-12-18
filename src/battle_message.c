@@ -2382,33 +2382,27 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             StringAppend(dst, gTypesInfo[src[srcId + 1]].name);
             srcId += 2;
             break;
-        case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
-        {
-            u8 side = GetBattlerSide(src[srcId + 1]);
-            struct Pokemon *party = (side == B_SIDE_PLAYER) ? gPlayerParty : gEnemyParty;
+        case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix       
 
-            if (side == B_SIDE_PLAYER)
-            {
-                GetMonData(&gPlayerParty[src[srcId + 2]], MON_DATA_NICKNAME, nickname);
-            }
-            else
+            if (!IsOnPlayerSide(src[srcId + 1]))
             {
                 if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                     StringAppend(dst, sText_FoePkmnPrefix);
                 else
                     StringAppend(dst, sText_WildPkmnPrefix);
 
-                GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, nickname);
+                
             } //think overflow issue came from this, bellsprout is at 13 w + 6 from this its at 21 above text buffer
             
-            if (StringCompare(gSpeciesInfo[GetMonData(&party[src[srcId + 2]], MON_DATA_SPECIES)].speciesName, nickname) == IDENTICAL) //if not nicknamed reassign tempStr to speciesname, making it update capitalization
-                GetSpeciesName(nickname, GetMonData(&party[src[srcId + 2]], MON_DATA_SPECIES));
+            GetMonData(&GetBattlerParty(src[srcId + 1])[src[srcId + 2]], MON_DATA_NICKNAME, nickname);
+
+            if (StringCompare(gSpeciesInfo[GetMonData(&GetBattlerParty(src[srcId + 1])[src[srcId + 2]], MON_DATA_SPECIES)].speciesName, nickname) == IDENTICAL) //if not nicknamed reassign tempStr to speciesname, making it update capitalization
+                GetSpeciesName(nickname, GetMonData(&GetBattlerParty(src[srcId + 1])[src[srcId + 2]], MON_DATA_SPECIES));
             else
                 StringGet_Nickname(nickname);
                 
             StringAppend(dst, nickname);
-            srcId += 3;
-        }
+            srcId += 3;        
             break;
         case B_BUFF_STAT: // stats
             StringAppend(dst, gStatNamesTable[src[srcId + 1]]);
