@@ -216,6 +216,8 @@ u8 *StringCopy_Nickname(u8 *dest, const u8 *src)
     return &dest[i];
 }
 
+//don't really get how  this works
+//but it assings nickname data to a string
 u8 *StringGet_Nickname(u8 *str)//found correct syntax but don't believe this is correct place for it?
 {
     u8 i;

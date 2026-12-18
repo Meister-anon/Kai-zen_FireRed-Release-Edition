@@ -1594,17 +1594,17 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     species = GetMonData(mon, MON_DATA_SPECIES);
 
     if (StringCompare(gSpeciesInfo[species].speciesName, nickname) == IDENTICAL) //if not nicknamed reassign tempStr to speciesname, making it update capitalization
+    {        
+        if (species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M)
+            gender = 100;
         GetSpeciesName(nickname, species); //seems need this?
-
+    }
     StringGet_Nickname(nickname);
     ptr = StringCopy(ptr, nickname);
     *ptr++ = EXT_CTRL_CODE_BEGIN;
     *ptr++ = EXT_CTRL_CODE_COLOR; //couldn't figure out how to do font change here
 
-    
 
-    if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && StringCompare(nickname, gSpeciesInfo[species].speciesName) == IDENTICAL)
-        gender = 100;
 
     if (CheckBattleTypeGhost(mon, gSprites[healthboxSpriteId].hMain_Battler))
         gender = 100;
