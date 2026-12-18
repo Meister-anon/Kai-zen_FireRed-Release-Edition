@@ -8920,9 +8920,10 @@ static inline s32 CalculateBaseDamage(enum BattlerId battlerAtk, u32 power, u32 
     //still tweaking believe want to shift just SLIGHTLY
     //further down I'm back to onix taking a 2 hit with extreme dmg
     //I'd like to get that to 3 if possible
-    if ((DefLevel - AtkLevel >= 7 && !IsOnPlayerSide(battlerAtk)) //boost weaker enemy
-    || (AtkLevel < 6 && DefLevel >= 3 && DefLevel < 6 && !GetNumBadges())) //speed up all fights pre badge
-        FinalValue = power * userFinalAttack *  (max(2 * AtkLevel / 5, 1) + 3); //speed up early leveling a bit
+    if (((DefLevel - AtkLevel >= 7 && !IsOnPlayerSide(battlerAtk)) //boost weaker enemy
+    || (AtkLevel < 6 && DefLevel >= 3 && DefLevel < 6 && IsOnPlayerSide(battlerAtk) && !GetNumBadges())) //speed up all fights & early levelin pre badge
+    && !(gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)) //don't want for oak rival battle
+        FinalValue = power * userFinalAttack *  (max(2 * AtkLevel / 5, 1) + 3);
     else
         FinalValue = power * userFinalAttack * ((((AtkLevel*112)/100)/5)+(((AtkLevel*164)/100)/11)); //middle of base & custom  pairs w /47 + 4
         //FinalValue = power * userFinalAttack * ((((AtkLevel*112)/100)/5)+(((AtkLevel*164)/100)/11)-1); //middle of base & custom  pairs w /47 + 5
@@ -8949,7 +8950,7 @@ static inline s32 CalculateBaseDamage(enum BattlerId battlerAtk, u32 power, u32 
         //else if (DefLevel - AtkLevel >= 5) //boost underlevel attackers added back
         //    FinalValue /= 42; //keep; an eye on this since it would work for both sides
         else*/
-            FinalValue /= 47;//48; // 51
+    FinalValue /= 47;//48; // 51
 
     //unsure if this is the issue but I appear to be missing the +2 portion of the formula?
     //yup that seems to have fixed it, 
@@ -9072,6 +9073,10 @@ static uq4_12_t GetWeatherDamageModifier(struct BattleContext *ctx)
         //default wasn't affected by cloudnine
         //think will make that change tho
         //doesn't block ability entire effect
+        //edit confused by this didnt I set it so cloudnine
+        //only removed negative affects? oh.
+        //think this is defensive so it blocks damage 
+        //making the cloudnine user only take the unboosted dmg yup
         if (OceanMemoryActive && !CloudNineAffected)
             return UQ_4_12(1.5);
 
@@ -9510,7 +9515,7 @@ bool32 DoesMoveUseCryInBattleAnim(enum Move move)
 
 }
 
-//need test
+//need test - believe ideal for high stat mon w bad moves
 static inline s32 ApplyMuscleWiseAdditiveBoosts(struct BattleContext *ctx, s32 Dmg)
 {
     //still deciding do 5% or 10%
@@ -9595,7 +9600,7 @@ static inline s32 DoMoveDamageCalcVars(struct BattleContext *ctx)
             gSpecialStatuses[ctx->battlerAtk].battleCrydone = TRUE;
         }
     }
-    else // Apply rest of modifiers in the ai function
+    else // Apply rest of modifiers in the ai function - not sure what this portion is
     {
         if (dmg == 0)
             dmg = 1;
@@ -9760,6 +9765,12 @@ s32 DoFixedDamageMoveCalc(struct BattleContext *ctx)
         dmg = 1;
 
     return ApplyMuscleWiseAdditiveBoosts(ctx, dmg);
+    //this is not a double effect
+    //while both fixed and random dmg funcs are in
+    //DoMoveDamageCalc (as seen below)
+    //fixed effects that pass check and are legitimate
+    //return first and skip that the func
+    //
 }
 
 //if is fixed move skip calcvar function

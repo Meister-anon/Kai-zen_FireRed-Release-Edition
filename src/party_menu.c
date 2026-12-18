@@ -5321,6 +5321,13 @@ static void Task_DoUseItemAnim(u8 taskId)
     Task_ClosePartyMenu(taskId);
 }
 
+//put evo state logic here would turn off stones
+//decide keep as is, more in line with canon effect
+//even if trainer doesn't want contact
+//w stone basically forces evo
+//makes stone evos more unique
+//plus if go through selecting item on mon
+//would be annoying to have to go back and turn on state to work
 static void CB2_DoUseItemAnim(void)
 {
     if (CheckIfItemIsTMHMOrEvolutionStone(gSpecialVar_ItemId) == 2) // Evolution stone
@@ -6515,7 +6522,8 @@ static void DisplayLevelUpStatsPg2(u8 taskId)
     ScheduleBgCopyTilemapToVram(2);
 }
 
-static void Task_TryLearnNewMoves(u8 taskId) //think for rare candy out of battle level up
+//think for rare candy out of battle level up
+static void Task_TryLearnNewMoves(u8 taskId) 
 {
     u16 learnMove;
 
@@ -6562,12 +6570,14 @@ static void Task_TryLearningNextMove(u8 taskId)
     }
 }
 
+//evolution via rare candy out of battle lvl up
 static void PartyMenuTryEvolution(u8 taskId)
 {
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    bool32 EvoState = GetMonEvoState(&gPlayerParty[gPartyMenu.slotId]);
     u16 targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, 0);
 
-    if (targetSpecies != SPECIES_NONE)
+    if (targetSpecies != SPECIES_NONE && EvoState)
     {
         FreePartyPointers();
         gCB2_AfterEvolution = gPartyMenu.exitCallback;

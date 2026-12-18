@@ -1920,6 +1920,12 @@ static inline enum Ability AbilityPreventsRecoilDmg(enum Ability ability)
 //don't want any plain move or prio move to proc ability
 //but would like synergy with rain
 //moved these here to fix include isssue
+//works btu doesnt do what I thought
+//modifier changed w EE rain is no longer counted in movepower
+//its just an external dmg modifier
+//so by making this work w battlemovepower
+//all I gain is access to boosts via helping hand or gems
+//(and think brine low hp effect)
 static inline bool32 CanActivateGulpMissle(u32 move)
 {
     return (gBattleMovePower >= 80 && GetMoveType(move) == TYPE_WATER);
